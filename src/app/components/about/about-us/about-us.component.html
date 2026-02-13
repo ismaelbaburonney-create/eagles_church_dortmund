@@ -1,0 +1,95 @@
+<main>
+  <!-- Hero Section -->
+  <section class="relative h-[60vh] md:h-[80vh] bg-cover bg-center flex items-center justify-center text-white" style="background-image: url('/eagles_4.jpg');">
+    <div class="absolute inset-0 bg-black opacity-50">
+    </div>
+    <div class="relative z-10 text-center px-4">
+      <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-3xl uppercase tracking-widest text-gray-200 mb-4 font-semibold">
+        About Us
+      </h2>
+      <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight max-w-4xl mx-auto">
+        Encounter. Disciple. Serve. Impact.
+      </h1>
+
+    </div>
+  </section>
+
+  <!-- New Here? Section -->
+  <section class="py-16 lg:py-24 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div class="lg:w-1/2">
+          <img
+            src="/eagles_10.jpg"
+            alt="Family at church"
+            class="rounded-lg shadow-2xl w-3/4 h-auto object-cover mx-auto"
+          >
+        </div>
+        <div class="lg:w-1/2 text-center lg:text-left">
+          <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-6">Our Vision</h2>
+          <p class="text-lg text-gray-600 leading-relaxed mb-8">
+            We are a Jesus church.
+            We want our church to encounter the living God, be a place of discipleship, serve the local community and the world creating impact through the name of Jesus Christ.
+          </p>
+          <a href="#" class="inline-block bg-church-dark text-white font-bold py-3 px-8 rounded-full uppercase tracking-wider hover:bg-gray-800 transition-colors duration-300">
+            Plan Your Visit
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Beliefs Section -->
+  <section id="beliefs" class="py-16 lg:py-24 bg-white">
+    <div class="container mx-auto px-6 max-w-4xl">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-4">Our Beliefs</h2>
+        <p class="text-lg text-gray-600 leading-relaxed">
+          At Eagles Church International, we believe in the life-changing power of Jesus Christ and hold to the truth of God’s Word as our foundation for faith, hope, and purpose.
+
+
+
+        </p>
+      </div>
+      <div class="space-y-4">
+        @for (belief of beliefs; track belief.title; let i = $index) {
+          <div class="border border-gray-200 rounded-md overflow-hidden">
+            <button (click)="toggleBelief(i)" class="w-full text-left p-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-church-gold/50">
+              <span class="text-xl font-semibold text-church-dark">{{ belief.title }}</span>
+              <span class="transform transition-transform duration-300" [class.rotate-45]="openBeliefIndex() === i">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-church-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+              </span>
+            </button>
+            @if (openBeliefIndex() === i) {
+              <div class="p-6 bg-white text-gray-700 leading-relaxed border-t border-gray-200">
+                <p class="whitespace-pre-line">{{ belief.content }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet Our Team Section -->
+  <section class="py-16 lg:py-24 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold text-church-dark">Meet Our Team</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        @for (member of team; track member.name) {
+          <div class="text-center group">
+            <div class="relative w-full aspect-square mx-auto mb-4 overflow-hidden rounded-lg shadow-lg">
+              <img [src]="member.imageUrl" [alt]="member.name" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            </div>
+            <h3 class="text-xl font-bold text-church-dark">{{ member.name }}</h3>
+            <p class="text-church-gold font-medium">{{ member.role }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</main>

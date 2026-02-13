@@ -1,0 +1,75 @@
+<main>
+
+  <!-- Hero Section -->
+  <section
+    class="relative h-[50vh] bg-cover bg-center flex items-center justify-center text-white"
+    style="background-image: url('/eagles_14.jpg');"
+  >
+    <div class="absolute inset-0 bg-black opacity-60"></div>
+    <div class="relative z-10 text-center px-4">
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">MAKE AN IMPACT</h1>
+      <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
+        being the hands and feet of Jesus.
+      </p>
+    </div>
+  </section>
+
+  <!-- Intro Section (white) -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="container mx-auto px-6 max-w-4xl text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-church-dark mb-6">Get Involved</h2>
+      <p class="text-lg text-gray-600 leading-relaxed mb-12">
+        At Eagles Church International, Dortmund, we believe that we are called to be the hands and feet of Jesus to a world in need.
+        Through our local and global outreach partners, we are able to make a tangible difference in the lives
+        of people both in our own backyard and around the globe. Find out how you can be a part of it.
+      </p>
+    </div>
+  </section>
+
+  <!-- FULL-WIDTH BLACK SECTION -->
+  <div class="section black">
+    <h2 class="title">Local Impact</h2>
+    <p class="subtitle">loving our neighbors well</p>
+
+    <div class="text-block">
+      <p>– Our Disaster Relief team provides generators and manual labor to restore damage from natural disasters in our local area — affectionately known as our “basement ministry.”</p>
+
+      <p>– We serve meals to Front line workers and educators weekly to encourage and keep them motivated as they work to support our local community.</p>
+
+      <p>– July 2022 we hosted a large community event called Summer Spectacular on our front lawn. We served thousands of people free food and shared the Gospel. We saw 54 people be baptized!</p>
+
+      <p>– We continue to supply the community with much-needed aide in the form of groceries, benevolence, and widow care.</p>
+    </div>
+
+    <div class="image-grid">
+      <img *ngFor="let img of localImages" [src]="img" alt="Local impact image" />
+    </div>
+
+    <button class="outline-btn white-btn">GET CONNECTED</button>
+  </div>
+
+  <!-- FULL-WIDTH WHITE SECTION -->
+  <div class="section white">
+    <h2 class="title black-text">Global Impact</h2>
+    <p class="subtitle black-text">...to the ends of the earth.</p>
+
+    <div class="text-block black-text">
+      <p>– We financially support initiatives to share the Gospel in the nations:</p>
+
+      <p>– In 2022, Eagles Church International financially supported local churches to share the Gospel on the ground in Scotland.</p>
+
+      <p>– Eagles Church International  has committed to financially supporting the Gospel being shared in Myanmar until 2024, a 5-year pledge.</p>
+
+      <p>– Additionally, Eagles Church International  financially supports church planting and Gospel sharing in Europe during the 1040 window.</p>
+
+      <p>– Eagles Church International  partners with ministry work in Odisha, India to equip teachers to ensure students receive excellent education and a clear picture of the Gospel message.</p>
+    </div>
+
+    <div class="image-grid">
+      <img *ngFor="let img of globalImages" [src]="img" alt="Global impact image" />
+    </div>
+
+    <button class="outline-btn black-btn">GET CONNECTED</button>
+  </div>
+
+</main>

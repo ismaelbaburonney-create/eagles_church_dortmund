@@ -1,0 +1,33 @@
+<!-- Our Beliefs Section -->
+<section id="beliefs" class="py-16 lg:py-24 bg-white">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-4">Our Beliefs</h2>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        At Eagles Church International, we believe in the life-changing power of Jesus Christ and hold to the truth of God’s Word as our foundation for faith, hope, and purpose.
+
+
+
+      </p>
+    </div>
+    <div class="space-y-4">
+      @for (belief of beliefs; track belief.title; let i = $index) {
+        <div class="border border-gray-200 rounded-md overflow-hidden">
+          <button (click)="toggleBelief(i)" class="w-full text-left p-4 flex justify-between items-center bg-gray-50 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-church-gold/50">
+            <span class="text-xl font-semibold text-church-dark">{{ belief.title }}</span>
+            <span class="transform transition-transform duration-300" [class.rotate-45]="openBeliefIndex() === i">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-church-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+              </span>
+          </button>
+          @if (openBeliefIndex() === i) {
+            <div class="p-6 bg-white text-gray-700 leading-relaxed border-t border-gray-200">
+              <p class="whitespace-pre-line">{{ belief.content }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

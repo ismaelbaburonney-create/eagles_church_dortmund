@@ -1,0 +1,100 @@
+<header class="bg-black sticky top-0 z-50 shadow-md">
+  <nav class="container mx-auto px-2 py-4  flex justify-between items-center text-white">
+
+    <div class="header-logo">
+      <a class="flex items-center gap-2 whitespace-nowrap" routerLink="/">
+        <img  src="/eagles_3.png"   style="margin-bottom: 10px" alt="Homepage" class="logo-img w-25">
+        <div class="flex flex-col leading-tight">
+     <span style="font-family: 'Great Vibes', cursive; font-size: 2rem;">
+        Eagles
+      </span>
+          <span class="logo-text-2 text-sm">
+         International Church, Dortmund
+      </span>
+        </div>
+
+      </a>
+    </div>
+
+    <!-- Logo -->
+
+
+    <!-- Desktop Menu -->
+    <div class="hidden lg:flex items-center space-x-6">
+      @for (item of navItems; track item.name) {
+        <div class="relative group">
+          <a [routerLink]="item.path" class="uppercase font-semibold tracking-wide hover:text-yellow-400 transition flex items-center">
+            {{ item.name }}
+            @if(item.children) {
+              <svg class="h-4 w-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            }
+          </a>
+          @if(item.children) {
+            <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:translate-y-0 translate-y-2 transition-all duration-300 transform invisible group-hover:visible z-50">
+              <div class="py-2">
+                @for(child of item.children; track child.name) {
+                  <a [routerLink]="[child.path]" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-yellow-600">{{child.name}}</a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Emblem + Login -->
+    <div class="hidden lg:flex items-center space-x-6">
+<!--      <img src="assets/light-it-up.svg" alt="Light It Up Emblem" class="h-10 w-auto" />-->
+      <a [routerLink]="['/login']" class="border border-white px-4 py-2 rounded-md uppercase font-semibold tracking-wide hover:bg-white hover:text-black transition">
+        Log In
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="lg:hidden">
+      <button (click)="toggleMenu()" class="text-white focus:outline-none">
+        <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  @if (isMenuOpen()) {
+    <div class="lg:hidden bg-black text-white shadow-lg">
+      <div class="flex flex-col items-center space-y-4 py-6">
+        @for (item of navItems; track item.name) {
+          @if (item.children) {
+            <div class="w-full text-center">
+              <button (click)="toggleMobileSubmenu(item.name)" class="w-full uppercase font-semibold tracking-wide py-2 flex items-center justify-center">
+                {{ item.name }}
+                <svg class="h-5 w-5 ml-1 transition-transform duration-300" [class.rotate-180]="openMobileSubmenu() === item.name" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              @if (openMobileSubmenu() === item.name) {
+                <div class="bg-gray-800 py-2">
+                  @for (child of item.children; track child.name) {
+                    <a [routerLink]="[child.path]" class="block text-white hover:text-yellow-400 font-semibold tracking-wide text-base py-2">
+                      {{ child.name }}
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          } @else {
+            <a [routerLink]="item.path" class="uppercase font-semibold tracking-wide py-2 hover:text-yellow-400">
+              {{ item.name }}
+            </a>
+          }
+        }
+        <a [routerLink]="['/login']" class="border border-white px-6 py-2 rounded-md uppercase font-semibold tracking-wide hover:bg-white hover:text-black transition">
+          Log In
+        </a>
+      </div>
+    </div>
+  }
+</header>
