@@ -1,0 +1,92 @@
+<main>
+  <!-- Hero Section -->
+  <section
+    class="relative flex items-center justify-center h-[50vh] bg-center bg-cover text-white"
+    style="background-image: url('/eagles_15.jpg');"
+  >
+    <div class="absolute inset-0 bg-black/50"></div>
+
+    <div class="relative z-10 text-center px-4">
+      <h2 class="text-xl sm:text-2xl md:text-3xl uppercase tracking-widest text-gray-200 mb-4 font-semibold">
+        Contact Us
+      </h2>
+
+      <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight max-w-4xl mx-auto">
+        Connect. Grow. Belong <br>Make a Difference
+      </h1>
+    </div>
+  </section>
+
+
+  <div class="contact-wrapper">
+    <div class="contact-header">
+      <h2>We Would Love to Hear from You</h2>
+      <p>If you have any questions, comments, ideas, or would just like to get in touch with us, you can easily reach us by our contact information . We have lots of activities for anyone looking to get involved in a Christian Bible based Church. To get involved, let us know who you are and what your areas of interest are. Our address is:
+
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Address -->
+      <div class="contact-card">
+        <h3>ADDRESS</h3>
+        <p>
+          {{churchName}} <br>
+          {{serviceAddress}}
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-card">
+        <h3>CONTACT</h3>
+        <p class="contact-line">
+          <span class="icon">📞</span>
+          <span>{{phone1}}</span>
+        </p>
+        <p class="contact-line">
+          <span class="icon">📞</span>
+          <span>{{phone2}}</span>
+        </p>
+        <p class="contact-line">
+          <span class="icon">📧</span>
+          <span>{{email1}}</span>
+        </p>
+
+      </div>
+
+      <!-- Keep in touch -->
+      <div class="contact-card">
+        <h3>KEEP IN TOUCH</h3>
+        <div class="social-icons">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/EaglesChurchDortmund" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-icon fb" > <i class="fa-brands fa-facebook-f"></i> </a>
+          <a href="#" aria-label="Instagram" class="social-icon ig"> <i class="fa-brands fa-instagram"></i> </a>
+          <a
+            href="https://www.youtube.com/@eagleschurchint.e.vdortmun9626"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            class="social-icon yt"
+          >
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Prayer Card Below -->
+    <div class="prayer-card-large">
+      <h3>Prayer Requests</h3>
+      <p>
+        If you have a prayer request, kindly contact us via email at <strong>{{email1}} or {{email2}}</strong> or call us at <strong>{{phone1}}</strong>, <strong>{{phone2}}</strong>
+      </p>
+    </div>
+  </div>
+
+
+
+
+
+
+</main>

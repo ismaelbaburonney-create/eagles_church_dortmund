@@ -1,4 +1,5 @@
 import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
+import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
 interface Belief {
   title: string;
   content: string;
@@ -18,6 +19,13 @@ interface TeamMember {
 
 })
 export class AboutUsComponent {
+
+  safeVideoUrl: SafeResourceUrl;
+
+  constructor(private sanitizer: DomSanitizer) {
+    const videoUrl = 'https://www.youtube.com/embed/RywLJEI8d2I';
+    this.safeVideoUrl = this.sanitizer.bypassSecurityTrustResourceUrl(videoUrl);
+  }
 
   openBeliefIndex = signal<number | null>(null);
 

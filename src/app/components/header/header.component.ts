@@ -27,14 +27,14 @@ export class HeaderComponent {
     },
     {
       name: 'Events',
-      path: '/events',
+      path: '/events/upcoming-events',
       children: [
-        { name: 'Upcoming Events', path: '/events' },
+        { name: 'Upcoming Events', path: '/events/upcoming-events' },
         { name: 'Sunday Service', path: '/events/sunday-service' },
         { name: 'Holy Communion', path: '/events/holy-communion' },
         { name: 'Baptism Service', path: '/events/baptism' },
         { name: 'Child Dedication', path: '/events/child-dedication' },
-        { name: 'Prayer Oil Anointing', path: '/events/prayer-oil-annointing' },
+        { name: 'Prayer Oil Anointing', path: '/events/prayer-oil' },
       ]
     },
     { name: 'Impact', path: '/impact' },
@@ -51,7 +51,7 @@ export class HeaderComponent {
         { name: 'Upcoming Church Dates', path: '/events' },
       ]
     },
-    { name: 'Contact Us', path: '/contact-us' },
+    { name: 'Contact Us', path: '/contact' },
 
   ];
 

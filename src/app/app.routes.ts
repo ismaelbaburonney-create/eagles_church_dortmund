@@ -10,6 +10,7 @@ import { GiveComponent } from './components/give/give.component';
 import {KidsComponent} from './components/home/kids/kids.component';
 import {StudentsComponent} from './components/home/students/students.component';
 import {SmallGroupsComponent} from './components/home/small-groups/small-groups.component';
+import {ContactUsComponent} from './components/contact-us/contact-us.component';
 
 export const APP_ROUTES: Routes = [
   { path: '', component: HomeComponent },
@@ -17,6 +18,8 @@ export const APP_ROUTES: Routes = [
   {path :'students', component:StudentsComponent},
   {path :'small-groups', component:SmallGroupsComponent},
   { path:'about', loadChildren:() =>       import('./components/about/about.module').then(m => m.AboutModule)
+  },
+  { path:'events', loadChildren:() =>       import('./components/events/events.module').then(m => m.EventsModule)
   },
   // Placeholder routes for the About submenu
   { path: 'connect', component: ConnectComponent },
@@ -27,15 +30,11 @@ export const APP_ROUTES: Routes = [
   { path: 'connect/teams', component: ConnectComponent },
 
   { path: 'next-steps', component: NextStepsComponent },
-  { path: 'events', component: EventsComponent },
   // Placeholder routes for the Events submenu
-  { path: 'events/sabbath-service', component: EventsComponent },
-  { path: 'events/holy-communion', component: EventsComponent },
-  { path: 'events/baptism', component: EventsComponent },
-  { path: 'events/child-dedication', component: EventsComponent },
-  { path: 'events/foot-washing', component: EventsComponent },
-  { path: 'events/membership', component: EventsComponent },
+
   { path: 'impact', component: ImpactComponent },
   { path: 'give', component: GiveComponent },
+  { path: 'contact', component: ContactUsComponent },
+
   { path: '**', redirectTo: '', pathMatch: 'full' }
 ];
