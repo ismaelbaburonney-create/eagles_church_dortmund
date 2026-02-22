@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
-import {SeoServiceService} from '../../services/seo-service.service';
-import {ChurchInfoService} from '../../services/church-info.service';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { SeoServiceService } from '../../services/seo-service.service';
+import { ChurchInfoService } from '../../services/church-info.service';
 
 @Component({
   selector: 'app-contact-us',
@@ -8,51 +8,51 @@ import {ChurchInfoService} from '../../services/church-info.service';
   templateUrl: './contact-us.component.html',
   styleUrl: './contact-us.component.scss'
 })
-export class ContactUsComponent {
+export class ContactUsComponent implements OnInit, OnDestroy {
+
+  verses: string[] = [
+    "How good and pleasant it is when God’s people live together in unity. — Psalm 133:1",
+    "Do nothing out of selfish ambition or vain conceit. Rather, in humility value others above yourselves. — Philippians 2:3",
+    "Now you are the body of Christ, and each one of you is a part of it. — 1 Corinthians 12:27",
+    "Carry each other’s burdens, and in this way you will fulfill the law of Christ. — Galatians 6:2",
+    "Each of you should use whatever gift you have received to serve others. — 1 Peter 4:10",
+    "Let us consider how we may spur one another on toward love and good deeds. — Hebrews 10:24",
+    "From Him the whole body grows and builds itself up in love, as each part does its work. — Ephesians 4:16",
+    "Serve one another humbly in love. — Galatians 5:13",
+    "Let all things be done for building up the church. — 1 Corinthians 14:26",
+    "Go and make disciples of all nations. — Matthew 28:19"
+  ];
 
 
-  email1 ="eagleschurchint@yahoo.com";
-  email2 ="eagleschurchint@yahoo.com";
+  currentVerse: string = "";
+  intervalId: any;
+  fadeIn = false;
 
-  phone1="+44-7883505914";
-  phone2="+49-15730134105";
-
-  address =" Zur Vielfalt 21, 44147, Dortmund"
-  facebookLink ="https://www.facebook.com/EaglesChurchDortmund"
-
-
-  serviceTime = '1:00 PM';
-  churchName = "Eagles International Church, Dortmund "
-  serviceAddress = ' Zur Vielfalt 21, 44147, Dortmund, Germany';
-  constructor(private churchInfoService: ChurchInfoService,
-              private seo: SeoServiceService
+  constructor(
+    private churchInfoService: ChurchInfoService,
+    private seo: SeoServiceService
   ) {}
 
   ngOnInit() {
-    const contactWebPage = {
-      "@context": "https://schema.org",
-      "@type": "ContactPage",
-      "url": "https://www.herne-international-sda.de/contact",
-      "name": "Contact Us - Eagles International Church, Dortmund",
-      "description": "Contact Eagles International Church, Dortmund,  via email, phone, or visit us at our location."
-    };
-
-    const contactBreadcrumb = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.herne-international-sda.de/" },
-        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.herne-international-sda.de/contact" }
-      ]
-    };
-
-    this.seo.setMeta(
-      'Contact | Eagles International Church, Dortmund',
-      'Contact Eagles International Church, Dortmund via email, phone, or visit us at our location.',
-      [contactWebPage, contactBreadcrumb],
-      'https://www.herne-international-sda.de/contactt'
-    );
+    this.changeVerse();
+    this.intervalId = setInterval(() => {
+      this.changeVerse();
+    }, 5000);
   }
 
+  changeVerse() {
+    const randomIndex = Math.floor(Math.random() * this.verses.length);
+    this.currentVerse = this.verses[randomIndex];
 
+    this.fadeIn = false;
+    setTimeout(() => {
+      this.fadeIn = true;
+    }, 50);
+  }
+
+  ngOnDestroy(): void {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+  }
 }
