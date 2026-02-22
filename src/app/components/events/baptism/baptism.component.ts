@@ -1,11 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit } from '@angular/core';
 import {
   MatAccordion,
   MatExpansionPanel,
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
-
 @Component({
   selector: 'app-baptism',
   imports: [
@@ -15,8 +14,23 @@ import {
     MatAccordion
   ],
   templateUrl: './baptism.component.html',
-  styleUrl: './baptism.component.scss'
-})
-export class BaptismComponent {
+  styleUrl: './baptism.component.scss',
 
+})
+export class BaptismComponent implements AfterViewInit {
+
+  ngAfterViewInit(): void {
+    const images = document.querySelectorAll('.reveal-image');
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target); // animate only once
+        }
+      });
+    }, { threshold: 0.3 });
+
+    images.forEach(image => observer.observe(image));
+  }
 }

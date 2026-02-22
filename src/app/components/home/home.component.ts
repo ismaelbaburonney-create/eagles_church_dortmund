@@ -9,6 +9,7 @@ import 'aos/dist/aos.css';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
+  styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, NgStyle, NgIf, CommonModule],
 })

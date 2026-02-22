@@ -4,7 +4,8 @@ import {HttpClient, provideHttpClient} from '@angular/common/http';
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import {APP_ROUTES} from './app.routes'; // ✅ ADD THIS
+import {APP_ROUTES} from './app.routes';
+import {provideAnimations} from '@angular/platform-browser/animations'; // ✅ ADD THIS
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -17,7 +18,9 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 }
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }),     provideHttpClient(),
+  providers: [provideZoneChangeDetection({ eventCoalescing: true }),
+    provideHttpClient(),
+    provideAnimations(),
     provideNativeDateAdapter(),
     importProvidersFrom(  TranslateModule.forRoot({
       fallbackLang: 'en',
