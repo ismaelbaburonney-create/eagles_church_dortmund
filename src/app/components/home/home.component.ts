@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import {CommonModule, NgIf, NgStyle} from '@angular/common';
@@ -14,6 +14,9 @@ import 'aos/dist/aos.css';
   imports: [RouterLink, NgStyle, NgIf, CommonModule],
 })
 export class HomeComponent implements AfterViewInit, OnInit {
+
+  constructor(private cdr: ChangeDetectorRef) {
+  }
 
   isVideoPlaying = true; // default true, fallback if autoplay fails
 
@@ -37,19 +40,22 @@ export class HomeComponent implements AfterViewInit, OnInit {
   }
   ngAfterViewInit() {
     const video = this.heroVideo?.nativeElement;
+
     if (video) {
-      video.muted = true; // MUST be muted for autoplay
-      video
-        .play()
+      video.muted = true;
+
+      video.play()
         .then(() => {
-          this.isVideoPlaying = true; // video is playing
+          this.isVideoPlaying = true;
+          this.cdr.markForCheck();   // IMPORTANT for OnPush
         })
-        .catch(err => {
-          console.warn('Autoplay failed, showing fallback image', err);
-          this.isVideoPlaying = false; // show fallback image
+        .catch(() => {
+          this.isVideoPlaying = false;
+          this.cdr.markForCheck();   // IMPORTANT
         });
     } else {
       this.isVideoPlaying = false;
+      this.cdr.markForCheck();
     }
   }
 }
