@@ -44,18 +44,18 @@ export class HomeComponent implements AfterViewInit, OnInit {
     if (video) {
       video.muted = true;
 
-      video.play()
-        .then(() => {
-          this.isVideoPlaying = true;
-          this.cdr.markForCheck();   // IMPORTANT for OnPush
-        })
-        .catch(() => {
-          this.isVideoPlaying = false;
-          this.cdr.markForCheck();   // IMPORTANT
-        });
-    } else {
-      this.isVideoPlaying = false;
-      this.cdr.markForCheck();
+      setTimeout(() => {
+        video.play()
+          .then(() => {
+            this.isVideoPlaying = true;
+            this.cdr.markForCheck();
+          })
+          .catch(() => {
+            this.isVideoPlaying = false;
+            this.cdr.markForCheck();
+          });
+      }, 50);
     }
   }
+
 }
