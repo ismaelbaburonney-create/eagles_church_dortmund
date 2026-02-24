@@ -3,13 +3,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {CommonModule} from '@angular/common';
+import {RouterOutlet} from '@angular/router';
 
 @Component({
   selector: 'app-connect',
   templateUrl: './connect.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Fix: Removed NgClass as it's an outdated pattern.
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, RouterOutlet],
 })
 export class ConnectComponent {
   contactForm = new FormGroup({
