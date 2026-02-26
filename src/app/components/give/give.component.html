@@ -1,66 +1,199 @@
 <main>
   <!-- Hero Section -->
-  <section class="relative h-[50vh] bg-cover bg-center flex items-center justify-center text-white" style="background-image: url('https://picsum.photos/id/355/1920/1080');">
+    <section
+      class="relative h-[50vh] bg-cover flex items-center justify-center text-white"
+      style="background-image: url('/eagles_student_1.jpg'); background-position: center 30%;">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">GIVE</h1>
-      <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto">Your generosity is making a difference.</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">We Worship God through our giving</h1>
     </div>
   </section>
 
-  <!-- Give Online Section -->
-  <section class="py-16 lg:py-24 bg-white">
-    <div class="container mx-auto px-6 max-w-3xl text-center">
-      <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-6">Give Online</h2>
-      <p class="text-lg text-gray-600 leading-relaxed mb-8">
-        Simple and secure. Give a single gift, or schedule recurring giving using your checking account, debit, or credit card.
+  <!-- SECTION 1 -->
+  <div class="section-container">
+    <section class="section"> <div class="section-text"> <h2>Why We Give</h2> <p> Giving is an act of worship. Throughout Scripture, God invites His people to give joyfully, generously, and faithfully. Tithing — giving the first 10%  is a biblical principle that teaches us to put God first in every area of our lives. Offerings are gifts we give above the tithe, expressing gratitude and trust in God’s provision. </p> <h3>Giving Reflects the Heart</h3>
+      <p> Jesus taught that where our treasure is, our heart will be also (Matthew 6:21). When we give, we declare that God is our source and our provider. Giving strengthens our faith, blesses others, and fuels the mission of the church. </p>
+    </div>
+      <div class="section-image reveal-image">
+        <img src="/eagles_student_2.jpg" alt="Giving Worship" />
+    </div>
+    </section> <!-- SECTION 2 -->
+
+
+  </div>
+
+  <div class="donation-container">
+
+    <h2>
+      Eagles Church International Dortmund is supported entirely by the
+      donations of our visitors and members. We do not receive funds from
+      the German church tax.
+    </h2>
+
+    <mat-accordion multi>
+
+      <!-- 1 -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            1. During the Worship Service
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <p>Present tithes and offerings during worship.</p>
+
+        <p>
+          <strong>For a German tax statement:</strong><br>
+          Place your gift in an envelope with your
+          name and address clearly written.
+        </p>
+      </mat-expansion-panel>
+
+      <!-- 2 -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            2. PayPal (via Linktree)
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <p>
+          Give conveniently online through PayPal using our Linktree page.
+        </p>
+
+        <a
+          target="_blank"
+          rel="noopener"
+          class="linktree-button">
+          Give via PayPal
+        </a>
+      </mat-expansion-panel>
+
+      <!-- 3 -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            3. Online Donation (Bank Transfer)
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <p>You can donate using the following bank details:</p>
+
+        <img
+          [src]="bankDetailsImage"
+          alt="Bank Details"
+          style="display: block; margin-left: auto; margin-right: auto; cursor: pointer;"
+          (click)="openBankDetails()"
+        />
+      </mat-expansion-panel>
+
+    </mat-accordion>
+
+
+
+  </div>
+
+
+  <section class="w-full bg-black text-white py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-4">Ways to Give</h2>
+      <p class="text-gray-300 mb-12">
+        we have multiple safe ways for you to give at Eagles Church International.
       </p>
-      <a href="#" class="inline-block bg-church-gold text-white font-bold py-4 px-12 rounded-full uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300 text-xl">
-        Give Now
-      </a>
-    </div>
-  </section>
-  
-  <!-- Why We Give Section -->
-  <section class="py-16 lg:py-24 bg-gray-50">
-    <div class="container mx-auto px-6 max-w-4xl">
-        <div class="flex flex-col lg:flex-row items-center gap-12">
-            <div class="lg:w-1/2">
-                <img src="https://picsum.photos/id/21/800/600" alt="Community" class="rounded-lg shadow-2xl w-full h-auto object-cover">
-            </div>
-            <div class="lg:w-1/2 text-center lg:text-left">
-              <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-6">Why We Give</h2>
-              <p class="text-lg text-gray-600 leading-relaxed">
-                We believe that generosity is a form of worship. We give out of gratitude and love for God, and in response to His generosity toward us. The Bible teaches us that everything we have is a gift from God (1 Chronicles 29:14). As a church, we are committed to being good stewards of the resources He has entrusted to us, and to using them to make an eternal impact in our community and world.
-              </p>
-            </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+        <!-- GIVE BY ENVELOPE -->
+        <div class="flex flex-col items-start">
+          <div class="w-12 h-12 bg-white rounded-md mb-4 flex items-center justify-center">
+            <!-- Mail Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+
+          <h3 class="text-xl font-semibold mb-2">GIVE BY ENVELOPE</h3>
+          <p class="text-gray-300">
+            You can also give by placing your gift in an offering envelope and submitting it during service in the offering bag. Every contribution is handled with care and gratitude.
+          </p>
+
         </div>
+
+        <!-- GIVE ONLINE -->
+        <div class="flex flex-col items-start">
+          <div class="w-12 h-12 bg-white rounded-md mb-4 flex items-center justify-center">
+            <!-- Globe / Online Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 0c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9m0-18c-2.5 2.5-4 5.5-4 9s1.5 6.5 4 9" />
+            </svg>
+          </div>
+
+          <h3 class="text-xl font-semibold mb-2">GIVE ONLINE</h3>
+          <p class="text-gray-300">
+            Give securely and confidently through our safe online platform. Every gift is protected and directly supports our mission, helping us make a meaningful difference in the lives of others.
+          </p>
+        </div>
+
+
+
+        <!-- GIVE VIA APP -->
+        <div class="flex flex-col items-start">
+          <div class="w-12 h-12 bg-white rounded-md mb-4 flex items-center justify-center">
+            <!-- PayPal Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-7 h-7">
+              <path fill="#000000" d="M7 19l1.2-7.5c.1-.6.6-1 1.2-1h3.1c1.9 0 3.3-1.3 3.6-3.1.1-.7 0-1.4-.4-1.9-.5-.7-1.4-1-2.5-1H8.4c-.6 0-1.1.4-1.2 1L5 19h2z"/>
+              <path fill="#000000" d="M18.5 8.4c-.3 2.3-2 3.6-4.3 3.6h-1.4c-.4 0-.8.3-.9.7L10.8 19H8.6l1.4-8.8c.1-.6.6-1 1.2-1h4.1c1.1 0 2.1-.3 3.2-.8z"/>
+            </svg>
+          </div>
+
+          <h3 class="text-xl font-semibold mb-2">GIVE VIA PAYPAL</h3>
+          <p class="text-gray-300">
+            Give conveniently through PayPal using our secure online payment option. It’s a simple and trusted way to support our mission from anywhere.
+          </p>
+        </div>
+
+
+      </div>
     </div>
   </section>
-  
-  <!-- Other Ways to Give Section -->
-  <section class="py-16 lg:py-24 bg-white">
-    <div class="container mx-auto px-6 max-w-5xl">
-       <div class="text-center mb-12">
-        <h2 class="text-4xl md:text-5xl font-bold text-church-dark">Other Ways to Give</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <!-- Text to Give -->
-          <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
-            <h3 class="text-2xl font-bold text-church-dark mb-2">Text to Give</h3>
-            <p class="text-gray-600 leading-relaxed">Text "CEDARCREST" to 123-456-7890 to give via text.</p>
-          </div>
-          <!-- In Person -->
-          <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
-            <h3 class="text-2xl font-bold text-church-dark mb-2">In Person</h3>
-            <p class="text-gray-600 leading-relaxed">You can give in person during our weekend services via cash or check.</p>
-          </div>
-          <!-- Mail -->
-          <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
-            <h3 class="text-2xl font-bold text-church-dark mb-2">By Mail</h3>
-            <p class="text-gray-600 leading-relaxed">Mail your gift to: 1234 Church Rd, Anytown, USA 12345</p>
-          </div>
-      </div>
-    </div>
-  </section>
+
+
+
+  <!-- FAQ SECTION -->
+  <div class="faq-container">
+    <h1 class="faq-title">Giving FAQs</h1>
+    <mat-accordion multi="true" class="faq-accordion">
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title> What is tithing? </mat-panel-title> </mat-expansion-panel-header>
+      <p> Tithing is giving the first 10% of your income to God. It is a biblical principle of worship and trust.
+        <span class="faq-scripture">(Malachi 3:10)</span> </p>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title> What is the difference between tithes and offerings? </mat-panel-title>
+      </mat-expansion-panel-header> <p> Tithes are the first 10%. Offerings are gifts given above and beyond the tithe.
+      <span class="faq-scripture">(2 Corinthians 9:6–7)</span> </p>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title> How is my giving used?
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <p> Giving supports ministry, outreach, missions, discipleship, and the operations of the church.
+        <span class="faq-scripture">(Acts 4:32–35)</span> </p>
+    </mat-expansion-panel>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title> Is online giving secure? </mat-panel-title>
+      </mat-expansion-panel-header> <p> Yes. We use encrypted, secure giving platforms to protect your information. </p>
+    </mat-expansion-panel>
+  </mat-accordion> </div>
+
+
+
+
+
 </main>

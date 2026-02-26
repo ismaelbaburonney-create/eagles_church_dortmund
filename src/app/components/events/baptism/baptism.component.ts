@@ -33,4 +33,6 @@ export class BaptismComponent implements AfterViewInit {
 
     images.forEach(image => observer.observe(image));
   }
+
+
 }

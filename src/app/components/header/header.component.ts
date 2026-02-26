@@ -17,11 +17,11 @@ export class HeaderComponent {
       path: '/about/about-us',
       children: [
         { name: 'About Us', path: '/about/about-us' },
+        { name: 'Church Staff', path: '/about/church-staff' },
         { name: 'Our Pastor', path: '/about/our-pastor' },
         { name: 'Faith Statement', path: '/about/faith-statement' },
         { name: 'Our Mission', path: '/about/our-mission' },
         { name: 'History', path: '/about/history' },
-        { name: 'Church Staff', path: '/about/church-staff' },
         { name: 'Gallery', path: '/about/gallery' },
       ]
     },
@@ -43,12 +43,31 @@ export class HeaderComponent {
       name: 'Connect',
       path: '/connect',
       children: [
-        { name: 'Connect', path: '/connect' },
-        { name: 'Bible Studies', path: '/connect/bible-studies' },
+        { name: 'Small Groups', path: '/connect/small-groups' },
+        { name: 'Volunteer', path: '/connect/volunteer' },
         { name: 'Ministries', path: '/connect/ministries' },
-        { name: 'Prayer Meeting', path: '/connect/prayer' },
-        { name: 'Service Teams', path: '/connect/teams' },
-        { name: 'Upcoming Church Dates', path: '/events' },
+        { name: 'Evangelism and Outreach', path: '/connect/evangelism-and-outreach' },
+      ]
+    },
+    {
+      name: 'Care',
+      path: '/care',
+      children: [
+        { name: 'Counselling', path: '/care/counselling' },
+        { name: 'Grief Support', path: '/care/grief-support' },
+        { name: 'Hospital Visitation', path: '/care/hospital-visitation' },
+        { name: 'Memorial Service', path: '/care/memorial-service' },
+        { name: 'Mental Health', path: '/care/mental-health' },
+      ]
+    },
+    {
+      name: 'Training',
+      path: '/training',
+      children: [
+        { name: 'Water Baptism Class', path: '/training/water-baptism-class' },
+        { name: 'Music Training', path: '/training/music-training' },
+        { name: 'Leadership Development', path: '/training/leadership-development' },
+        { name: 'Marriage Preparation Course', path: '/training/marriage-preparation-course' },
       ]
     },
     { name: 'Contact Us', path: '/contact' },

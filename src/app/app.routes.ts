@@ -21,16 +21,9 @@ export const APP_ROUTES: Routes = [
   },
   { path:'events', loadChildren:() =>       import('./components/events/events.module').then(m => m.EventsModule)
   },
-  // Placeholder routes for the About submenu
-  { path: 'connect', component: ConnectComponent },
-  // Placeholder routes for the Connect submenu
-  { path: 'connect/bible-studies', component: ConnectComponent },
-  { path: 'connect/ministries', component: ConnectComponent },
-  { path: 'connect/prayer', component: ConnectComponent },
-  { path: 'connect/teams', component: ConnectComponent },
+  { path:'connect', loadChildren:() =>       import('./components/connect/connect.module').then(m => m.ConnectModule)
+  },
 
-  { path: 'next-steps', component: NextStepsComponent },
-  // Placeholder routes for the Events submenu
 
   { path: 'impact', component: ImpactComponent },
   { path: 'give', component: GiveComponent },
