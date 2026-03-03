@@ -6,6 +6,10 @@ import {KidsComponent} from './components/home/kids/kids.component';
 import {StudentsComponent} from './components/home/students/students.component';
 import {SmallGroupsComponent} from './components/home/small-groups/small-groups.component';
 import {ContactUsComponent} from './components/contact-us/contact-us.component';
+import {LoginComponent} from './login/login.component';
+import {SignUpComponent} from './sign-up/sign-up.component';
+import {PrivacyPolicyComponent} from './privacy-policy/privacy-policy.component';
+import {ImpressumComponent} from './impressum/impressum.component';
 
 export const APP_ROUTES: Routes = [
   { path: '', component: HomeComponent },
@@ -29,6 +33,10 @@ export const APP_ROUTES: Routes = [
   { path: 'impact', component: ImpactComponent },
   { path: 'give', component: GiveComponent },
   { path: 'contact', component: ContactUsComponent },
+  { path: 'login', component: LoginComponent  },
+  { path: 'sign-up', component: SignUpComponent  },
+  { path: 'privacy-policy', component: PrivacyPolicyComponent  },
+  { path: 'impressum', component: ImpressumComponent  },
 
   { path: '**', redirectTo: '', pathMatch: 'full' }
 ];

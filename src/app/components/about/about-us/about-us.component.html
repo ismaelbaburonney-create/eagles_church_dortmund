@@ -2,7 +2,7 @@
   <!-- Hero Section -->
   <section
     class="relative flex items-center justify-center h-[50vh] bg-center bg-cover text-white"
-    style="background-image: url('/eagles_15.jpg');"
+    style="background-image: url('/eagles_84.jpg');"
   >
     <div class="absolute inset-0 bg-black/50"></div>
 
@@ -83,22 +83,22 @@
   </section>
 
   <!-- Meet Our Team Section -->
-  <section class="py-16 lg:py-24 bg-gray-50">
-    <div class="container mx-auto px-6">
-      <div class="text-center mb-12">
-        <h2 class="text-4xl md:text-5xl font-bold text-church-dark">Meet Our Team</h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-        @for (member of team; track member.name) {
-          <div class="text-center group">
-            <div class="relative w-full aspect-square mx-auto mb-4 overflow-hidden rounded-lg shadow-lg">
-              <img [src]="member.imageUrl" [alt]="member.name" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-            </div>
-            <h3 class="text-xl font-bold text-church-dark">{{ member.name }}</h3>
-            <p class="text-church-gold font-medium">{{ member.role }}</p>
-          </div>
-        }
-      </div>
-    </div>
-  </section>
+<!--  <section class="py-16 lg:py-24 bg-gray-50">-->
+<!--    <div class="container mx-auto px-6">-->
+<!--      <div class="text-center mb-12">-->
+<!--        <h2 class="text-4xl md:text-5xl font-bold text-church-dark">Meet Our Team</h2>-->
+<!--      </div>-->
+<!--      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">-->
+<!--        @for (member of team; track member.name) {-->
+<!--          <div class="text-center group">-->
+<!--            <div class="relative w-full aspect-square mx-auto mb-4 overflow-hidden rounded-lg shadow-lg">-->
+<!--              <img [src]="member.imageUrl" [alt]="member.name" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">-->
+<!--            </div>-->
+<!--            <h3 class="text-xl font-bold text-church-dark">{{ member.name }}</h3>-->
+<!--            <p class="text-church-gold font-medium">{{ member.role }}</p>-->
+<!--          </div>-->
+<!--        }-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </section>-->
 </main>

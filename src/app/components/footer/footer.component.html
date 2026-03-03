@@ -40,20 +40,20 @@
 
     <!-- Quick Links -->
     <div class="flex flex-col items-center md:items-start space-y-2">
-      <h3 class="text-xl font-semibold uppercase mb-2">About</h3>
-      <a href="#" class="text-gray-400 hover:text-white transition">About Us</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Faith Statement</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Our Mission</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Gallery</a>
+      <h3 class="text-xl font-semibold uppercase mb-2" >About</h3>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/about-us">About Us</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/faith-statement">Faith Statement</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/our-mission">Our Mission</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/gallery">Gallery</a>
     </div>
 
     <!-- Events -->
     <div class="flex flex-col items-center md:items-start space-y-2">
       <h3 class="text-xl font-semibold uppercase mb-2">Events</h3>
-      <a href="#" class="text-gray-400 hover:text-white transition">Upcoming Events</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Sunday Service</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Holy Communion</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Baptism Service</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/upcoming-events">Upcoming Events</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/sunday-service">Sunday Service</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/holy-communion">Holy Communion</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/baptism">Baptism Service</a>
 
 
     </div>
@@ -61,16 +61,21 @@
     <!-- Media & Social -->
     <div class="flex flex-col items-center md:items-start space-y-2">
       <h3 class="text-xl font-semibold uppercase mb-2">Connect</h3>
-      <a href="#" class="text-gray-400 hover:text-white transition">Small Groups</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Volunteer</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Ministries</a>
-      <a href="#" class="text-gray-400 hover:text-white transition">Evangelismn</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/small-groups">Small Groups</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/volunteer">Volunteer</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/ministries">Ministries</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/evangelism-and-outreach">Evangelismn</a>
 
 
     </div>
   </div>
 
   <div class="border-t border-gray-700 mt-10 pt-6 text-center text-gray-500">
+    <div class="mb-4 space-x-4">
+      <a routerLink="/impressum" class="hover:text-white underline">Impressum</a>
+      <a routerLink="/privacy-policy" class="hover:text-white underline">Privacy Policy</a>
+    </div>
+
     <p>&copy; 2026 Eagles International Church e.V. Made with love by Ismael.</p>
   </div>
 </footer>
