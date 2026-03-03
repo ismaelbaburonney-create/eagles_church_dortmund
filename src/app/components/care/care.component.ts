@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
+import {RouterOutlet} from '@angular/router';
 
 @Component({
   selector: 'app-care',
-  imports: [],
+  imports: [
+    RouterOutlet
+  ],
   templateUrl: './care.component.html',
   styleUrl: './care.component.scss'
 })

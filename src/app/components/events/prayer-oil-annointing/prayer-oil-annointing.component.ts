@@ -1,11 +1,39 @@
-import { Component } from '@angular/core';
+import {AfterViewInit, Component} from '@angular/core';
+import {
+  MatAccordion,
+  MatExpansionPanel,
+  MatExpansionPanelHeader,
+  MatExpansionPanelTitle
+} from '@angular/material/expansion';
 
 @Component({
   selector: 'app-prayer-oil-annointing',
-  imports: [],
+  imports: [
+    MatExpansionPanel,
+    MatExpansionPanelHeader,
+    MatExpansionPanelTitle,
+    MatAccordion
+  ],
   templateUrl: './prayer-oil-annointing.component.html',
   styleUrl: './prayer-oil-annointing.component.scss'
 })
-export class PrayerOilAnnointingComponent {
+export class PrayerOilAnnointingComponent implements AfterViewInit {
+
+  ngAfterViewInit(): void {
+    const images = document.querySelectorAll('.reveal-image');
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    images.forEach(image => observer.observe(image));
+  }
 
 }
+
+

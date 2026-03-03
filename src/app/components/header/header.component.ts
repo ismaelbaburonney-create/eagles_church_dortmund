@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+  import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -41,7 +41,7 @@ export class HeaderComponent {
     { name: 'Give', path: '/give' },
     {
       name: 'Connect',
-      path: '/connect',
+      path: '/connect/small-groups',
       children: [
         { name: 'Small Groups', path: '/connect/small-groups' },
         { name: 'Volunteer', path: '/connect/volunteer' },
@@ -51,23 +51,20 @@ export class HeaderComponent {
     },
     {
       name: 'Care',
-      path: '/care',
+      path: '/care/counselling',
       children: [
         { name: 'Counselling', path: '/care/counselling' },
-        { name: 'Grief Support', path: '/care/grief-support' },
         { name: 'Hospital Visitation', path: '/care/hospital-visitation' },
         { name: 'Memorial Service', path: '/care/memorial-service' },
-        { name: 'Mental Health', path: '/care/mental-health' },
       ]
     },
     {
       name: 'Training',
-      path: '/training',
+      path: '/training/music-class',
       children: [
-        { name: 'Water Baptism Class', path: '/training/water-baptism-class' },
-        { name: 'Music Training', path: '/training/music-training' },
+        { name: 'Music Training', path: '/training/music-class' },
         { name: 'Leadership Development', path: '/training/leadership-development' },
-        { name: 'Marriage Preparation Course', path: '/training/marriage-preparation-course' },
+        { name: 'Marriage Preparation Course', path: '/training/marriage-preparation' },
       ]
     },
     { name: 'Contact Us', path: '/contact' },

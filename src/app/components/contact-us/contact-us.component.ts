@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SeoServiceService } from '../../services/seo-service.service';
 import { ChurchInfoService } from '../../services/church-info.service';
+import {exhaustMap} from 'rxjs';
 
 @Component({
   selector: 'app-contact-us',
@@ -22,6 +23,15 @@ export class ContactUsComponent implements OnInit, OnDestroy {
     "Let all things be done for building up the church. — 1 Corinthians 14:26",
     "Go and make disciples of all nations. — Matthew 28:19"
   ];
+
+  emailId1 ="eagleschurchint@yahoo.com";
+  emaildId2="geraldyankey@hotmail.com";
+  phoneNumber1 ="+49-15730134105";
+  phoneNumber2 ="015750089448";
+  phoneNumber3 ="015167260868";
+  phoneNumber4 ="017682310573";
+  phoneNumber5 ="015214292846";
+
 
 
   currentVerse: string = "";
@@ -55,4 +65,6 @@ export class ContactUsComponent implements OnInit, OnDestroy {
       clearInterval(this.intervalId);
     }
   }
+
+  protected readonly exhaustMap = exhaustMap;
 }
