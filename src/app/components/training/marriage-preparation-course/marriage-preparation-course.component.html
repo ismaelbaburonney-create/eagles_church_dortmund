@@ -80,14 +80,60 @@
         </div>
 
         <div class="button-group">
-          <button class="btn-primary">Register for Marriage Class</button>
-          <button class="btn-secondary">Contact Marriage Team</button>
+
+          <a class="btn-primary"
+             [href]="whatsappLink"
+             target="_blank">
+            Register via WhatsApp
+          </a>
+
+          <a class="btn-secondary"
+             [href]="emailLink">
+            Send Email Inquiry
+          </a>
+
         </div>
       </div>
 
       <div class="section-image reveal-image">
         <img src="/eagles_85.jpg" alt="Marriage Workshop">
       </div>
+    </section>
+
+    <section class="contact-section">
+
+      <h2>Contact Marriage Ministry Team</h2>
+
+      <p>
+        If you have questions about the Marriage Preparation Class,
+        please contact our Marriage Ministry Team.
+      </p>
+
+      <div class="contact-card">
+
+        <p>
+          <strong>Phone:</strong>
+          <a [href]="'tel:' + marriageTeamPhone">
+            +49 157 50089448
+          </a>
+        </p>
+
+        <p>
+          <strong>WhatsApp:</strong>
+          <a [href]="whatsappLink" target="_blank">
+            Message the Marriage Team
+          </a>
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          <a [href]="emailLink">
+            {{email}}
+          </a>
+        </p>
+
+      </div>
+
     </section>
 
   </div>

@@ -19,6 +19,29 @@ import {
 })
 export class MarriagePreparationCourseComponent implements AfterViewInit {
 
+  email = "eagleschurchint@yahoo.com";
+  marriageTeamPhone = "4915750089448";
+
+
+  message = `Hello Marriage Ministry Team,
+
+I would like to register for the Marriage Preparation Class.
+
+Name:
+Partner Name:
+Preferred Contact Number:
+Preferred Start Date:
+
+Thank you.`;
+
+  get whatsappLink(): string {
+    return `https://wa.me/${this.marriageTeamPhone}?text=${encodeURIComponent(this.message)}`;
+  }
+
+  get emailLink(): string {
+    return `mailto:${this.email}?subject=Marriage Preparation Class&body=${encodeURIComponent(this.message)}`;
+  }
+
   ngAfterViewInit(): void {
     const images = document.querySelectorAll('.reveal-image');
 

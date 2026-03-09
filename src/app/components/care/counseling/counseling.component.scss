@@ -107,6 +107,25 @@
   }
 }
 
+.form-submission {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.form-submission .button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.form-submission .note {
+  margin-top: 20px;
+  font-style: italic;
+  color: #555;
+}
+
 /* FAQ */
 .faq-container {
   max-width: 900px;
@@ -131,4 +150,11 @@
 .reveal-image.active {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+.form-instruction{
+  margin: 15px 0 25px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
 }

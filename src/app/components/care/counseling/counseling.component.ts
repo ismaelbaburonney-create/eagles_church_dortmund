@@ -19,6 +19,30 @@ import {
 })
 export class CounselingComponent implements AfterViewInit {
 
+
+  whatsappNumber = "4915750089448"; // Marriage/Counseling Team WhatsApp
+  email = "eagleschurchint@yahoo.com";
+
+  message = `Hello Counseling Team,
+
+I have completed the Counseling Request Form and would like to submit it.
+
+Name:
+Type of Counseling:
+Preferred Contact Method:
+Preferred Date/Time:
+
+Thank you.`;
+
+  get whatsappLink(): string {
+    const cleaned = this.whatsappNumber.replace(/[^\d]/g, '');
+    return `https://wa.me/${cleaned}?text=${encodeURIComponent(this.message)}`;
+  }
+
+  get emailLink(): string {
+    return `mailto:${this.email}?subject=Counseling Request Form&body=${encodeURIComponent(this.message)}`;
+  }
+
   ngAfterViewInit(): void {
     const images = document.querySelectorAll('.reveal-image');
 

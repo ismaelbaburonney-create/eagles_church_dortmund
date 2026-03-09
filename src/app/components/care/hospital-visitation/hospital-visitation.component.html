@@ -33,7 +33,7 @@
       </div>
 
       <div class="section-image reveal-image">
-        <img src="/hospital_1.jpg" alt="Pastoral Hospital Visit">
+        <img src="/hospital_3.jpg" alt="Pastoral Hospital Visit">
       </div>
     </section>
 
@@ -84,14 +84,71 @@
         </p>
 
         <div class="button-group">
-          <button class="btn-primary">Request a Visit</button>
-          <button class="btn-secondary">Contact Church Office</button>
+
+          <!-- WhatsApp -->
+          <a class="btn-primary"
+             [href]="whatsappLink"
+             target="_blank">
+
+            Contact WhatsApp Care Team
+
+          </a>
+
+          <!-- Email -->
+          <a class="btn-secondary"
+             [href]="emailLink">
+
+            Send Email Request
+
+          </a>
+
         </div>
       </div>
 
       <div class="section-image reveal-image">
-        <img src="/hospital_3.jpg" alt="Church Care Team">
+        <img src="/hospital_1.jpg" alt="Church Care Team">
       </div>
+    </section>
+
+    <!-- SECTION 4 -->
+
+
+    <section class="emergency-contact">
+
+      <h2>Emergency Hospital Visitation Contact</h2>
+
+      <p>
+        If someone from our church is hospitalized urgently, please contact
+        our Care & Counselling Team immediately.
+      </p>
+
+      <div class="contact-list">
+
+        <div class="contact-card" *ngFor="let contact of contacts">
+
+          <h4>{{contact.name}}</h4>
+
+<!--          <p>-->
+<!--            <a [href]="'tel:' + contact.phone">-->
+<!--              {{contact.phone}}-->
+<!--            </a>-->
+<!--          </p>-->
+
+          <a class="whatsapp-btn"
+             [href]="getWhatsappLink(contact.phone)"
+             target="_blank">
+            WhatsApp
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="email-contact">
+        <strong>Email:</strong>
+        <a [href]="'mailto:' + email">{{email}}</a>
+      </div>
+
     </section>
 
   </div>

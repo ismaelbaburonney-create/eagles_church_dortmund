@@ -92,9 +92,20 @@
           </p>
         </div>
 
+        <p class="form-instruction">
+          After completing the form, please submit it in person or email it to
+          <strong>eagleschurchint&#64;yahoo.com</strong> or
+          <strong>geraldyankey&#64;hotmail.com</strong>.
+          You may also contact the church office to request an appointment.
+          A counselor will reach out to arrange a suitable time once your request is received.
+        </p>
+
         <div class="button-group">
           <a href="/eagles_english.pdf" download class="btn-primary">
-            Download Application Form
+            Download Application Form (English)
+          </a>
+          <a href="/eagles_german.pdf" download class="btn-primary">
+            Download Application Form (Deutsch)
           </a>
         </div>
 
@@ -104,6 +115,30 @@
       <div class="section-image reveal-image">
         <img src="/eagles_31.jpg" alt="Prayer and Hope">
       </div>
+    </section>
+
+    <section class="form-submission">
+      <h2>Submit Your Counseling Form</h2>
+      <p>
+        You can fill out the counseling form in <strong>English</strong> or <strong>Deutsch</strong>.
+        Once completed, submit it through <strong>email</strong> or directly via <strong>WhatsApp</strong> for faster response.
+      </p>
+
+      <div class="button-group">
+        <!-- Download Forms -->
+
+        <!-- Send Form -->
+        <a [href]="emailLink" class="btn-secondary">
+          Send via Email
+        </a>
+        <a [href]="whatsappLink" target="_blank" class="btn-secondary">
+          Send via WhatsApp
+        </a>
+      </div>
+
+      <p class="note">
+        After receiving your submission, a counselor will reach out to schedule a suitable time.
+      </p>
     </section>
 
   </div>
