@@ -1,3 +1,4 @@
+/* TOOLTIP */
 .tooltip-text {
   visibility: hidden;
   opacity: 0;
@@ -14,20 +15,26 @@
   transition: 0.3s ease;
 }
 
+/* VIDEO */
 .video-wrapper {
   position: relative;
-  padding-bottom: 56.25%; /* 16:9 ratio */
+  width: 100%;
+  padding-bottom: 56.25%;
   height: 0;
 }
 
 .video-wrapper iframe {
   position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
+  left: 0;
+  top: 0;
 }
 
+
+/* ============================= */
+/* LEADER SECTION */
+/* ============================= */
 
 .leader-section {
   background-color: #000;
@@ -54,7 +61,6 @@
   object-fit: cover;
 }
 
-/* TEXT */
 .leader-content {
   flex: 1;
 }
@@ -87,13 +93,18 @@
 }
 
 .leader-bio {
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.8;
   margin-bottom: 16px;
   color: #e6e6e6;
+
+  text-align: justify;
+  hyphens: auto;              /* improves spacing */
+  word-spacing: 0.05em;       /* smoother spacing */
 }
 
 /* SOCIAL ICONS */
+
 .leader-socials {
   display: flex;
   gap: 16px;
@@ -117,21 +128,10 @@
   color: #000;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .leader-container {
-    flex-direction: column;
-  }
 
-  .leader-image-wrapper {
-    width: 100%;
-  }
-}
-
-
-
-//TEAM MEMBERS
-
+/* ============================= */
+/* TEAM MEMBERS */
+/* ============================= */
 
 .discipleship-section {
   background-color: #000;
@@ -157,15 +157,19 @@
 
 .disciple-card {
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .disciple-image {
   width: 100%;
   max-width: 260px;
-  height: 350px;
+  height: 320px;
   object-fit: cover;
   border-radius: 6px;
-  margin-bottom: 20px;
+  margin: 0 auto 20px auto;
+  display: block;
 }
 
 .disciple-name {
@@ -199,28 +203,29 @@
   color: #000;
 }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  .discipleship-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+
+/* ============================= */
+/* ANIMATION */
+/* ============================= */
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
 }
 
-@media (max-width: 600px) {
-  .discipleship-grid {
-    grid-template-columns: 1fr;
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
-
-.fade-in-up { opacity: 0; transform: translateY(30px); animation: fadeUp 1s ease forwards; } @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-
-
 
 .verse-fade {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 1.2s ease, transform 1.2s ease;
-  color: #1a202c; /* dark gray, visible on bg-gray-50 */
+  color: #1a202c;
 }
 
 .fade-in {
@@ -229,3 +234,113 @@
 }
 
 
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+
+/* Large tablets */
+@media (max-width: 1024px) {
+
+  .leader-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .leader-image-wrapper {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .discipleship-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+
+  .discipleship-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+  .leader-section {
+    padding: 60px 16px;
+  }
+
+  .leader-title {
+    font-size: 26px;
+  }
+
+  .leader-name {
+    font-size: 22px;
+  }
+
+  .leader-bio {
+
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    color: #e6e6e6;
+
+    text-align: justify;
+    hyphens: auto;              /* improves spacing */
+    word-spacing: 0.05em;       /* smoother spacing */
+
+  }
+
+  .discipleship-section {
+    padding: 60px 16px;
+  }
+
+  .discipleship-title {
+    font-size: 26px;
+  }
+
+  .discipleship-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .disciple-image {
+    height: 260px;
+    max-width: 220px;
+  }
+
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+
+  .disciple-image {
+    height: 230px;
+  }
+
+  .leader-title {
+    font-size: 22px;
+  }
+
+  .leader-name {
+    font-size: 20px;
+  }
+
+}
+@media (max-width: 600px) {
+
+  .discipleship-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .disciple-image {
+    max-width: 220px;
+    height: 260px;
+  }
+
+}

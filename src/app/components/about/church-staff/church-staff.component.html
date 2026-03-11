@@ -3,14 +3,17 @@
 
   <!-- Hero Section -->
   <section
-    class="relative h-[50vh] bg-cover bg-center flex items-center justify-center text-white"
+    class="relative h-[40vh] md:h-[50vh] lg:h-[60vh] bg-cover bg-center flex items-center justify-center text-white"
     style="background-image: url('/eagles_14.jpg');"
   >
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">CHURCH TEAM MEMBERS</h1>
-      <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
-         1 Corinthians 12:27 -  Now you are the body of Christ and individually members of it.
+      <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold tracking-tight">
+        CHURCH TEAM MEMBERS
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
+        1 Corinthians 12:27 - Now you are the body of Christ and individually members of it.
       </p>
     </div>
   </section>
@@ -19,10 +22,10 @@
     <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
       <!-- Video Section -->
-      <div class="lg:w-1/2">
-        <div class="aspect-w-16 aspect-h-9">
+      <div class="lg:w-1/2 w-full">
+        <div class="video-wrapper">
           <iframe
-            class="rounded-lg shadow-2xl w-3/4 h-96 mx-auto"
+            class="rounded-lg shadow-2xl"
             [src]="safeVideoUrl"
             title="Church Vision Video"
             frameborder="0"
@@ -50,7 +53,7 @@
       <!-- IMAGE -->
       <div class="leader-image-wrapper">
         <img
-          src="/gerald_yankey.jpeg"
+          src="/gerald_yankey_3.jpeg"
           alt="Senior Pastor"
           class="leader-image"
         />
@@ -222,7 +225,7 @@
 
       <!-- TEAM MEMBER 4 -->
       <div class="disciple-card">
-        <img src="/gerald_yankey.jpeg" alt="First Impressions" class="disciple-image" />
+        <img src="/gerald_yankey_2.jpeg" alt="First Impressions" class="disciple-image" />
         <h3 class="disciple-name">Name Four</h3>
         <p class="disciple-role">Lead Pastor</p>
         <a href="#" class="disciple-email">
@@ -232,8 +235,6 @@
 
     </div>
   </section>
-
-
 
 
   <section class="flex flex-wrap items-center justify-between bg-gray-100 p-10 font-sans">
