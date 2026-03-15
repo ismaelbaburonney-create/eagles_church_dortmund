@@ -43,6 +43,7 @@ export class HeaderComponent {
       name: 'Connect',
       path: '/connect/small-groups',
       children: [
+        {name:'New Here', path:'/connect/new-here'},
         { name: 'Small Groups', path: '/connect/small-groups' },
         { name: 'Volunteer', path: '/connect/volunteer' },
         { name: 'Ministries', path: '/connect/ministries' },
@@ -62,9 +63,14 @@ export class HeaderComponent {
       name: 'Training',
       path: '/training/music-class',
       children: [
+        { name: 'Alpha Course', path: '/training/alpha-course' },
         { name: 'Music Training', path: '/training/music-class' },
+        { name: 'Evangelism Training', path: '/training/evangelism-training' },
         { name: 'Leadership Development', path: '/training/leadership-development' },
+        { name: 'Prayer & Intercession', path: '/training/prayer-training' },
         { name: 'Marriage Preparation Course', path: '/training/marriage-preparation' },
+
+
       ]
     },
     { name: 'Contact Us', path: '/contact' },

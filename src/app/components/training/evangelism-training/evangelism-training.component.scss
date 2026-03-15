@@ -1,0 +1,145 @@
+.hero-text {
+  font-size: 1.2rem;
+  margin-top: 20px;
+  color: #fff;
+}
+
+/* SECTION LAYOUT */
+.section-container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 80px;
+  flex-wrap: wrap;
+}
+
+.section.reverse {
+  flex-direction: row-reverse;
+}
+
+.section-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.section-text h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.section-text p {
+  line-height: 1.7;
+  color: #444;
+}
+
+/* IMAGE */
+.section-image {
+  flex: 1;
+  min-width: 300px;
+  overflow: hidden;
+}
+
+.section-image img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: transform 1.2s ease;
+}
+
+.section-image:hover img {
+  transform: scale(1.05);
+}
+
+/* VERSE BOX */
+.highlight-box {
+  background: #f9f7f2;
+  padding: 20px;
+  border-left: 5px solid #4caf50; /* green for growth & outreach */
+  border-radius: 8px;
+  margin: 20px 0;
+  font-style: italic;
+}
+
+/* BUTTONS */
+.button-group {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #388e3c;
+}
+
+.btn-secondary {
+  background: #555;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+}
+
+.btn-secondary:hover {
+  background: #333;
+}
+
+/* FAQ */
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.faq-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+/* SCROLL ANIMATION */
+.reveal-image {
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: all 1s cubic-bezier(.17,.67,.83,.67);
+}
+
+.reveal-image.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .section.reverse {
+    flex-direction: column;
+  }
+
+  .button-group {
+    justify-content: center;
+  }
+}
