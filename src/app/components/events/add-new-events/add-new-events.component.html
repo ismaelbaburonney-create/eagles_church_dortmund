@@ -1,0 +1,75 @@
+<div class="event-wrapper">
+
+  <!-- LEFT SIDE FORM -->
+  <div class="left-panel">
+    <h2 class="form-title">Add New Event</h2>
+
+
+    <form #addEvent="ngForm" (ngSubmit)="onSubmit()" class="event-form">
+
+      <div class="form-group">
+        <label>Event Title</label>
+        <input type="text" name="title" [(ngModel)]="events.title" required />
+      </div>
+
+      <div class="form-group">
+        <label>Event Description</label>
+        <textarea name="description" [(ngModel)]="events.description" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Event Date</label>
+        <input type="date" name="date" [(ngModel)]="events.date" required />
+      </div>
+
+      <div class="form-group">
+        <label>Event Time</label>
+        <input type="time" name="time" [(ngModel)]="events.time" required />
+      </div>
+
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" name="location" [(ngModel)]="events.location" required />
+      </div>
+
+      <div class="form-group">
+        <label>Contact Person</label>
+        <input type="text" name="contact_person" [(ngModel)]="events.contact_person" required />
+      </div>
+
+      <div class="form-group">
+        <label>Facebook Video Link</label>
+        <input
+          type="url"
+          name="facebook_video"
+          [(ngModel)]="events.facebook_video"
+          placeholder="https://www.facebook.com/..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Upload Flyer</label>
+        <input type="file" (change)="onFileSelected($event)" required />
+      </div>
+
+      <button type="submit" class="submit-btn">Create Event</button>
+    </form>
+
+  </div>
+
+  <!-- RIGHT SIDE IMAGE + TEXT -->
+  <div class="right-panel">
+    <div class="image-box">
+      <img *ngIf="previewUrl" [src]="previewUrl" alt="Flyer Preview" />
+    </div>
+
+    <h2 class="promo-title">Church Events</h2>
+    <p class="promo-text">
+      Discover our worship nights, outreach programs, and community gatherings.
+      Join us and be part of what God is doing in our church family.
+    </p>
+  </div>
+
+</div>
+
+

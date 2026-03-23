@@ -29,6 +29,7 @@ export class HeaderComponent {
       name: 'Events',
       path: '/events/upcoming-events',
       children: [
+        {name: 'Add New Events',path: '/events/add-events'},
         { name: 'Upcoming Events', path: '/events/upcoming-events' },
         { name: 'Sunday Service', path: '/events/sunday-service' },
         { name: 'Holy Communion', path: '/events/holy-communion' },

@@ -1,0 +1,43 @@
+<div class="event-card">
+  <div class="event-left">
+    <div class="event-info">
+      <h2> <strong>Title : </strong>  {{ event.title }}</h2>
+      <p> <strong>Description : </strong>{{ event.description }}</p>
+      <p> <strong>Date : </strong>
+        {{event.date | date:'d MMMM y' }}</p>
+      <p> <strong>Time : </strong>{{event.time}} hrs</p>
+      <p> <strong>Location : </strong>  {{event.location}}</p>
+      <p> <strong>Contact Person : </strong>{{event.contact_person}}</p>
+
+      <!-- ✅ Show message if event is passed -->
+      <div *ngIf="isEventPassed()" class="passed-banner">
+        <div class="banner-content">
+          <div class="text">
+            <h4 style="color: #dc3545">⏰ Event Completed</h4>
+            <p style="color: #dc3545">This event has already taken place.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="event-actions">
+      <button  (click)="onUpdate()">Update</button>
+      <button (click)="onDelete()">Delete</button>
+
+      <button
+        *ngIf="event.facebook_video"
+        class="watch-btn"
+        (click)="watchSermon()">
+        Watch Sermon ▶
+      </button>
+    </div>
+  </div>
+
+  <div class="event-flyer">
+    <img
+      [src]="event.flyer"
+      alt="{{ event.title }} Flyer"
+      (click)="openFlyer(event.flyer)"
+      style="cursor: pointer;"
+    />
+  </div>
+</div>

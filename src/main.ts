@@ -20,8 +20,8 @@ const firebaseConfig = {
   storageBucket: "eagles-internation-dortmund.firebasestorage.app",
   messagingSenderId: "806778947447",
   appId: "1:806778947447:web:d2e9c80399a3a211e20372",
-  measurementId: "G-L7XJSCVB83"
 };
+
 
 bootstrapApplication(AppComponent, {
   providers: [

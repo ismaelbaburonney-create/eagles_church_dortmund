@@ -1,0 +1,147 @@
+/* Event Card Container */
+.event-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 2rem;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Flex for desktop layout */
+.event-card .event-left,
+.event-card .event-flyer {
+  padding: 20px;
+}
+
+.event-card .event-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.event-card .event-info h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f3d81;
+  margin-bottom: 8px;
+}
+
+.event-card .event-info p {
+  font-size: 1rem;
+  color: #4b5563;
+  margin: 4px 0;
+}
+
+.event-card .event-info strong {
+  color: #0f3d81;
+}
+
+/* Event actions (buttons) */
+.event-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.event-actions button {
+  padding: 8px 16px;
+  background-color: #0f3d81;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.event-actions button:hover {
+  background-color: #fbbf24; /* golden hover accent */
+  color: #0f3d81;
+}
+
+/* Flyer Image */
+.event-card .event-flyer {
+  flex: 0 0 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-card .event-flyer img {
+  width: 100%;
+  max-width: 220px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.event-card .event-flyer img:hover {
+  transform: scale(1.05);
+}
+
+/* Passed Event Banner */
+.passed-banner {
+  margin-top: 15px;
+  background-color: #f8d7da;
+  border-left: 4px solid #dc3545;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+.passed-banner h4 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.passed-banner p {
+  margin: 2px 0 0 0;
+  font-size: 0.9rem;
+}
+
+/* Responsive Layout */
+@media (min-width: 768px) {
+  .event-card {
+    flex-direction: row;
+  }
+
+  .event-card .event-left {
+    flex: 1;
+  }
+
+  .event-card .event-flyer {
+    flex: 0 0 300px;
+  }
+}
+
+/* Optional: Smooth text and font */
+.event-card,
+.event-card p,
+.event-card h2 {
+  font-family: 'Inter', sans-serif;
+}
+
+.watch-btn {
+  padding: 8px 16px;
+  background-color: #1877f2; /* Facebook blue */
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.watch-btn:hover {
+  background-color: #145dbf;
+}

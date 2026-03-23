@@ -1,0 +1,152 @@
+/* ---------------- General Heading ---------------- */
+.heading-margin-top {
+  color: #0f3d81;
+  margin-top: 20px;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  text-align: center; /* centers the heading */
+
+}
+
+/* ---------------- Add Event Container ---------------- */
+.add-event {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Form container */
+.form-container {
+  flex: 1;
+}
+
+/* Form styling */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #333;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-group textarea {
+  height: 90px;
+  resize: vertical;
+}
+
+/* File input */
+.form-group input[type="file"] {
+  padding: 6px;
+}
+
+/* Submit button */
+form button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #0f3d81;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+form button[type="submit"]:hover {
+  background-color: #fbbf24;
+  color: #0f3d81;
+}
+
+/* ---------------- Flyer Preview ---------------- */
+.flyer-preview {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.flyer-preview img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.flyer-preview img:hover {
+  transform: scale(1.05);
+}
+
+/* ---------------- Watch Sermon Button ---------------- */
+.watch-btn {
+  padding: 8px 16px;
+  background-color: #1877f2; /* Facebook blue */
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  border: none;
+}
+
+.watch-btn:hover {
+  background-color: #145dbf;
+}
+
+/* ---------------- Responsive Layout ---------------- */
+@media (min-width: 768px) {
+  .add-event {
+    flex-direction: row;
+    gap: 40px;
+    align-items: flex-start; /* align form and flyer at top */
+  }
+
+  .form-container {
+    flex: 1.8; /* slightly less space for form */
+  }
+
+  .flyer-preview {
+    flex: 1.2; /* more space for flyer */
+    margin-top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .flyer-preview img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+  }
+}
