@@ -24,10 +24,13 @@ import {CommonModule} from '@angular/common';
 export class GiveComponent implements AfterViewInit, OnInit {
   readonly panelOpenState = signal(false);
   bankDetailsImage: string | null = null;
+  paypalImage: string | null = null;
 
   async ngOnInit() {
 
-    this.bankDetailsImage = "./donation_eagles.png"
+    this.bankDetailsImage = "./donation_eagles_1.png"
+    this.paypalImage = "./donation_eagles_2.png"
+
 
   }
 
@@ -52,6 +55,16 @@ export class GiveComponent implements AfterViewInit, OnInit {
       const newTab = window.open();
       if (newTab) {
         newTab.document.write(`<img src="${this.bankDetailsImage}" style="width:100%">`);
+      }
+    }
+  }
+
+  // Open image in a new tab (optional)
+  openPaypalBankDetails() {
+    if (this.paypalImage) {
+      const newTab = window.open();
+      if (newTab) {
+        newTab.document.write(`<img src="${this.paypalImage}" style="width:100%">`);
       }
     }
   }

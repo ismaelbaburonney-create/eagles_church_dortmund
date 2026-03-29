@@ -1,15 +1,35 @@
-  import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+  import {ChangeDetectionStrategy, Component, OnInit, signal} from '@angular/core';
 import { RouterLink } from '@angular/router';
+  import {AuthService} from '../../services/auth.service';
+  import {CommonModule} from '@angular/common';
+  import {AddChurchMemberComponent} from '../connect/add-church-member/add-church-member.component';
+  import {ChurchMemberListComponent} from '../connect/church-member-list/church-member-list.component';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  imports: [RouterLink, CommonModule],
   templateUrl: './header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit{
+
+  // 🔐 Replace this with real auth service later
+  isLoggedIn = signal(false);
+
   isMenuOpen = signal(false);
   openMobileSubmenu = signal<string | null>(null);
+
+  constructor( private authService:AuthService
+  ) {
+  }
+
+  ngOnInit(): void {
+    // ✅ Subscribe and sync signal with auth state
+    this.authService.isLoggedIn().subscribe(status => {
+      this.isLoggedIn.set(status);
+    });
+  }
+
 
   navItems = [
     {
@@ -29,7 +49,7 @@ export class HeaderComponent {
       name: 'Events',
       path: '/events/upcoming-events',
       children: [
-        {name: 'Add New Events',path: '/events/add-events'},
+        {name: 'Add New Events',path: '/events/add-events',requiresAuth: true },
         { name: 'Upcoming Events', path: '/events/upcoming-events' },
         { name: 'Sunday Service', path: '/events/sunday-service' },
         { name: 'Holy Communion', path: '/events/holy-communion' },
@@ -49,6 +69,8 @@ export class HeaderComponent {
         { name: 'Volunteer', path: '/connect/volunteer' },
         { name: 'Ministries', path: '/connect/ministries' },
         { name: 'Evangelism and Outreach', path: '/connect/evangelism-and-outreach' },
+        { name: 'Add New Church Member', path: '/connect/add-church-member',requiresAuth: true },
+        { name: ' Church Member List', path: '/connect/church-member-list',requiresAuth: true },
       ]
     },
     {
@@ -91,4 +113,17 @@ export class HeaderComponent {
   toggleMobileSubmenu(itemName: string): void {
     this.openMobileSubmenu.update(current => current === itemName ? null : itemName);
   }
+  // 🔁 helper (optional)
+  isAllowed(child: any): boolean {
+    return !child.requiresAuth || this.isLoggedIn();
+  }
+
+
+
+
+  logout(){
+    this.authService.logout();
+  }
+
+
 }

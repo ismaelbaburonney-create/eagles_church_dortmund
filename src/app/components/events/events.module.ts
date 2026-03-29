@@ -11,10 +11,11 @@ import {PrayerOilAnnointingComponent} from './prayer-oil-annointing/prayer-oil-a
 import {CommonModule} from '@angular/common';
 import {AddNewEventsComponent} from './add-new-events/add-new-events.component';
 import {UpdateUpcomingEventCardComponent} from './update-upcoming-event-card/update-upcoming-event-card.component';
+import {AuthGuard} from '@angular/fire/auth-guard';
 
 const routes = [
   { path:'', component: EventsComponent, children:[
-      { path: 'add-events', component: AddNewEventsComponent },
+      { path: 'add-events', component: AddNewEventsComponent, canActivate: [AuthGuard] },
       { path: 'upcoming-events', component: UpcomingEventsComponent },
       {path:'update-upcoming-events/:id',component: UpdateUpcomingEventCardComponent},
       { path: 'sunday-service', component: SundayServiceComponent },

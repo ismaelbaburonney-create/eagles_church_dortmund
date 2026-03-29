@@ -19,6 +19,21 @@ import {
 })
 export class MusicClassComponent implements AfterViewInit {
 
+  phoneNumber = "4915750089448";
+
+
+  message = `Hello Church Care Team,
+
+I would like to join the music class and would love to learn music and singing.
+
+Please let me know the next steps and how I can get involved.
+
+Thank you.`;
+
+  get whatsappLink(): string {
+    return `https://wa.me/${this.phoneNumber}?text=${encodeURIComponent(this.message)}`;
+  }
+
   ngAfterViewInit(): void {
     const images = document.querySelectorAll('.reveal-image');
 

@@ -1,8 +1,9 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import {Component, OnInit, ChangeDetectorRef, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UpcomingEventCardComponent } from '../upcoming-event-card/upcoming-event-card.component';
 import { collection, collectionData, Firestore } from '@angular/fire/firestore';
 import { EventsModel } from '../../../models/Events.model';
+import {AuthService} from '../../../services/auth.service';
 
 @Component({
   selector: 'app-upcoming-events',
@@ -13,10 +14,14 @@ import { EventsModel } from '../../../models/Events.model';
 })
 export class UpcomingEventsComponent implements OnInit {
   events: EventsModel[] = [];
+  isLoggedIn = signal(false);
 
-  constructor(private fireStore: Firestore, private cdr: ChangeDetectorRef) {}
+  constructor(private fireStore: Firestore, private cdr: ChangeDetectorRef, private authService:AuthService) {}
 
   ngOnInit(): void {
+
+
+
     const eventsCollection = collection(this.fireStore, 'events');
 
     collectionData(eventsCollection, { idField: 'id' }).subscribe((data: any) => {

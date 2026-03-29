@@ -56,3 +56,40 @@
   animation: verseReveal 1s ease-out forwards;
   animation-delay: 2.2s; /* appears after the 3 hero lines */
 }
+
+
+/* Update Button Styles */
+.update-btn {
+  position: absolute;
+  top: 1rem;       /* 16px from top */
+  right: 1rem;     /* 16px from right */
+  width: 2.5rem;   /* 40px */
+  height: 2.5rem;  /* 40px */
+  border-radius: 50%;
+  background-color: #facc15; /* Tailwind yellow-400 */
+  color: #000;
+  font-size: 1.25rem; /* slightly larger for ⟳ icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 50;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.update-btn:hover {
+  background-color: #eab308; /* Tailwind yellow-500 */
+  transform: scale(1.1);
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .update-btn {
+    width: 2rem;   /* 32px */
+    height: 2rem;  /* 32px */
+    font-size: 1rem;
+    top: 0.5rem;   /* 8px from top */
+    right: 0.5rem; /* 8px from right */
+  }
+}

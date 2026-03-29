@@ -20,8 +20,8 @@
       </div>
     </div>
     <div class="event-actions">
-      <button  (click)="onUpdate()">Update</button>
-      <button (click)="onDelete()">Delete</button>
+      <button *ngIf="isLoggedIn()"   (click)="onUpdate()">Update</button>
+      <button *ngIf="isLoggedIn()" (click)="onDelete()">Delete</button>
 
       <button
         *ngIf="event.facebook_video"

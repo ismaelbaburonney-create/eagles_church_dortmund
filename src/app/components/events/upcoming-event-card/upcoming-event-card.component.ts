@@ -1,8 +1,9 @@
-import {ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {deleteDoc, doc, Firestore, updateDoc} from '@angular/fire/firestore';
 import {Router} from '@angular/router';
 import {EventsModel} from '../../../models/Events.model';
+import {AuthService} from '../../../services/auth.service';
 
 
 @Component({
@@ -13,23 +14,27 @@ import {EventsModel} from '../../../models/Events.model';
 })
 export class UpcomingEventCardComponent implements OnInit{
   @Input() event!: EventsModel;   // 👈 single event input
+  isLoggedIn = signal(false);
 
   @Output() delete = new EventEmitter<string>();
   @Output() update = new EventEmitter<EventsModel>();
 
   @Input() isAdmin = false;
-  isLoggedIn = false;
 
 
   constructor(private fireStore: Firestore,
               private cdr: ChangeDetectorRef,
-              private router:Router) {
+              private router:Router,
+              private authService:AuthService) {
 
   }
 
   ngOnInit(): void {
     console.log("event video ", this.event.facebook_video)
 
+    this.authService.isLoggedIn().subscribe(status => {
+      this.isLoggedIn.set(status);
+    });
   }
 
 

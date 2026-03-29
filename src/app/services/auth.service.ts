@@ -40,19 +40,16 @@ export class AuthService {
 
   // login method
   login(email: string, password: string) {
-    this.fireauth.signInWithEmailAndPassword(email, password).then(res => {
-      if (res.user?.emailVerified) {
-        this.loggedIn$.next(true);   // <-- force update immediately
-        this.router.navigate(['']);
-      } else {
-        this.loggedIn$.next(true);   // or still true, but redirect
-        this.router.navigate(['/verify-email']);
-      }
-    }).catch(err => {
-      alert(err.message);
-      this.loggedIn$.next(false);    // <-- make sure it resets
-      this.router.navigate(['/login']);
-    });
+    this.fireauth.signInWithEmailAndPassword(email, password)
+      .then(res => {
+        this.loggedIn$.next(true);   // mark user as logged in
+        this.router.navigate(['/home']); // always redirect to home
+      })
+      .catch(err => {
+        alert(err.message);
+        this.loggedIn$.next(false);
+        this.router.navigate(['/login']);
+      });
   }
 
   // register method

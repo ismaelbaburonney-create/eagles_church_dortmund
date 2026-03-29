@@ -10,9 +10,11 @@ import {LoginComponent} from './login/login.component';
 import {SignUpComponent} from './sign-up/sign-up.component';
 import {PrivacyPolicyComponent} from './privacy-policy/privacy-policy.component';
 import {ImpressumComponent} from './impressum/impressum.component';
+import {PageNotFoundComponent} from './components/page-not-found/page-not-found.component';
 
 export const APP_ROUTES: Routes = [
-  { path: '', component: HomeComponent },
+  { path: 'home', component: HomeComponent },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
   {path :'kids', component:KidsComponent},
   {path :'students', component:StudentsComponent},
   {path :'small-groups', component:SmallGroupsComponent},
@@ -37,6 +39,6 @@ export const APP_ROUTES: Routes = [
   { path: 'sign-up', component: SignUpComponent  },
   { path: 'privacy-policy', component: PrivacyPolicyComponent  },
   { path: 'impressum', component: ImpressumComponent  },
+  { path: '**', component: PageNotFoundComponent }
 
-  { path: '**', redirectTo: '', pathMatch: 'full' }
 ];
