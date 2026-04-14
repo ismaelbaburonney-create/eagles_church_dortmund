@@ -33,7 +33,9 @@ export class ChurchStaffComponent implements AfterViewInit, OnInit, OnDestroy {
   constructor(private sanitizer: DomSanitizer, private el: ElementRef,
               private cd: ChangeDetectorRef,
               private ngZone: NgZone) {
-    const videoUrl = 'https://www.youtube.com/embed/RywLJEI8d2I';
+    // const videoUrl = 'https://www.youtube.com/embed/RywLJEI8d2I';
+    const videoUrl = "https://www.youtube.com/embed/yc38f1LcdZg";
+
     this.safeVideoUrl = this.sanitizer.bypassSecurityTrustResourceUrl(videoUrl);
   }
 

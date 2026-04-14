@@ -23,7 +23,8 @@ export class AboutUsComponent {
   safeVideoUrl: SafeResourceUrl;
 
   constructor(private sanitizer: DomSanitizer) {
-    const videoUrl = 'https://www.youtube.com/embed/RywLJEI8d2I';
+    const videoUrl = "https://www.youtube.com/embed/yc38f1LcdZg";
+
     this.safeVideoUrl = this.sanitizer.bypassSecurityTrustResourceUrl(videoUrl);
   }
 
