@@ -14,12 +14,16 @@ import {AuthService} from '../../../services/auth.service';
 })
 export class UpcomingEventsComponent implements OnInit {
   events: EventsModel[] = [];
+
+  paginatedEvents: EventsModel[] = [];
+
+  currentPage = 1;
+  pageSize = 3; // change as needed
   isLoggedIn = signal(false);
 
   constructor(private fireStore: Firestore, private cdr: ChangeDetectorRef, private authService:AuthService) {}
 
   ngOnInit(): void {
-
 
 
     const eventsCollection = collection(this.fireStore, 'events');
@@ -33,7 +37,44 @@ export class UpcomingEventsComponent implements OnInit {
       });
 
       // Manually trigger change detection if needed
+      this.updatePagination();
+
       this.cdr.detectChanges();
     });
+  }
+
+  updatePagination() {
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.paginatedEvents = this.events.slice(startIndex, endIndex);
+  }
+
+  nextPage() {
+    if (this.currentPage * this.pageSize < this.events.length) {
+      this.currentPage++;
+      this.updatePagination();
+    }
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.updatePagination();
+    }
+  }
+
+  totalPages(): number {
+    return Math.ceil(this.events.length / this.pageSize);
+  }
+
+  handleDelete(eventId: string) {
+    this.events = this.events.filter(e => e.id !== eventId);
+
+    // Fix page overflow issue
+    if ((this.currentPage - 1) * this.pageSize >= this.events.length) {
+      this.currentPage--;
+    }
+
+    this.updatePagination();
   }
 }

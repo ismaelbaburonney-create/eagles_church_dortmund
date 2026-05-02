@@ -76,6 +76,7 @@ body {
 .s8 { background-image: url("/eagles_13.jpg"); }
 .s9 { background-image: url("/eagles_14.jpg"); }
 
+
 /* Active slide */
 #slide1:checked ~ .slides .s1,
 #slide2:checked ~ .slides .s2,
@@ -85,7 +86,7 @@ body {
 #slide6:checked ~ .slides .s6,
 #slide7:checked ~ .slides .s7,
 #slide8:checked ~ .slides .s8,
-#slide9:checked ~ .slides .s9 {
+#slide9:checked ~ .slides .s9{
   opacity: 1;
 }
 
@@ -124,6 +125,7 @@ body {
 .t7 { background-image: url("/eagles_28.jpg"); }
 .t8 { background-image: url("/eagles_13.jpg"); }
 .t9 { background-image: url("/eagles_14.jpg"); }
+
 
 /* Responsive */
 @media (max-width: 768px) {

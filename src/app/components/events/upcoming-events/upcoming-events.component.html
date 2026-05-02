@@ -22,10 +22,33 @@
       </div>
 
         <app-upcoming-event-card
-          *ngFor="let event of events"
+          *ngFor="let event of paginatedEvents"
           [event]="event">
         </app-upcoming-event-card>
 
+      <div class="pagination-container">
+
+        <button
+          (click)="prevPage()"
+          [disabled]="currentPage === 1"
+          class="pagination-btn prev">
+          ←
+        </button>
+
+        <div class="pagination-info">
+          <span class="current">{{ currentPage }}</span>
+          <span class="divider">/</span>
+          <span class="total">{{ totalPages() }}</span>
+        </div>
+
+        <button
+          (click)="nextPage()"
+          [disabled]="currentPage * pageSize >= events.length"
+          class="pagination-btn next">
+          →
+        </button>
+
+      </div>
 
 
     </div>
