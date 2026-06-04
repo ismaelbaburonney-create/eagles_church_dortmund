@@ -7,6 +7,7 @@ import 'aos/dist/aos.css';
 import {doc, Firestore, getDoc, setDoc} from '@angular/fire/firestore';
 import {FormsModule} from '@angular/forms';
 import {AuthService} from '../../services/auth.service';
+import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
 
 
 @Component({
@@ -24,14 +25,21 @@ export class HomeComponent implements AfterViewInit, OnInit {
   // **New dynamic fields**
   serviceAddress = 'Zur vielfalt 21 , 44147 Dortmund\n';
   isLoggedIn = signal(false);
+  currentVerse: string = '';
+  fadeIn = false;
 
-
+  safeVideoUrl: SafeResourceUrl;
 
   constructor(private cdr: ChangeDetectorRef,
               private fireStore: Firestore, // 🔑 inject Firestore
               private authService:AuthService,
+              private sanitizer: DomSanitizer
+
 
   ) {
+    const videoUrl = "https://www.youtube.com/embed/yc38f1LcdZg";
+
+    this.safeVideoUrl = this.sanitizer.bypassSecurityTrustResourceUrl(videoUrl);
   }
 
   isVideoPlaying = true; // default true, fallback if autoplay fails
@@ -49,6 +57,8 @@ export class HomeComponent implements AfterViewInit, OnInit {
   };
 
   ngOnInit(): void {
+
+
     AOS.init({
       duration: 800, // animation duration in ms
       once: true,    // animate only once

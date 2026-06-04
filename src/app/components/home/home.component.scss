@@ -93,3 +93,353 @@
     right: 0.5rem; /* 8px from right */
   }
 }
+
+
+//CHURCH STAFF CSS BELOW
+
+/* TOOLTIP */
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #000;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+/* VIDEO */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+
+
+/* ============================= */
+/* LEADER SECTION */
+/* ============================= */
+
+.leader-section {
+  background-color: #000;
+  padding: 80px 20px;
+  color: #fff;
+}
+
+.leader-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.leader-image-wrapper {
+  flex: 0 0 350px;
+}
+
+.leader-image {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.leader-content {
+  flex: 1;
+}
+
+.leader-subtitle {
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bbbbbb;
+  margin-bottom: 6px;
+}
+
+.leader-title {
+  font-size: 32px;
+  text-transform: lowercase;
+  margin-bottom: 30px;
+}
+
+.leader-name {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.leader-role {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d4b06a;
+  margin-bottom: 20px;
+}
+
+.leader-bio {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  color: #e6e6e6;
+
+  text-align: justify;
+  hyphens: auto;              /* improves spacing */
+  word-spacing: 0.05em;       /* smoother spacing */
+}
+
+/* SOCIAL ICONS */
+
+.leader-socials {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+.social-icon:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+
+/* ============================= */
+/* TEAM MEMBERS */
+/* ============================= */
+
+.discipleship-section {
+  background-color: #000;
+  padding: 80px 20px;
+  text-align: center;
+  color: #fff;
+}
+
+.discipleship-title {
+  font-size: 34px;
+  text-transform: lowercase;
+  margin-bottom: 50px;
+  font-weight: 600;
+}
+
+.discipleship-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.disciple-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.disciple-image {
+  width: 100%;
+  max-width: 260px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 0 auto 20px auto;
+  display: block;
+}
+
+.disciple-name {
+  font-size: 20px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.disciple-role {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4b06a;
+  margin-bottom: 16px;
+}
+
+.disciple-email {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #666;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+.disciple-email:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+
+/* ============================= */
+/* ANIMATION */
+/* ============================= */
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.verse-fade {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  color: #1a202c;
+}
+
+.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+
+/* Large tablets */
+@media (max-width: 1024px) {
+
+  .leader-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .leader-image-wrapper {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .discipleship-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+
+  .discipleship-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+  .leader-section {
+    padding: 60px 16px;
+  }
+
+  .leader-title {
+    font-size: 26px;
+  }
+
+  .leader-name {
+    font-size: 22px;
+  }
+
+  .leader-bio {
+
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    color: #e6e6e6;
+
+    text-align: justify;
+    hyphens: auto;              /* improves spacing */
+    word-spacing: 0.05em;       /* smoother spacing */
+
+  }
+
+  .discipleship-section {
+    padding: 60px 16px;
+  }
+
+  .discipleship-title {
+    font-size: 26px;
+  }
+
+  .discipleship-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .disciple-image {
+    height: 260px;
+    max-width: 220px;
+  }
+
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+
+  .disciple-image {
+    height: 230px;
+  }
+
+  .leader-title {
+    font-size: 22px;
+  }
+
+  .leader-name {
+    font-size: 20px;
+  }
+
+}
+@media (max-width: 600px) {
+
+  .discipleship-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .disciple-image {
+    max-width: 220px;
+    height: 260px;
+  }
+
+}
