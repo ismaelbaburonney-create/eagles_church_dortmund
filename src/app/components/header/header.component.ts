@@ -43,6 +43,8 @@ export class HeaderComponent implements OnInit{
         { name: 'Our Mission', path: '/about/our-mission' },
         { name: 'History', path: '/about/history' },
         { name: 'Gallery', path: '/about/gallery' },
+        { name: 'Location', path: '/about/location' },
+
       ]
     },
     {
