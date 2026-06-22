@@ -9,6 +9,7 @@ import { HistoryComponent } from './history/history.component';
 import { ChurchStaffComponent } from './church-staff/church-staff.component';
 import { GalleryComponent } from './gallery/gallery.component';
 import {OurMissionComponent} from './our-mission/our-mission.component';
+import {LocationComponent} from './location/location.component';
 
 const routes = [
   { path:'', component: AboutComponent, children:[
@@ -19,6 +20,7 @@ const routes = [
       { path: 'history', component: HistoryComponent },
       { path: 'church-staff', component: ChurchStaffComponent },
       { path: 'gallery', component: GalleryComponent },
+      {path:'location', component: LocationComponent}
     ]}
 ];
 
