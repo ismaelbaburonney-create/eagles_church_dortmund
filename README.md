@@ -1,6 +1,32 @@
-# EaglesChurchInternational
+# Eagles Church International Dortmund 
 
 URL: https://eagles-international-dortmund.vercel.app/home
+
+
+A modern, responsive, and user-friendly church website developed for Eagles Church International Dortmund using Angular and Firebase. The platform serves as a central digital hub where members and visitors can access church information, service schedules, upcoming events, ministries, sermons, and community updates.
+
+Built with Angular's robust front-end framework, the website provides a fast and interactive experience across all devices. Firebase powers the backend with secure authentication, real-time data management, and reliable cloud hosting, ensuring scalability and high performance.
+
+Features
+Responsive design for desktop, tablet, and mobile devices
+Church service schedules and event announcements
+Sermon and media content management
+Ministries and community outreach information
+Real-time content updates with Firebase Firestore
+Secure admin dashboard for managing website content
+Contact and prayer request forms
+Fast and secure deployment with Firebase Hosting
+Tech Stack
+Angular
+TypeScript
+HTML5 & CSS3
+Firebase Authentication
+Firebase Firestore
+Firebase Hosting
+Firebase Cloud Functions
+Project Goal
+
+The website was created to strengthen communication within the church community, improve accessibility to church resources, and provide an engaging online presence that connects people with the vision, mission, and activities of Eagles Church International Dortmund.
 
 ## Development server
 
