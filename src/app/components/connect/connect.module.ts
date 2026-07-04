@@ -9,6 +9,7 @@ import {EvangelismAndOutreachComponent} from './evangelism-and-outreach/evangeli
 import {NewHereComponent} from './new-here/new-here.component';
 import {AddChurchMemberComponent} from './add-church-member/add-church-member.component';
 import {ChurchMemberListComponent} from './church-member-list/church-member-list.component';
+import {ChurchMembershipComponent} from './church-membership/church-membership.component';
 
 
 const routes = [
@@ -21,6 +22,8 @@ const routes = [
       {path:'add-church-member',component:AddChurchMemberComponent},
       {path:'church-member-list', component:ChurchMemberListComponent},
       { path: 'evangelism-and-outreach', component: EvangelismAndOutreachComponent },
+      {path:'church-membership', component:ChurchMembershipComponent},
+
     ]}
 ];
 @NgModule({

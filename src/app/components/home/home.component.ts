@@ -8,6 +8,7 @@ import {doc, Firestore, getDoc, setDoc} from '@angular/fire/firestore';
 import {FormsModule} from '@angular/forms';
 import {AuthService} from '../../services/auth.service';
 import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
+import {SeoService} from '../../services/seo.service';
 
 
 @Component({
@@ -33,7 +34,8 @@ export class HomeComponent implements AfterViewInit, OnInit {
   constructor(private cdr: ChangeDetectorRef,
               private fireStore: Firestore, // 🔑 inject Firestore
               private authService:AuthService,
-              private sanitizer: DomSanitizer
+              private sanitizer: DomSanitizer,
+              private seo:SeoService
 
 
   ) {
@@ -59,6 +61,8 @@ export class HomeComponent implements AfterViewInit, OnInit {
   ngOnInit(): void {
 
 
+
+
     AOS.init({
       duration: 800, // animation duration in ms
       once: true,    // animate only once
@@ -70,6 +74,104 @@ export class HomeComponent implements AfterViewInit, OnInit {
     this.authService.isLoggedIn().subscribe(status => {
       this.isLoggedIn.set(status);
     });
+
+
+    AOS.init({
+      duration: 800,
+      once: true,
+    });
+
+    this.authService.isLoggedIn().subscribe(status => {
+      this.isLoggedIn.set(status);
+    });
+
+    this.loadServiceTimeAndAddress();
+
+    // =========================
+    // ✅ SEO (EAGLES CHURCH)
+    // =========================
+
+    const url = "https://eagleschurchinternational.de/";
+
+    const homeSchema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Eagles Church International Dortmund - Home",
+      "url": url,
+      "description":
+        "Eagles Church International Dortmund is a vibrant multicultural church in Germany. " +
+        "We exist to help people encounter God, grow in discipleship, serve the community, and make an impact through Jesus Christ."
+    };
+
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": url
+        }
+      ]
+    };
+
+    const churchPlaceSchema = {
+      "@context": "https://schema.org",
+      "@type": "Place",
+      "name": "Eagles Church International Dortmund",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Zur Vielfalt 21",
+        "postalCode": "44147",
+        "addressLocality": "Dortmund",
+        "addressCountry": "DE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.5136,
+        "longitude": 7.4653
+      }
+    };
+
+    const serviceEventSchema = {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "Sunday Worship Service - Eagles Church Dortmund",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "startDate": "2026-07-06T13:00:00+02:00",
+      "endDate": "2026-07-06T14:30:00+02:00",
+      "location": {
+        "@type": "Place",
+        "name": "Eagles Church International Dortmund",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Zur Vielfalt 21",
+          "postalCode": "44147",
+          "addressLocality": "Dortmund",
+          "addressCountry": "DE"
+        }
+      },
+      "description": "Weekly bilingual Sunday service in English and German.",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Eagles Church International Dortmund"
+      },
+      "url": url
+    };
+
+    // =========================
+    // ✅ CALL YOUR SEO SERVICE
+    // =========================
+
+    this.seo.setMeta(
+      "Eagles Church International Dortmund | Home",
+      "Eagles Church International Dortmund is a multicultural Christian church in Dortmund, Germany. Join us every Sunday for worship, community, and discipleship in English and German.",
+      [homeSchema, breadcrumbSchema, churchPlaceSchema, serviceEventSchema],
+      url
+    );
+
 
     this.loadServiceTimeAndAddress();
 

@@ -73,6 +73,8 @@ export class HeaderComponent implements OnInit{
         { name: 'Evangelism and Outreach', path: '/connect/evangelism-and-outreach' },
         { name: 'Add New Church Member', path: '/connect/add-church-member',requiresAuth: true },
         { name: ' Church Member List', path: '/connect/church-member-list',requiresAuth: true },
+        { name: ' Church Membership', path: '/connect/church-membership' },
+
       ]
     },
     {

@@ -1,13 +1,32 @@
 /* HERO */
 .hero {
   height: 45vh;
-  background: linear-gradient(135deg, #1d3557, #0a2342);
+  background-image: url('/eagles_95.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 20%; /* Move image upward */
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
 }
+
+//.hero {
+//  position: relative;
+//  height: 450px; /* Banner height */
+//  background-image: url('/eagles_95.jpg');
+//  background-size: cover;
+//  background-position: center;
+//  background-repeat: no-repeat;
+//
+//  display: flex;
+//  align-items: center;
+//  justify-content: center;
+//  text-align: center;
+//
+//  overflow: hidden;
+//}
 
 .overlay {
   position: absolute;
