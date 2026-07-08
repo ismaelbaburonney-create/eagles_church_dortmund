@@ -23,12 +23,14 @@
       <button *ngIf="isLoggedIn()"   (click)="onUpdate()">Update</button>
       <button *ngIf="isLoggedIn()" (click)="onDelete()">Delete</button>
 
-      <button
+      <a
         *ngIf="event.facebook_video"
         class="watch-btn"
-        (click)="watchSermon()">
+        [href]="event.facebook_video"
+        target="_blank"
+        rel="noopener noreferrer">
         Watch Sermon ▶
-      </button>
+      </a>
     </div>
   </div>
 
