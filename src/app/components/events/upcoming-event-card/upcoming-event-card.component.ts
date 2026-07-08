@@ -75,9 +75,19 @@ export class UpcomingEventCardComponent implements OnInit{
     return eventDate < today;
   }
 
+
+
   watchSermon() {
-    if (this.event?.facebook_video) {
-      window.open(this.event.facebook_video, '_blank');
+    if (!this.event?.facebook_video) {
+      return;
+    }
+
+    const url = this.event.facebook_video.trim();
+
+    const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+
+    if (!newWindow) {
+      alert('Please allow popups for this website.');
     }
   }
 
