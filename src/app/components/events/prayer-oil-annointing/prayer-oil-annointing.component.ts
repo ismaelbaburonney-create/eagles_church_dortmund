@@ -5,6 +5,7 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-prayer-oil-annointing',
@@ -12,7 +13,8 @@ import {
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
-    MatAccordion
+    MatAccordion,
+    TranslateModule
   ],
   templateUrl: './prayer-oil-annointing.component.html',
   styleUrl: './prayer-oil-annointing.component.scss'

@@ -5,6 +5,7 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-alpha-course',
@@ -12,7 +13,8 @@ import {
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
-    MatAccordion
+    MatAccordion,
+    TranslateModule
   ],
   templateUrl: './alpha-course.component.html',
   styleUrl: './alpha-course.component.scss'

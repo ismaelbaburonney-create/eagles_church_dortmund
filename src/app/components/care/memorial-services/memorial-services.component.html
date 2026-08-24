@@ -4,9 +4,9 @@
            style="background-image: url('/memorial_service.jpg');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">MEMORIAL SERVICE</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'MEMORIALPAGE.HERO_TITLE' | translate }}</h1>
       <p class="mt-4 white-p text-lg md:text-xl max-w-2xl mx-auto">
-        “Blessed are those who mourn, for they shall be comforted.” – Matthew 5:4
+        {{ 'MEMORIALPAGE.HERO_VERSE' | translate }}
       </p>
     </div>
   </section>
@@ -16,19 +16,14 @@
     <!-- SECTION 1 -->
     <section class="section">
       <div class="section-text">
-        <h2>Support During Loss</h2>
+        <h2>{{ 'MEMORIALPAGE.S1_TITLE' | translate }}</h2>
         <p>
-          When a loved one from our church family passes away,
-          we want to walk alongside you with compassion, prayer, and support.
-          During times of grief, the church stands ready to provide comfort
-          and spiritual guidance.
+          {{ 'MEMORIALPAGE.S1_TEXT' | translate }}
         </p>
 
-        <h3>We Are Here for You</h3>
+        <h3>{{ 'MEMORIALPAGE.S1_SUBTITLE' | translate }}</h3>
         <p>
-          Our pastors and care team are available to meet with family members,
-          offer prayer, and help plan a meaningful memorial or funeral service
-          that honors your loved one’s life and faith.
+          {{ 'MEMORIALPAGE.S1_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -40,27 +35,24 @@
     <!-- SECTION 2 -->
     <section class="section reverse">
       <div class="section-text">
-        <h2>Funeral & Memorial Arrangements</h2>
+        <h2>{{ 'MEMORIALPAGE.S2_TITLE' | translate }}</h2>
         <p>
-          If someone from our church family has passed,
-          please contact the church office as soon as possible
-          so we can begin making arrangements with you.
+          {{ 'MEMORIALPAGE.S2_TEXT' | translate }}
         </p>
 
         <div class="prayer-box">
           <p>
-            <strong>We Can Assist With:</strong><br><br>
-            • Conducting funeral or memorial services<br>
-            • Pastoral care and grief support<br>
-            • Coordinating with funeral homes<br>
-            • Scripture readings and message preparation<br>
-            • Prayer support for family and friends
+            <strong>{{ 'MEMORIALPAGE.ASSIST_TITLE' | translate }}</strong><br><br>
+            • {{ 'MEMORIALPAGE.ASSIST_1' | translate }}<br>
+            • {{ 'MEMORIALPAGE.ASSIST_2' | translate }}<br>
+            • {{ 'MEMORIALPAGE.ASSIST_3' | translate }}<br>
+            • {{ 'MEMORIALPAGE.ASSIST_4' | translate }}<br>
+            • {{ 'MEMORIALPAGE.ASSIST_5' | translate }}
           </p>
         </div>
 
         <p>
-          We will work closely with you to plan a service that reflects
-          your loved one’s faith and celebrates their life.
+          {{ 'MEMORIALPAGE.S2_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -72,22 +64,18 @@
     <!-- SECTION 3 -->
     <section class="section">
       <div class="section-text">
-        <h2>Contact the Church</h2>
+        <h2>{{ 'MEMORIALPAGE.S3_TITLE' | translate }}</h2>
         <p>
-          If you need to arrange a memorial or funeral service,
-          please reach out to us directly.
-          Our pastoral team will respond promptly to support you
-          during this difficult time.
+          {{ 'MEMORIALPAGE.S3_TEXT' | translate }}
         </p>
 
         <p>
-          You do not have to walk through this season alone.
-          Your church family is here to care for you.
+          {{ 'MEMORIALPAGE.S3_TEXT_2' | translate }}
         </p>
 
         <div class="button-group">
-          <button class="btn-primary">Request Funeral Service</button>
-          <button class="btn-secondary">Contact Church Office</button>
+          <button class="btn-primary">{{ 'MEMORIALPAGE.BTN_FUNERAL' | translate }}</button>
+          <button class="btn-secondary">{{ 'MEMORIALPAGE.BTN_OFFICE' | translate }}</button>
         </div>
       </div>
 
@@ -100,33 +88,31 @@
 
   <!-- FAQ SECTION -->
   <div class="faq-container">
-    <h1 class="faq-title">Memorial Service FAQs</h1>
+    <h1 class="faq-title">{{ 'MEMORIALPAGE.FAQ_TITLE' | translate }}</h1>
 
     <mat-accordion multi="true" class="faq-accordion">
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Who can request a funeral or memorial service?
+            {{ 'MEMORIALPAGE.FAQ1_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Immediate family members or close relatives may contact the church
-          to arrange funeral or memorial services.
+          {{ 'MEMORIALPAGE.FAQ1_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Does the church coordinate with funeral homes?
+            {{ 'MEMORIALPAGE.FAQ2_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Yes. We are happy to coordinate with your chosen funeral home
-          to ensure the service arrangements are handled smoothly.
+          {{ 'MEMORIALPAGE.FAQ2_A' | translate }}
         </p>
       </mat-expansion-panel>
 
@@ -134,13 +120,12 @@
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Is grief counseling available?
+            {{ 'MEMORIALPAGE.FAQ3_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Yes. Our pastoral team is available to provide ongoing prayer,
-          counseling, and spiritual support.
+          {{ 'MEMORIALPAGE.FAQ3_A' | translate }}
         </p>
       </mat-expansion-panel>
 

@@ -1,27 +1,27 @@
 <div class="event-card">
   <div class="event-left">
     <div class="event-info">
-      <h2> <strong>Title : </strong>  {{ event.title }}</h2>
-      <p> <strong>Description : </strong>{{ event.description }}</p>
-      <p> <strong>Date : </strong>
+      <h2> <strong>{{ 'ECARD.TITLE_LABEL' | translate }}</strong>  {{ event.title }}</h2>
+      <p> <strong>{{ 'ECARD.DESCRIPTION_LABEL' | translate }}</strong>{{ event.description }}</p>
+      <p> <strong>{{ 'ECARD.DATE_LABEL' | translate }}</strong>
         {{event.date | date:'d MMMM y' }}</p>
-      <p> <strong>Time : </strong>{{event.time}} hrs</p>
-      <p> <strong>Location : </strong>  {{event.location}}</p>
-      <p> <strong>Contact Person : </strong>{{event.contact_person}}</p>
+      <p> <strong>{{ 'ECARD.TIME_LABEL' | translate }}</strong>{{event.time}} {{ 'ECARD.HRS' | translate }}</p>
+      <p> <strong>{{ 'ECARD.LOCATION_LABEL' | translate }}</strong>  {{event.location}}</p>
+      <p> <strong>{{ 'ECARD.CONTACT_PERSON_LABEL' | translate }}</strong>{{event.contact_person}}</p>
 
       <!-- ✅ Show message if event is passed -->
       <div *ngIf="isEventPassed()" class="passed-banner">
         <div class="banner-content">
           <div class="text">
-            <h4 style="color: #dc3545">⏰ Event Completed</h4>
-            <p style="color: #dc3545">This event has already taken place.</p>
+            <h4 style="color: #dc3545">⏰ {{ 'ECARD.EVENT_COMPLETED' | translate }}</h4>
+            <p style="color: #dc3545">{{ 'ECARD.EVENT_PASSED_TEXT' | translate }}</p>
           </div>
         </div>
       </div>
     </div>
     <div class="event-actions">
-      <button *ngIf="isLoggedIn()"   (click)="onUpdate()">Update</button>
-      <button *ngIf="isLoggedIn()" (click)="onDelete()">Delete</button>
+      <button *ngIf="isLoggedIn()"   (click)="onUpdate()">{{ 'ECARD.UPDATE' | translate }}</button>
+      <button *ngIf="isLoggedIn()" (click)="onDelete()">{{ 'ECARD.DELETE' | translate }}</button>
 
       <a
         *ngIf="event.facebook_video"
@@ -29,7 +29,7 @@
         [href]="event.facebook_video"
         target="_blank"
         rel="noopener noreferrer">
-        Watch Sermon ▶
+        {{ 'ECARD.WATCH_SERMON' | translate }}
       </a>
     </div>
   </div>

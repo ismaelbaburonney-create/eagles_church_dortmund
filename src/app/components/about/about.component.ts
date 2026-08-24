@@ -1,6 +1,7 @@
 import {ChangeDetectionStrategy, Component, OnInit, signal} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
 import {SeoServiceService} from '../../services/seo-service.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 
@@ -9,7 +10,8 @@ import {SeoServiceService} from '../../services/seo-service.service';
   templateUrl: './about.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterOutlet
+    RouterOutlet,
+    TranslateModule
   ]
 })
 export class AboutComponent implements OnInit{

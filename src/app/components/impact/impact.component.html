@@ -7,9 +7,9 @@
   >
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">MAKE AN IMPACT</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'IMPACTPAGE.HERO_TITLE' | translate }}</h1>
       <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
-        being the hands and feet of Jesus.
+        {{ 'IMPACTPAGE.HERO_SUBTITLE' | translate }}
       </p>
     </div>
   </section>
@@ -20,34 +20,34 @@
 
   <!-- LOCAL IMPACT (White Background, Black Text) -->
   <div class="section local-section">
-    <h2 class="title local-text">Local Impact</h2>
-    <p class="subtitle local-text">loving our neighbors well</p>
+    <h2 class="title local-text">{{ 'IMPACTPAGE.LOCAL_TITLE' | translate }}</h2>
+    <p class="subtitle local-text">{{ 'IMPACTPAGE.LOCAL_SUBTITLE' | translate }}</p>
 
     <div class="text-block local-text">
-      <p>– In collaboration with Tomas Simon, we organized benefit concerts to support children suffering from various types of cancer. These concerts aimed to bring encouragement, hope, and practical assistance to affected families.</p>
-      <p>– We regularly prepared and served breakfast for homeless people in our city, offering practical help and compassion to those in need.</p>
-      <p>- We offered support with German language courses for people with migration backgrounds. During the Syrian crisis in the Middle East, we were part of the selected teams at the Helps Kiosk in Witten, where we provided German language instruction for Syrian and other refugees.</p>
-      <p>– We conducted church services (Gottesdienste) for senior citizens in retirement homes (Seniorenwohnheimen) as part of our social outreach, bringing spiritual support and fellowship to elderly residents.</p>
+      <p>{{ 'IMPACTPAGE.LOCAL_1' | translate }}</p>
+      <p>{{ 'IMPACTPAGE.LOCAL_2' | translate }}</p>
+      <p>{{ 'IMPACTPAGE.LOCAL_3' | translate }}</p>
+      <p>{{ 'IMPACTPAGE.LOCAL_4' | translate }}</p>
     </div>
 
     <div class="image-grid">
       <img *ngFor="let img of localImages" [src]="img" alt="Local impact image" />
     </div>
 
-    <button class="outline-btn local-btn">GET CONNECTED</button>
+    <button class="outline-btn local-btn">{{ 'IMPACTPAGE.GET_CONNECTED' | translate }}</button>
   </div>
 
   <!-- GLOBAL IMPACT (Black Background, White Text) -->
   <div class="section global-section">
-    <h2 class="title global-text">Global Impact</h2>
-    <p class="subtitle global-text">...to the ends of the earth.</p>
+    <h2 class="title global-text">{{ 'IMPACTPAGE.GLOBAL_TITLE' | translate }}</h2>
+    <p class="subtitle global-text">{{ 'IMPACTPAGE.GLOBAL_SUBTITLE' | translate }}</p>
 
     <div class="text-block global-text">
-      <p>– We financially support initiatives to share the Gospel in the nations:</p>
+      <p>{{ 'IMPACTPAGE.GLOBAL_1' | translate }}</p>
 
-       <p>- We mentored and motivated teenagers to reach their full potential in their chosen fields. Some played for football teams in Dortmund, and we supported them in balancing sports with their education. We also had two young coaches who assisted children in sports and provided homework support for those who needed academic help.</p>
-        <p>- We helped individuals who came to us identify and develop their skills. We assisted them in finding employment opportunities so they could leave life on the streets behind and reintegrate into society.</p>
-      <p>- Through our renowned Eagles Choir, we shared messages of hope through music. Our choir performances encouraged people and reminded them that there was hope, even in the midst of difficult and hopeless circumstances.</p>
+       <p>{{ 'IMPACTPAGE.GLOBAL_2' | translate }}</p>
+        <p>{{ 'IMPACTPAGE.GLOBAL_3' | translate }}</p>
+      <p>{{ 'IMPACTPAGE.GLOBAL_4' | translate }}</p>
 
     </div>
 
@@ -55,7 +55,7 @@
       <img *ngFor="let img of globalImages" [src]="img" alt="Global impact image" />
     </div>
 
-    <button class="outline-btn global-btn">GET CONNECTED</button>
+    <button class="outline-btn global-btn">{{ 'IMPACTPAGE.GET_CONNECTED' | translate }}</button>
   </div>
 
 
@@ -66,7 +66,7 @@
       <!-- Bible Verse Rotator -->
       <div class="mt-10 p-6 bg-gray-50   ">
         <p class="text-3xl font-semibold  transition-all duration-500 verse-fade"
-           [class.fade-in]="fadeIn"> {{ currentVerse }} </p> </div>
+           [class.fade-in]="fadeIn"> {{ currentVerse | translate }} </p> </div>
 
     </div>
 

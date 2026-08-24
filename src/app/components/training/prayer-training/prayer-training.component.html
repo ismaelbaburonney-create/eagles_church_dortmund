@@ -5,9 +5,9 @@
            style="background-image: url('/eagles_prayer_1.jpg');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">PRAYER & INTERCESSION TRAINING</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'PRAYTRAIN.HERO_TITLE' | translate }}</h1>
       <p class="mt-4 hero-text max-w-2xl mx-auto">
-        “Devote yourselves to prayer, being watchful and thankful.” – Colossians 4:2
+        {{ 'PRAYTRAIN.HERO_VERSE' | translate }}
       </p>
     </div>
   </section>
@@ -17,19 +17,19 @@
     <!-- SECTION 1 -->
     <section class="section">
       <div class="section-text">
-        <h2>Purpose of the Training</h2>
+        <h2>{{ 'PRAYTRAIN.S1_TITLE' | translate }}</h2>
         <p>
-          This course equips believers to pray effectively, intercede for others, and grow in intimacy with God.
+          {{ 'PRAYTRAIN.S1_TEXT' | translate }}
         </p>
 
         <div class="highlight-box">
           <p>
-            “The prayer of a righteous person is powerful and effective.” – James 5:16
+            {{ 'PRAYTRAIN.S1_VERSE' | translate }}
           </p>
         </div>
 
         <p>
-          Participants will learn personal prayer disciplines, corporate intercession, and spiritual warfare principles.
+          {{ 'PRAYTRAIN.S1_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -41,19 +41,19 @@
     <!-- SECTION 2 -->
     <section class="section reverse">
       <div class="section-text">
-        <h2>Who Should Join?</h2>
+        <h2>{{ 'PRAYTRAIN.S2_TITLE' | translate }}</h2>
         <p>
-          Anyone desiring to deepen their prayer life, serve in intercessory ministries, or lead prayer groups.
+          {{ 'PRAYTRAIN.S2_TEXT' | translate }}
         </p>
 
         <div class="highlight-box">
           <p>
-            “Pray without ceasing.” – 1 Thessalonians 5:17
+            {{ 'PRAYTRAIN.S2_VERSE' | translate }}
           </p>
         </div>
 
         <p>
-          Beginners and experienced believers alike will find guidance, training, and encouragement.
+          {{ 'PRAYTRAIN.S2_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -65,22 +65,22 @@
     <!-- SECTION 3 -->
     <section class="section">
       <div class="section-text">
-        <h2>Training Details</h2>
+        <h2>{{ 'PRAYTRAIN.S3_TITLE' | translate }}</h2>
         <p>
-          Key areas include:
+          {{ 'PRAYTRAIN.S3_LEAD' | translate }}
         </p>
 
         <div class="highlight-box">
           <ul>
-            <li>✔ Personal prayer disciplines</li>
-            <li>✔ Corporate intercession techniques</li>
-            <li>✔ Prayer walks and outreach prayer</li>
-            <li>✔ Spiritual warfare and breakthrough prayer</li>
+            <li>✔ {{ 'PRAYTRAIN.ITEM_1' | translate }}</li>
+            <li>✔ {{ 'PRAYTRAIN.ITEM_2' | translate }}</li>
+            <li>✔ {{ 'PRAYTRAIN.ITEM_3' | translate }}</li>
+            <li>✔ {{ 'PRAYTRAIN.ITEM_4' | translate }}</li>
           </ul>
         </div>
 
         <p>
-          Graduates will be equipped to lead prayer ministries, intercede for communities, and mentor others in prayer.
+          {{ 'PRAYTRAIN.S3_TEXT_2' | translate }}
         </p>
 
         <div class="button-group">
@@ -88,13 +88,13 @@
              [href]="whatsappLink"
              target="_blank">
 
-            Contact WhatsApp Prayer Team
+            {{ 'PRAYTRAIN.BTN_WHATSAPP' | translate }}
 
           </a>
 
           <div class="tooltip-container">
-            <button class="btn-secondary">Contact Prayer Leader</button>
-            <span class="tooltip-text">eagleschurchint&#64;yahoo.com OR geraldyankey&#64;hotmail.com</span>
+            <button class="btn-secondary">{{ 'PRAYTRAIN.BTN_LEADER' | translate }}</button>
+            <span class="tooltip-text">{{ 'PRAYTRAIN.TOOLTIP' | translate }}</span>
           </div>
         </div>
 
@@ -109,36 +109,36 @@
 
   <!-- FAQ -->
   <div class="faq-container">
-    <h1 class="faq-title">Prayer Training FAQs</h1>
+    <h1 class="faq-title">{{ 'PRAYTRAIN.FAQ_TITLE' | translate }}</h1>
 
     <mat-accordion multi="true">
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
-          <mat-panel-title>Do I need prior experience?</mat-panel-title>
+          <mat-panel-title>{{ 'PRAYTRAIN.FAQ1_Q' | translate }}</mat-panel-title>
         </mat-expansion-panel-header>
-        <p>No prior experience is needed. The training is suitable for beginners and seasoned believers.</p>
+        <p>{{ 'PRAYTRAIN.FAQ1_A' | translate }}</p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
-          <mat-panel-title>Is this suitable for intercessory ministry?</mat-panel-title>
+          <mat-panel-title>{{ 'PRAYTRAIN.FAQ2_Q' | translate }}</mat-panel-title>
         </mat-expansion-panel-header>
-        <p>Yes, the training specifically equips participants to serve in intercessory ministries and prayer teams.</p>
+        <p>{{ 'PRAYTRAIN.FAQ2_A' | translate }}</p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
-          <mat-panel-title>How long is the training?</mat-panel-title>
+          <mat-panel-title>{{ 'PRAYTRAIN.FAQ3_Q' | translate }}</mat-panel-title>
         </mat-expansion-panel-header>
-        <p>Typically a multi-week course with weekly sessions and practical prayer exercises.</p>
+        <p>{{ 'PRAYTRAIN.FAQ3_A' | translate }}</p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
-          <mat-panel-title>Can I join after completion?</mat-panel-title>
+          <mat-panel-title>{{ 'PRAYTRAIN.FAQ4_Q' | translate }}</mat-panel-title>
         </mat-expansion-panel-header>
-        <p>Yes, graduates are encouraged to lead or join prayer teams and mentor others in intercession.</p>
+        <p>{{ 'PRAYTRAIN.FAQ4_A' | translate }}</p>
       </mat-expansion-panel>
 
     </mat-accordion>

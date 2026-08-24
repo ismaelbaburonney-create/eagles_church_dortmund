@@ -5,6 +5,7 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-sunday-service',
@@ -12,7 +13,8 @@ import {
     MatAccordion,
     MatExpansionPanel,
     MatExpansionPanelHeader,
-    MatExpansionPanelTitle
+    MatExpansionPanelTitle,
+    TranslateModule
   ],
   templateUrl: './sunday-service.component.html',
   styleUrl: './sunday-service.component.scss'

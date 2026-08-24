@@ -7,6 +7,7 @@ import {
 } from '@angular/material/expansion';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {CommonModule} from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-give',
@@ -16,6 +17,7 @@ import {CommonModule} from '@angular/common';
   imports: [
     MatAccordion,
     CommonModule,
+    TranslateModule,
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,

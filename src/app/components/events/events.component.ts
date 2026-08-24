@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
 import {RouterLink, RouterOutlet} from '@angular/router';
 import {CommonModule} from '@angular/common';
 import {SeoServiceService} from '../../services/seo-service.service';
+import {TranslateModule} from '@ngx-translate/core';
 
 
 
@@ -9,7 +10,7 @@ import {SeoServiceService} from '../../services/seo-service.service';
   selector: 'app-events',
   templateUrl: './events.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule, RouterOutlet, TranslateModule],
 })
 export class EventsComponent implements  OnInit {
 

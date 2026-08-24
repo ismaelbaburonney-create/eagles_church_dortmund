@@ -2,43 +2,43 @@
 
   <!-- LEFT SIDE FORM -->
   <div class="left-panel">
-    <h2 class="form-title">Add New Event</h2>
+    <h2 class="form-title">{{ 'ADDEVENT.HEADING' | translate }}</h2>
 
 
     <form #addEvent="ngForm" (ngSubmit)="onSubmit()" class="event-form">
 
       <div class="form-group">
-        <label>Event Title</label>
+        <label>{{ 'ADDEVENT.EVENT_TITLE' | translate }}</label>
         <input type="text" name="title" [(ngModel)]="events.title" required />
       </div>
 
       <div class="form-group">
-        <label>Event Description</label>
+        <label>{{ 'ADDEVENT.EVENT_DESCRIPTION' | translate }}</label>
         <textarea name="description" [(ngModel)]="events.description" required></textarea>
       </div>
 
       <div class="form-group">
-        <label>Event Date</label>
+        <label>{{ 'ADDEVENT.EVENT_DATE' | translate }}</label>
         <input type="date" name="date" [(ngModel)]="events.date" required />
       </div>
 
       <div class="form-group">
-        <label>Event Time</label>
+        <label>{{ 'ADDEVENT.EVENT_TIME' | translate }}</label>
         <input type="time" name="time" [(ngModel)]="events.time" required />
       </div>
 
       <div class="form-group">
-        <label>Location</label>
+        <label>{{ 'ADDEVENT.LOCATION' | translate }}</label>
         <input type="text" name="location" [(ngModel)]="events.location" required />
       </div>
 
       <div class="form-group">
-        <label>Contact Person</label>
+        <label>{{ 'ADDEVENT.CONTACT_PERSON' | translate }}</label>
         <input type="text" name="contact_person" [(ngModel)]="events.contact_person" required />
       </div>
 
       <div class="form-group">
-        <label>Facebook Video Link</label>
+        <label>{{ 'ADDEVENT.FACEBOOK_VIDEO_LINK' | translate }}</label>
         <input
           type="url"
           name="facebook_video"
@@ -48,11 +48,11 @@
       </div>
 
       <div class="form-group">
-        <label>Upload Flyer</label>
+        <label>{{ 'ADDEVENT.UPLOAD_FLYER' | translate }}</label>
         <input type="file" (change)="onFileSelected($event)" required />
       </div>
 
-      <button type="submit" class="submit-btn">Create Event</button>
+      <button type="submit" class="submit-btn">{{ 'ADDEVENT.SUBMIT' | translate }}</button>
     </form>
 
   </div>
@@ -63,10 +63,9 @@
       <img *ngIf="previewUrl" [src]="previewUrl" alt="Flyer Preview" />
     </div>
 
-    <h2 class="promo-title">Church Events</h2>
+    <h2 class="promo-title">{{ 'ADDEVENT.PROMO_TITLE' | translate }}</h2>
     <p class="promo-text">
-      Discover our worship nights, outreach programs, and community gatherings.
-      Join us and be part of what God is doing in our church family.
+      {{ 'ADDEVENT.PROMO_TEXT' | translate }}
     </p>
   </div>
 

@@ -1,113 +1,120 @@
-  import {ChangeDetectionStrategy, Component, OnInit, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, HostListener, OnInit, signal} from '@angular/core';
 import { RouterLink } from '@angular/router';
-  import {AuthService} from '../../services/auth.service';
-  import {CommonModule} from '@angular/common';
-  import {AddChurchMemberComponent} from '../connect/add-church-member/add-church-member.component';
-  import {ChurchMemberListComponent} from '../connect/church-member-list/church-member-list.component';
+import {AuthService} from '../../services/auth.service';
+import {CommonModule} from '@angular/common';
+import {TranslateModule} from '@ngx-translate/core';
+import {Language, TranslationService} from '../../services/translation.service';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, CommonModule, TranslateModule],
   templateUrl: './header.component.html',
+  styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HeaderComponent implements OnInit{
+export class HeaderComponent implements OnInit {
 
-  // 🔐 Replace this with real auth service later
   isLoggedIn = signal(false);
 
   isMenuOpen = signal(false);
   openMobileSubmenu = signal<string | null>(null);
+  isLangMenuOpen = signal(false);
 
-  constructor( private authService:AuthService
+  constructor(private authService: AuthService,
+              public translationService: TranslationService
   ) {
   }
 
   ngOnInit(): void {
-    // ✅ Subscribe and sync signal with auth state
     this.authService.isLoggedIn().subscribe(status => {
       this.isLoggedIn.set(status);
     });
   }
 
-
   navItems = [
     {
-      name: 'About',
+      nameKey: 'NAV.ABOUT',
       path: '/about/about-us',
       children: [
-        { name: 'About Us', path: '/about/about-us' },
-        { name: 'Church Staff', path: '/about/church-staff' },
-        { name: 'Our Pastor', path: '/about/our-pastor' },
-        { name: 'Faith Statement', path: '/about/faith-statement' },
-        { name: 'Our Mission', path: '/about/our-mission' },
-        { name: 'History', path: '/about/history' },
-        { name: 'Gallery', path: '/about/gallery' },
-        { name: 'Location', path: '/about/location' },
+        { nameKey: 'NAV.ABOUT_US', path: '/about/about-us' },
+        { nameKey: 'NAV.CHURCH_STAFF', path: '/about/church-staff' },
+        { nameKey: 'NAV.OUR_PASTOR', path: '/about/our-pastor' },
+        { nameKey: 'NAV.FAITH_STATEMENT', path: '/about/faith-statement' },
+        { nameKey: 'NAV.OUR_MISSION', path: '/about/our-mission' },
+        { nameKey: 'NAV.HISTORY', path: '/about/history' },
+        { nameKey: 'NAV.GALLERY', path: '/about/gallery' },
+        { nameKey: 'NAV.LOCATION', path: '/about/location' },
 
       ]
     },
     {
-      name: 'Events',
+      nameKey: 'NAV.EVENTS',
       path: '/events/upcoming-events',
       children: [
-        {name: 'Add New Events',path: '/events/add-events',requiresAuth: true },
-        { name: 'Upcoming Events', path: '/events/upcoming-events' },
-        { name: 'Sunday Service', path: '/events/sunday-service' },
-        { name: 'Holy Communion', path: '/events/holy-communion' },
-        { name: 'Baptism Service', path: '/events/baptism' },
-        { name: 'Child Dedication', path: '/events/child-dedication' },
-        { name: 'Prayer Oil Anointing', path: '/events/prayer-oil' },
+        {nameKey: 'NAV.ADD_NEW_EVENTS', path: '/events/add-events', requiresAuth: true},
+        {nameKey: 'NAV.UPCOMING_EVENTS', path: '/events/upcoming-events'},
+        {nameKey: 'NAV.SUNDAY_SERVICE', path: '/events/sunday-service'},
+        {nameKey: 'NAV.HOLY_COMMUNION', path: '/events/holy-communion'},
+        {nameKey: 'NAV.BAPTISM_SERVICE', path: '/events/baptism'},
+        {nameKey: 'NAV.CHILD_DEDICATION', path: '/events/child-dedication'},
+        {nameKey: 'NAV.PRAYER_OIL_ANOINTING', path: '/events/prayer-oil'},
       ]
     },
-    { name: 'Impact', path: '/impact' },
-    { name: 'Give', path: '/give' },
+    {nameKey: 'NAV.IMPACT', path: '/impact'},
+    {nameKey: 'NAV.GIVE', path: '/give'},
     {
-      name: 'Connect',
+      nameKey: 'NAV.CONNECT',
       path: '/connect/small-groups',
       children: [
-        {name:'New Here', path:'/connect/new-here'},
-        { name: 'Small Groups', path: '/connect/small-groups' },
-        { name: 'Volunteer', path: '/connect/volunteer' },
-        { name: 'Ministries', path: '/connect/ministries' },
-        { name: 'Evangelism and Outreach', path: '/connect/evangelism-and-outreach' },
-        { name: 'Add New Church Member', path: '/connect/add-church-member',requiresAuth: true },
-        { name: ' Church Member List', path: '/connect/church-member-list',requiresAuth: true },
-        { name: ' Church Membership', path: '/connect/church-membership' },
+        {nameKey: 'NAV.NEW_HERE', path: '/connect/new-here'},
+        {nameKey: 'NAV.SMALL_GROUPS', path: '/connect/small-groups'},
+        {nameKey: 'NAV.VOLUNTEER', path: '/connect/volunteer'},
+        {nameKey: 'NAV.MINISTRIES', path: '/connect/ministries'},
+        {nameKey: 'NAV.EVANGELISM_AND_OUTREACH', path: '/connect/evangelism-and-outreach'},
+        {nameKey: 'NAV.ADD_NEW_CHURCH_MEMBER', path: '/connect/add-church-member', requiresAuth: true},
+        {nameKey: 'NAV.CHURCH_MEMBER_LIST', path: '/connect/church-member-list', requiresAuth: true},
+        {nameKey: 'NAV.CHURCH_MEMBERSHIP', path: '/connect/church-membership'},
 
       ]
     },
     {
-      name: 'Care',
+      nameKey: 'NAV.CARE',
       path: '/care/counselling',
       children: [
-        { name: 'Counselling', path: '/care/counselling' },
-        { name: 'Hospital Visitation', path: '/care/hospital-visitation' },
-        { name: 'Memorial Service', path: '/care/memorial-service' },
+        {nameKey: 'NAV.COUNSELLING', path: '/care/counselling'},
+        {nameKey: 'NAV.HOSPITAL_VISITATION', path: '/care/hospital-visitation'},
+        {nameKey: 'NAV.MEMORIAL_SERVICE', path: '/care/memorial-service'},
       ]
     },
     {
-      name: 'Training',
+      nameKey: 'NAV.TRAINING',
       path: '/training/music-class',
       children: [
-        { name: 'Alpha Course', path: '/training/alpha-course' },
-        { name: 'Music Training', path: '/training/music-class' },
-        { name: 'Evangelism Training', path: '/training/evangelism-training' },
-        { name: 'Leadership Development', path: '/training/leadership-development' },
-        { name: 'Prayer & Intercession', path: '/training/prayer-training' },
-        { name: 'Marriage Preparation Course', path: '/training/marriage-preparation' },
+        {nameKey: 'NAV.ALPHA_COURSE', path: '/training/alpha-course'},
+        {nameKey: 'NAV.MUSIC_TRAINING', path: '/training/music-class'},
+        {nameKey: 'NAV.EVANGELISM_TRAINING', path: '/training/evangelism-training'},
+        {nameKey: 'NAV.LEADERSHIP_DEVELOPMENT', path: '/training/leadership-development'},
+        {nameKey: 'NAV.PRAYER_AND_INTERCESSION', path: '/training/prayer-training'},
+        {nameKey: 'NAV.MARRIAGE_PREPARATION_COURSE', path: '/training/marriage-preparation'},
 
 
       ]
     },
-    { name: 'Contact Us', path: '/contact' },
+    {nameKey: 'NAV.CONTACT_US', path: '/contact'},
 
   ];
+
+  get currentLang(): Language {
+    return this.translationService.currentLang();
+  }
+
+  get languages() {
+    return this.translationService.languages;
+  }
 
   toggleMenu(): void {
     this.isMenuOpen.update(open => {
       if (!open) {
-        // Reset submenu when opening main menu
         this.openMobileSubmenu.set(null);
       }
       return !open;
@@ -117,15 +124,34 @@ export class HeaderComponent implements OnInit{
   toggleMobileSubmenu(itemName: string): void {
     this.openMobileSubmenu.update(current => current === itemName ? null : itemName);
   }
-  // 🔁 helper (optional)
+
   isAllowed(child: any): boolean {
     return !child.requiresAuth || this.isLoggedIn();
   }
 
+  toggleLangMenu(event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.isLangMenuOpen.update(open => !open);
+  }
 
+  selectLanguage(lang: Language, event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.translationService.switchLanguage(lang);
+    this.isLangMenuOpen.set(false);
+  }
 
+  @HostListener('document:click')
+  closeLangMenu(): void {
+    if (this.isLangMenuOpen()) {
+      this.isLangMenuOpen.set(false);
+    }
+  }
 
-  logout(){
+  logout() {
     this.authService.logout();
   }
 

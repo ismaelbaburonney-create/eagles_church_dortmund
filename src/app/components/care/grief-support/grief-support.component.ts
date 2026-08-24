@@ -5,6 +5,7 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-grief-support',
@@ -12,7 +13,8 @@ import {
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
-    MatAccordion
+    MatAccordion,
+    TranslateModule
   ],
   templateUrl: './grief-support.component.html',
   styleUrl: './grief-support.component.scss'

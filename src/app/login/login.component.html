@@ -9,29 +9,29 @@
   <div class="right-side">
     <div class="form-wrapper">
       <h2>Eagles International Church</h2>
-      <p class="subtitle">Welcome Back. Please login to your account.</p>
+      <p class="subtitle">{{ 'LOGINPAGE.WELCOME_BACK' | translate }}</p>
 
       <form>
         <div class="input-group">
-          <label>Email</label>
-          <input name="email" type="email" class="form-control" [(ngModel)]="email" placeholder="Enter your email" />
+          <label>{{ 'LOGINPAGE.EMAIL_LABEL' | translate }}</label>
+          <input name="email" type="email" class="form-control" [(ngModel)]="email" [placeholder]="'LOGINPAGE.EMAIL_PLACEHOLDER' | translate" />
 
         </div>
 
         <div class="input-group">
-          <label>Password</label>
-          <input name="password" type="password" [(ngModel)]="password" placeholder="Enter your password" />
+          <label>{{ 'LOGINPAGE.PASSWORD_LABEL' | translate }}</label>
+          <input name="password" type="password" [(ngModel)]="password" [placeholder]="'LOGINPAGE.PASSWORD_PLACEHOLDER' | translate" />
         </div>
 
 
 
-        <button class="btn login-btn" (click)="login()">Login</button>
+        <button class="btn login-btn" (click)="login()">{{ 'LOGINPAGE.LOGIN_BUTTON' | translate }}</button>
 <!--        <button class="btn signup-btn" routerLink="/sign-up">Sign up</button>-->
 
         <p class="terms">
-          By signing up, you agree to Dark
-          <a >Terms & Conditions</a> •
-          <a routerLink="/privacy-policy">Privacy Policy</a>
+          {{ 'LOGINPAGE.AGREEMENT' | translate }}
+          <a >{{ 'LOGINPAGE.TERMS_LINK' | translate }}</a> •
+          <a routerLink="/privacy-policy">{{ 'LOGINPAGE.PRIVACY_LINK' | translate }}</a>
         </p>
       </form>
     </div>

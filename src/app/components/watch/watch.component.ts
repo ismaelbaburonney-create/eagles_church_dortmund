@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {CommonModule} from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 interface Sermon {
   title: string;
@@ -15,55 +16,55 @@ interface Sermon {
   selector: 'app-watch',
   templateUrl: './watch.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ CommonModule],
+  imports: [ CommonModule, TranslateModule],
 })
 export class WatchComponent {
   sermons: Sermon[] = [
     {
-      title: 'The Anchor of Hope',
-      series: 'Summer Series',
+      title: 'WATCH.SERMON_1_TITLE',
+      series: 'WATCH.SERMON_1_SERIES',
       speaker: 'John Doe',
-      date: 'July 21, 2024',
+      date: 'WATCH.SERMON_1_DATE',
       imageUrl: 'https://picsum.photos/id/1015/800/450',
       videoUrl: '#',
     },
     {
-      title: 'Living a Life of Purpose',
-      series: 'Summer Series',
+      title: 'WATCH.SERMON_2_TITLE',
+      series: 'WATCH.SERMON_2_SERIES',
       speaker: 'John Doe',
-      date: 'July 14, 2024',
+      date: 'WATCH.SERMON_2_DATE',
       imageUrl: 'https://picsum.photos/id/1016/800/450',
       videoUrl: '#',
     },
     {
-      title: 'Unshakable Faith',
-      series: 'Summer Series',
+      title: 'WATCH.SERMON_3_TITLE',
+      series: 'WATCH.SERMON_3_SERIES',
       speaker: 'Jane Smith',
-      date: 'July 7, 2024',
+      date: 'WATCH.SERMON_3_DATE',
       imageUrl: 'https://picsum.photos/id/1018/800/450',
       videoUrl: '#',
     },
     {
-      title: 'The Power of Prayer',
-      series: 'Standalone',
+      title: 'WATCH.SERMON_4_TITLE',
+      series: 'WATCH.SERMON_4_SERIES',
       speaker: 'John Doe',
-      date: 'June 30, 2024',
+      date: 'WATCH.SERMON_4_DATE',
       imageUrl: 'https://picsum.photos/id/1019/800/450',
       videoUrl: '#',
     },
      {
-      title: 'God\'s Grace in a Broken World',
-      series: 'Amazing Grace',
+      title: 'WATCH.SERMON_5_TITLE',
+      series: 'WATCH.SERMON_5_SERIES',
       speaker: 'Peter Jones',
-      date: 'June 23, 2024',
+      date: 'WATCH.SERMON_5_DATE',
       imageUrl: 'https://picsum.photos/id/1021/800/450',
       videoUrl: '#',
     },
     {
-      title: 'Finding Joy in the Journey',
-      series: 'Amazing Grace',
+      title: 'WATCH.SERMON_6_TITLE',
+      series: 'WATCH.SERMON_6_SERIES',
       speaker: 'John Doe',
-      date: 'June 16, 2024',
+      date: 'WATCH.SERMON_6_DATE',
       imageUrl: 'https://picsum.photos/id/1022/800/450',
       videoUrl: '#',
     },

@@ -5,26 +5,25 @@
     <!-- Logo -->
     <div class="header-logo">
       <a class="flex items-center gap-2 whitespace-nowrap" routerLink="/">
-        <img src="/eagles_icon.jpg" style="margin-bottom: 10px" alt="Homepage" class="logo-img w-35">
-
+        <img src="/eagles_icon.jpg" alt="Homepage" class="logo-img">
         <div class="flex flex-col leading-tight">
-          <span style="font-family: 'Great Vibes', cursive; font-size: 2rem;">
-            Eagles
+          <span class="brand-name">
+            {{ 'BRAND.NAME' | translate }}
           </span>
           <span class="logo-text-2 text-sm">
-            Church International, Dortmund
+            {{ 'BRAND.TAGLINE' | translate }}
           </span>
         </div>
       </a>
     </div>
 
     <!-- Desktop Menu -->
-    <div class="hidden lg:flex items-center space-x-6">
-      @for (item of navItems; track item.name) {
+    <div class="nav-desktop hidden lg:flex items-center">
+      @for (item of navItems; track item.nameKey) {
         <div class="relative group">
           <a [routerLink]="item.path"
              class="uppercase font-semibold tracking-wide hover:text-yellow-400 transition flex items-center">
-            {{ item.name }}
+            {{ item.nameKey | translate }}
 
             @if(item.children) {
               <svg class="h-4 w-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -41,12 +40,12 @@
                         group-hover:visible z-50">
 
               <div class="py-2">
-                @for(child of item.children; track child.name) {
+                @for(child of item.children; track child.nameKey) {
 
                   @if(!child.requiresAuth || isLoggedIn()) {
                     <a [routerLink]="[child.path]"
                        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-yellow-600">
-                      {{ child.name }}
+                      {{ child.nameKey | translate }}
                     </a>
                   }
 
@@ -58,26 +57,152 @@
       }
     </div>
 
-    <!-- Desktop Login / Logout -->
-    <div class="hidden lg:flex items-center space-x-6">
+    <!-- Desktop Login / Logout / Language -->
+    <div class="nav-actions hidden lg:flex items-center">
+
+      <!-- Language Selector -->
+      <div class="relative">
+        <button (click)="toggleLangMenu($event)"
+                class="flex items-center gap-2 border border-white px-3 py-2 rounded-md uppercase font-semibold tracking-wide hover:bg-white/10 transition"
+                aria-label="Language selector">
+          @if (currentLang === 'en') {
+            <svg class="inline-block h-4 w-6 rounded-[2px] shadow-sm" viewBox="0 0 60 30" aria-hidden="true">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+              <rect x="25" width="10" height="30" fill="#fff"/>
+              <rect y="10" width="60" height="10" fill="#fff"/>
+              <rect x="27" width="6" height="30" fill="#C8102E"/>
+              <rect y="12" width="60" height="6" fill="#C8102E"/>
+            </svg>
+          } @else {
+            <svg class="inline-block h-4 w-6 rounded-[2px] shadow-sm" viewBox="0 0 5 3" aria-hidden="true">
+              <rect width="5" height="3" fill="#FFCE00"/>
+              <rect width="5" height="2" fill="#D00"/>
+              <rect width="5" height="1" fill="#000"/>
+            </svg>
+          }
+          <span>{{ currentLang === 'en' ? 'EN' : 'DE' }}</span>
+          <svg class="h-4 w-4 transition-transform duration-300"
+               [class.rotate-180]="isLangMenuOpen()"
+               fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        @if (isLangMenuOpen()) {
+          <div class="absolute right-0 top-full mt-2 w-44 bg-white rounded-md shadow-lg z-50 py-2">
+            @for (lang of languages; track lang.code) {
+              <button (click)="selectLanguage(lang.code, $event)"
+                      class="flex w-full items-center gap-3 px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 hover:text-yellow-600 transition"
+                      [class.font-bold]="currentLang === lang.code">
+                @if (lang.code === 'en') {
+                  <svg class="inline-block h-4 w-6 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 60 30" aria-hidden="true">
+                    <rect width="60" height="30" fill="#012169"/>
+                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                    <rect x="25" width="10" height="30" fill="#fff"/>
+                    <rect y="10" width="60" height="10" fill="#fff"/>
+                    <rect x="27" width="6" height="30" fill="#C8102E"/>
+                    <rect y="12" width="60" height="6" fill="#C8102E"/>
+                  </svg>
+                } @else {
+                  <svg class="inline-block h-4 w-6 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 5 3" aria-hidden="true">
+                    <rect width="5" height="3" fill="#FFCE00"/>
+                    <rect width="5" height="2" fill="#D00"/>
+                    <rect width="5" height="1" fill="#000"/>
+                  </svg>
+                }
+                <span class="flex-1">{{ lang.name }}</span>
+                @if (currentLang === lang.code) {
+                  <svg class="h-4 w-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
 
       <!-- Login -->
       <a *ngIf="!isLoggedIn()" [routerLink]="['/login']"
          class="border border-white px-4 py-2 rounded-md uppercase font-semibold tracking-wide hover:bg-white hover:text-black transition">
-        Log In
+        {{ 'NAV.LOGIN' | translate }}
       </a>
 
       <!-- Logout -->
       <a *ngIf="isLoggedIn()" (click)="logout()"
          class="border border-white px-4 py-2 rounded-md uppercase font-semibold tracking-wide hover:bg-white hover:text-black transition cursor-pointer">
-        Logout
+        {{ 'NAV.LOGOUT' | translate }}
       </a>
 
     </div>
 
     <!-- Mobile Menu Button -->
-    <div class="lg:hidden">
-      <button (click)="toggleMenu()" class="text-white focus:outline-none">
+    <div class="lg:hidden flex items-center space-x-3">
+
+      <!-- Mobile Language Selector (compact) -->
+      <div class="relative">
+        <button (click)="toggleLangMenu($event)"
+                class="flex items-center gap-1 border border-white/70 px-2 py-1.5 rounded-md hover:bg-white/10 transition"
+                aria-label="Language selector">
+          @if (currentLang === 'en') {
+            <svg class="inline-block h-4 w-6 rounded-[2px]" viewBox="0 0 60 30" aria-hidden="true">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+              <rect x="25" width="10" height="30" fill="#fff"/>
+              <rect y="10" width="60" height="10" fill="#fff"/>
+              <rect x="27" width="6" height="30" fill="#C8102E"/>
+              <rect y="12" width="60" height="6" fill="#C8102E"/>
+            </svg>
+          } @else {
+            <svg class="inline-block h-4 w-6 rounded-[2px]" viewBox="0 0 5 3" aria-hidden="true">
+              <rect width="5" height="3" fill="#FFCE00"/>
+              <rect width="5" height="2" fill="#D00"/>
+              <rect width="5" height="1" fill="#000"/>
+            </svg>
+          }
+          <span class="text-xs font-semibold">{{ currentLang === 'en' ? 'EN' : 'DE' }}</span>
+        </button>
+
+        @if (isLangMenuOpen()) {
+          <div class="absolute right-0 top-full mt-2 w-40 bg-white rounded-md shadow-lg z-50 py-2">
+            @for (lang of languages; track lang.code) {
+              <button (click)="selectLanguage(lang.code, $event)"
+                      class="flex w-full items-center gap-3 px-4 py-2 text-sm text-left text-gray-800 hover:bg-gray-100"
+                      [class.font-bold]="currentLang === lang.code">
+                @if (lang.code === 'en') {
+                  <svg class="inline-block h-4 w-6 rounded-[2px] shrink-0" viewBox="0 0 60 30" aria-hidden="true">
+                    <rect width="60" height="30" fill="#012169"/>
+                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                    <rect x="25" width="10" height="30" fill="#fff"/>
+                    <rect y="10" width="60" height="10" fill="#fff"/>
+                    <rect x="27" width="6" height="30" fill="#C8102E"/>
+                    <rect y="12" width="60" height="6" fill="#C8102E"/>
+                  </svg>
+                } @else {
+                  <svg class="inline-block h-4 w-6 rounded-[2px] shrink-0" viewBox="0 0 5 3" aria-hidden="true">
+                    <rect width="5" height="3" fill="#FFCE00"/>
+                    <rect width="5" height="2" fill="#D00"/>
+                    <rect width="5" height="1" fill="#000"/>
+                  </svg>
+                }
+                <span class="flex-1">{{ lang.name }}</span>
+                @if (currentLang === lang.code) {
+                  <svg class="h-4 w-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <button (click)="toggleMenu()" class="text-white focus:outline-none" aria-label="Menu">
         <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M4 6h16M4 12h16m-7 6h7" />
@@ -92,32 +217,32 @@
     <div class="lg:hidden bg-black text-white shadow-lg">
       <div class="flex flex-col items-center space-y-4 py-6">
 
-        @for (item of navItems; track item.name) {
+        @for (item of navItems; track item.nameKey) {
 
           @if (item.children) {
             <div class="w-full text-center">
 
-              <button (click)="toggleMobileSubmenu(item.name)"
+              <button (click)="toggleMobileSubmenu(item.nameKey)"
                       class="w-full uppercase font-semibold tracking-wide py-2 flex items-center justify-center">
-                {{ item.name }}
+                {{ item.nameKey | translate }}
 
                 <svg class="h-5 w-5 ml-1 transition-transform duration-300"
-                     [class.rotate-180]="openMobileSubmenu() === item.name"
+                     [class.rotate-180]="openMobileSubmenu() === item.nameKey"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
 
-              @if (openMobileSubmenu() === item.name) {
+              @if (openMobileSubmenu() === item.nameKey) {
                 <div class="bg-gray-800 py-2">
 
-                  @for (child of item.children; track child.name) {
+                  @for (child of item.children; track child.nameKey) {
 
                     @if(!child.requiresAuth || isLoggedIn()) {
                       <a [routerLink]="[child.path]"
                          class="block text-white hover:text-yellow-400 font-semibold tracking-wide text-base py-2">
-                        {{ child.name }}
+                        {{ child.nameKey | translate }}
                       </a>
                     }
 
@@ -130,7 +255,7 @@
           } @else {
             <a [routerLink]="item.path"
                class="uppercase font-semibold tracking-wide py-2 hover:text-yellow-400">
-              {{ item.name }}
+              {{ item.nameKey | translate }}
             </a>
           }
 
@@ -139,12 +264,12 @@
         <!-- Mobile Login / Logout -->
         <a *ngIf="!isLoggedIn()" [routerLink]="['/login']"
            class="border border-white px-6 py-2 rounded-md uppercase font-semibold tracking-wide hover:bg-white hover:text-black transition">
-          Log In
+          {{ 'NAV.LOGIN' | translate }}
         </a>
 
         <a *ngIf="isLoggedIn()" (click)="logout()"
            class="border border-white px-6 py-2 rounded-md uppercase font-semibold tracking-wide hover:bg-white hover:text-black transition cursor-pointer">
-          Logout
+          {{ 'NAV.LOGOUT' | translate }}
         </a>
 
       </div>

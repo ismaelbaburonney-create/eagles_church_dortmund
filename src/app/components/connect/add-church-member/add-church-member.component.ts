@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import {
   Firestore,
@@ -21,7 +22,7 @@ import {
 @Component({
   selector: 'app-add-church-member',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, TranslateModule],
   templateUrl: './add-church-member.component.html',
   styleUrls: ['./add-church-member.component.scss']
 })
@@ -64,7 +65,7 @@ export class AddChurchMemberComponent {
     photoBase64: ''
   };
 
-  constructor(private firestore: Firestore, private cdr: ChangeDetectorRef) {}
+  constructor(private firestore: Firestore, private cdr: ChangeDetectorRef, private translate: TranslateService) {}
 
   /** Handle photo selection and convert to Base64 */
   onPhotoSelected(event: Event) {
@@ -74,7 +75,7 @@ export class AddChurchMemberComponent {
     const file = input.files[0];
 
     if (file.size > 500 * 1024) {
-      alert('Please upload an image smaller than 500 KB.');
+      alert(this.translate.instant('ADDMEMBER.PHOTO_TOO_LARGE'));
       this.photoPreview = null;
       input.value = '';
       this.member.photoBase64 = '';
@@ -135,7 +136,7 @@ export class AddChurchMemberComponent {
         createdAt: serverTimestamp()
       });
 
-      alert(`Church Member Added Successfully (ID: ${this.newId})`);
+      alert(this.translate.instant('ADDMEMBER.ADDED_SUCCESS', { id: this.newId }));
       this.memberAdded.emit({ id: this.newId, ...this.member });
 
       // 3️⃣ Reset form
@@ -143,7 +144,7 @@ export class AddChurchMemberComponent {
 
     } catch (error) {
       console.error('Error adding member:', error);
-      alert('Failed to add church member.');
+      alert(this.translate.instant('ADDMEMBER.ADD_ERROR'));
     }
   }
 

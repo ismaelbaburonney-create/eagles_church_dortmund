@@ -5,6 +5,7 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-volunteer',
@@ -13,7 +14,8 @@ import {
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
-    MatAccordion
+    MatAccordion,
+    TranslateModule
   ],
   templateUrl: './volunteer.component.html',
   styleUrl: './volunteer.component.scss',

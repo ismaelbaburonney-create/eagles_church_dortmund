@@ -4,10 +4,11 @@ import { UpcomingEventCardComponent } from '../upcoming-event-card/upcoming-even
 import { collection, collectionData, Firestore } from '@angular/fire/firestore';
 import { EventsModel } from '../../../models/Events.model';
 import {AuthService} from '../../../services/auth.service';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-upcoming-events',
-  imports: [CommonModule, UpcomingEventCardComponent],
+  imports: [CommonModule, UpcomingEventCardComponent, TranslateModule],
   templateUrl: './upcoming-events.component.html',
   standalone: true,
   styleUrls: ['./upcoming-events.component.scss']

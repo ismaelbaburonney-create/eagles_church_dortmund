@@ -4,11 +4,12 @@ import {deleteDoc, doc, Firestore, updateDoc} from '@angular/fire/firestore';
 import {Router} from '@angular/router';
 import {EventsModel} from '../../../models/Events.model';
 import {AuthService} from '../../../services/auth.service';
+import {TranslateModule} from '@ngx-translate/core';
 
 
 @Component({
   selector: 'app-upcoming-event-card',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   templateUrl: './upcoming-event-card.component.html',
   styleUrl: './upcoming-event-card.component.scss'
 })

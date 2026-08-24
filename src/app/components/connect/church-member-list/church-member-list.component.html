@@ -1,4 +1,4 @@
-<h2 class="title">Church Members</h2>
+<h2 class="title">{{ 'MEMBERLIST.TITLE' | translate }}</h2>
 
 <div class="member-grid" *ngIf="(members$ | async)?.length; else noMembers">
   <div class="member-card" *ngFor="let member of members$ | async">
@@ -12,22 +12,22 @@
 
     <div class="member-details">
       <h3>{{ member.name }}</h3>
-      <p><strong>Email:</strong> {{ member.email || 'N/A' }}</p>
-      <p><strong>Phone:</strong> {{ member.phone || 'N/A' }}</p>
-      <p><strong>Gender:</strong> {{ member.gender || 'N/A' }}</p>
-      <p><strong>Marital Status:</strong> {{ member.maritalStatus || 'N/A' }}</p>
-      <p><strong>Date of Birth:</strong> {{ member.dateOfBirth || 'N/A' }}</p>
-      <p><strong>Languages:</strong> {{ member.languages?.join(', ') || 'N/A' }}</p>
-      <p><strong>Country:</strong> {{ member.countryOfOrigin || 'N/A' }}</p>
-      <p><strong>Occupation:</strong> {{ member.occupation || 'N/A' }}</p>
-      <p><strong>Previous Church:</strong> {{ member.previousChurch || 'N/A' }}</p>
-      <p><strong>Spiritual Gifts:</strong> {{ member.spiritualGifts || 'N/A' }}</p>
-      <p *ngIf="member.ministryInterests?.length"><strong>Ministry Interests:</strong> {{ member.ministryInterests.join(', ') }}</p>
-      <p *ngIf="member.volunteerAvailability?.length"><strong>Volunteer Availability:</strong> {{ member.volunteerAvailability.join(', ') }}</p>
+      <p><strong>{{ 'MEMBERLIST.EMAIL' | translate }}:</strong> {{ member.email || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.PHONE' | translate }}:</strong> {{ member.phone || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.GENDER' | translate }}:</strong> {{ member.gender || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.MARITAL_STATUS' | translate }}:</strong> {{ member.maritalStatus || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.DOB' | translate }}:</strong> {{ member.dateOfBirth || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.LANGUAGES' | translate }}:</strong> {{ member.languages?.join(', ') || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.COUNTRY' | translate }}:</strong> {{ member.countryOfOrigin || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.OCCUPATION' | translate }}:</strong> {{ member.occupation || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.PREVIOUS_CHURCH' | translate }}:</strong> {{ member.previousChurch || ('MEMBERLIST.NA' | translate) }}</p>
+      <p><strong>{{ 'MEMBERLIST.GIFTS' | translate }}:</strong> {{ member.spiritualGifts || ('MEMBERLIST.NA' | translate) }}</p>
+      <p *ngIf="member.ministryInterests?.length"><strong>{{ 'MEMBERLIST.MINISTRY_INTERESTS' | translate }}:</strong> {{ member.ministryInterests.join(', ') }}</p>
+      <p *ngIf="member.volunteerAvailability?.length"><strong>{{ 'MEMBERLIST.AVAILABILITY' | translate }}:</strong> {{ member.volunteerAvailability.join(', ') }}</p>
 
       <div class="card-actions">
-        <button (click)="selectMember(member)">Edit</button>
-        <button class="delete" (click)="deleteMember(member)">Delete</button>
+        <button (click)="selectMember(member)">{{ 'MEMBERLIST.EDIT' | translate }}</button>
+        <button class="delete" (click)="deleteMember(member)">{{ 'MEMBERLIST.DELETE' | translate }}</button>
       </div>
     </div>
   </div>
@@ -36,7 +36,7 @@
 <!-- Update Modal -->
 <div class="update-modal" *ngIf="selectedMember">
   <form #updateForm="ngForm" (ngSubmit)="updateMember(updateForm)" class="update-form">
-    <h3>Update Member</h3>
+    <h3>{{ 'MEMBERLIST.UPDATE_MEMBER' | translate }}</h3>
 
     <div class="photo-container">
       <!-- Preview or Placeholder -->
@@ -53,27 +53,27 @@
 
       <!-- Visible Upload Button -->
       <button type="button" class="upload-btn" (click)="photoInput.click()">
-        {{ photoPreview ? 'Change Photo' : 'Upload Photo' }}
+        {{ (photoPreview ? 'MEMBERLIST.CHANGE_PHOTO' : 'MEMBERLIST.UPLOAD_PHOTO') | translate }}
       </button>
     </div>
 
-    <input name="name" [(ngModel)]="selectedMember.name" placeholder="Full Name" required />
-    <input name="email" [(ngModel)]="selectedMember.email" placeholder="Email" />
-    <input name="phone" [(ngModel)]="selectedMember.phone" placeholder="Phone" />
+    <input name="name" [(ngModel)]="selectedMember.name" [placeholder]="'MEMBERLIST.FULL_NAME' | translate" required />
+    <input name="email" [(ngModel)]="selectedMember.email" [placeholder]="'MEMBERLIST.EMAIL' | translate" />
+    <input name="phone" [(ngModel)]="selectedMember.phone" [placeholder]="'MEMBERLIST.PHONE' | translate" />
     <input type="date" name="dateOfBirth" [(ngModel)]="selectedMember.dateOfBirth" />
 
     <input type="text"
-           placeholder="Languages (comma separated)"
+           [placeholder]="'MEMBERLIST.LANGUAGES' | translate"
            (change)="onLanguagesChange($event)"
            [value]="selectedMember.languages?.join(', ')"
     />
 
-    <input name="countryOfOrigin" [(ngModel)]="selectedMember.countryOfOrigin" placeholder="Country" />
-    <input name="occupation" [(ngModel)]="selectedMember.occupation" placeholder="Occupation" />
-    <input name="previousChurch" [(ngModel)]="selectedMember.previousChurch" placeholder="Previous Church" />
-    <input name="spiritualGifts" [(ngModel)]="selectedMember.spiritualGifts" placeholder="Spiritual Gifts" />
+    <input name="countryOfOrigin" [(ngModel)]="selectedMember.countryOfOrigin" [placeholder]="'MEMBERLIST.COUNTRY' | translate" />
+    <input name="occupation" [(ngModel)]="selectedMember.occupation" [placeholder]="'MEMBERLIST.OCCUPATION' | translate" />
+    <input name="previousChurch" [(ngModel)]="selectedMember.previousChurch" [placeholder]="'MEMBERLIST.PREVIOUS_CHURCH' | translate" />
+    <input name="spiritualGifts" [(ngModel)]="selectedMember.spiritualGifts" [placeholder]="'MEMBERLIST.GIFTS' | translate" />
 
-    <h4>Ministry Interests</h4>
+    <h4>{{ 'MEMBERLIST.MINISTRY_INTERESTS' | translate }}</h4>
     <label *ngFor="let m of ministryOptions">
       <input type="checkbox"
              [checked]="selectedMember.ministryInterests?.includes(m)"
@@ -82,7 +82,7 @@
       {{ m }}
     </label>
 
-    <h4>Volunteer Availability</h4>
+    <h4>{{ 'MEMBERLIST.AVAILABILITY' | translate }}</h4>
     <label *ngFor="let a of availabilityOptions">
       <input type="checkbox"
              [checked]="selectedMember.volunteerAvailability?.includes(a)"
@@ -92,15 +92,15 @@
     </label>
 
     <div class="form-actions">
-      <button type="submit">Save</button>
-      <button type="button" class="cancel" (click)="cancelUpdate(updateForm)">Cancel</button>
+      <button type="submit">{{ 'MEMBERLIST.SAVE' | translate }}</button>
+      <button type="button" class="cancel" (click)="cancelUpdate(updateForm)">{{ 'MEMBERLIST.CANCEL' | translate }}</button>
     </div>
   </form>
 </div>
 
 <ng-template #noMembers>
   <div class="no-members">
-    <h3>No Church Members Found</h3>
-    <p>It looks like there are no members added yet. Start by adding new members to see them here.</p>
+    <h3>{{ 'MEMBERLIST.NO_MEMBERS' | translate }}</h3>
+    <p>{{ 'MEMBERLIST.NO_MEMBERS_HINT' | translate }}</p>
   </div>
 </ng-template>

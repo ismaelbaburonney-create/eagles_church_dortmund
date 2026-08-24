@@ -41,14 +41,14 @@
 
     <div class="relative z-10 px-6 md:px-16 text-left max-w-4xl">
       <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-wider leading-tight">
-        <span class="block hero-line delay-1">Loving God</span>
-        <span class="block hero-line delay-2">Loving People</span>
-        <span class="block hero-line delay-3">Making Disciples</span>
+        <span class="block hero-line delay-1">{{ 'HOME.HERO_LINE_1' | translate }}</span>
+        <span class="block hero-line delay-2">{{ 'HOME.HERO_LINE_2' | translate }}</span>
+        <span class="block hero-line delay-3">{{ 'HOME.HERO_LINE_3' | translate }}</span>
       </h1>
 
       <p class="text-lg md:text-xl mt-4  hero-verse ">
-        "My house shall be called a house of prayer for all nations." –
-        <span class="font-semibold">Isaiah 56:7</span>
+        {{ 'HOME.HERO_VERSE' | translate }}
+        <span class="font-semibold">{{ 'HOME.HERO_VERSE_REF' | translate }}</span>
       </p>
     </div>
   </section>
@@ -59,7 +59,7 @@
     <div class="w-full md:w-2/5 mb-8 md:mb-0">
       <h1 class="font-extrabold text-gray-900 leading-[0.95]
              text-5xl md:text-6xl lg:text-7xl uppercase">
-        Join us for church this sunday!
+        {{ 'HOME.JOIN_US_TITLE' | translate }}
       </h1>
     </div>
 
@@ -74,25 +74,25 @@
       <!-- Update Form (toggleable) -->
       <form *ngIf="showForm" (ngSubmit)="updateTime()" class="mb-6 space-y-4">
         <div>
-          <label class="block font-semibold">Sunday Service Time</label>
-          <input type="text" [(ngModel)]="serviceTime" name="serviceTime" placeholder="e.g., 1 PM" class="w-full p-2 border rounded" />
+          <label class="block font-semibold">{{ 'HOME.FORM_TIME_LABEL' | translate }}</label>
+          <input type="text" [(ngModel)]="serviceTime" name="serviceTime" [placeholder]="'HOME.FORM_TIME_PLACEHOLDER' | translate" class="w-full p-2 border rounded" />
         </div>
         <div>
-          <label class="block font-semibold">Service Address</label>
-          <input type="text" [(ngModel)]="serviceAddress" name="serviceAddress" placeholder="e.g., Zur Vielfalt 21, Dortmund" class="w-full p-2 border rounded" />
+          <label class="block font-semibold">{{ 'HOME.FORM_ADDRESS_LABEL' | translate }}</label>
+          <input type="text" [(ngModel)]="serviceAddress" name="serviceAddress" [placeholder]="'HOME.FORM_ADDRESS_PLACEHOLDER' | translate" class="w-full p-2 border rounded" />
         </div>
         <button type="submit" class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded">
-          Save
+          {{ 'HOME.SAVE' | translate }}
         </button>
       </form>
       <h2 class="text-3xl font-extrabold text-gray-900 mb-4 uppercase">
-        Bilingual Preaching (English & Deutsch)
+        {{ 'HOME.BILINGUAL_PREACHING' | translate }}
       </h2>
 
       <ul class="space-y-3 text-2xl font-extrabold text-gray-900 mb-8">
-        <li> Sunday Church Service: {{ serviceTime || '1 PM' }}</li>
-        <li> At - {{ serviceAddress || 'Zur Vielfalt 21, 44147, Dortmund' }}</li>
-        <li>Love God. Love People. Making Disciples.</li>
+        <li> {{ 'HOME.SUNDAY_SERVICE_LABEL' | translate }} {{ serviceTime || '1 PM' }}</li>
+        <li>{{ 'HOME.AT_LABEL' | translate }} {{ serviceAddress || 'Zur Vielfalt 21, 44147, Dortmund' }}</li>
+        <li>{{ 'HOME.MOTTO' | translate }}</li>
       </ul>
     </div>
   </section>
@@ -106,7 +106,7 @@
           <iframe
             class="rounded-lg shadow-2xl w-full h-[450px]"
             [src]="safeVideoUrl"
-            title="Church Vision Video"
+            [title]="'HOME.VIDEO_TITLE' | translate"
             frameborder="0"
             allowfullscreen>
           </iframe>
@@ -116,22 +116,22 @@
         <div class="lg:w-1/2 text-center lg:text-left">
 <!--          <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-6"> Welcome Home</h2>-->
           <div class="relative inline-block pb-1">
-            <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight leading-none ">Welcome Home</h3>
+            <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight leading-none ">{{ 'HOME.WELCOME_HOME' | translate }}</h3>
             <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#A61C2D] -z-0 opacity-80"></span>
           </div>
 
           <p class="text-lg text-gray-600 leading-relaxed mb-8">
-            Welcome to Eagles Church International Dortmund a place where everyone is valued, loved, and warmly welcomed. Whether you are visiting for the first time, searching for answers, growing in your faith, or looking for a church family, our doors and hearts are open to you.
+            {{ 'HOME.WELCOME_P1' | translate }}
           </p>
           <p class="text-lg text-gray-600 leading-relaxed mb-8">
-            We are committed to helping people encounter the living God, grow as disciples of Jesus Christ, and discover their purpose in God's Kingdom. Together, we serve our local community and reach beyond our borders, bringing hope, compassion, and transformation through the name of Jesus.
+            {{ 'HOME.WELCOME_P2' | translate }}
           </p>
           <p class="text-lg text-gray-600 leading-relaxed mb-8">
-            No matter your story, your background, or where you are on your journey of faith, you are welcome here.
+            {{ 'HOME.WELCOME_P3' | translate }}
 
           </p>
           <p class="text-xl">
-            <b>Come as a guest. Leave as family. Encounter Jesus. Experience His love. Find your home.</b>
+            <b>{{ 'HOME.WELCOME_BOLD' | translate }}</b>
 
           </p>
 
@@ -144,19 +144,19 @@
   <section class="flex flex-wrap items-center justify-between bg-white p-10 font-sans">
     <!-- Left: Text Content -->
     <div class="w-full lg:w-1/2 mb-8 lg:mb-0">
-      <h2 class="text-4xl font-extrabold text-gray-900 mb-4 uppercase">Welcome</h2>
-      <h3 class="text-2xl font-bold text-gray-800 mb-6">we are a Jesus church.</h3>
+      <h2 class="text-4xl font-extrabold text-gray-900 mb-4 uppercase">{{ 'HOME.WELCOME' | translate }}</h2>
+      <h3 class="text-2xl font-bold text-gray-800 mb-6">{{ 'HOME.JESUS_CHURCH' | translate }}</h3>
 
       <p class="text-gray-700 text-lg mb-6 leading-relaxed">
-        We live this out in our 4 key vision words, <span class="font-semibold">Encounter, Disciple, Serve,</span> and <span class="font-semibold">Impact</span>. We want our church to encounter the living God, be a place of discipleship, serve the local community and the world creating impact through the name of Jesus Christ.
+        {{ 'HOME.VISION_P1A' | translate }} <span class="font-semibold">{{ 'HOME.WORD_ENCOUNTER' | translate }}</span>, <span class="font-semibold">{{ 'HOME.WORD_DISCIPLE' | translate }}</span>, <span class="font-semibold">{{ 'HOME.WORD_SERVE' | translate }}</span> {{ 'HOME.VISION_P1B' | translate }}
       </p>
 
       <p class="text-gray-700 text-lg mb-8 leading-relaxed">
-        Eagles Church International , currently located in <b>{{serviceAddress}}</b> , is made up of a diverse group of individuals and families from all walks of life. Together, we make up a church family that longs to become more like Jesus. We walk through life together through Small Groups and large gatherings on Sundays and special events.
+        {{ 'HOME.ABOUT_P1A' | translate }}<b>{{serviceAddress}}</b>{{ 'HOME.ABOUT_P1B' | translate }}
       </p>
 
       <a [routerLink]="'/about/about-us'"  class="inline-block bg-black text-white font-bold py-3 px-6 rounded hover:bg-gray-800 transition">
-        ABOUT US
+        {{ 'NAV.ABOUT_US' | translate }}
       </a>
 
 
@@ -220,20 +220,20 @@
 
       <!-- TEXT CONTENT -->
       <div class="leader-content">
-        <p class="leader-subtitle">Our Leadership</p>
-        <h2 class="leader-title">meet the team</h2>
+        <p class="leader-subtitle">{{ 'HOME.LEADERSHIP_SUBTITLE' | translate }}</p>
+        <h2 class="leader-title">{{ 'HOME.MEET_THE_TEAM' | translate }}</h2>
 
         <h3 class="leader-name">Gerald Yankey</h3>
-        <p class="leader-role">SENIOR PASTOR</p>
+        <p class="leader-role">{{ 'HOME.ROLE_SENIOR_PASTOR' | translate }}</p>
 
         <p class="leader-bio">
-          Gerald Yankey is a Ghanaian Pentecostal preacher based in Dortmund, Germany. He is dedicated to sharing the Gospel through passionate teaching, prayer, and community outreach, with a strong focus on faith, spiritual growth, and practical Christian living. Rooted in Pentecostal tradition, his ministry emphasizes the power of the Holy Spirit, transformation through Christ, and unity among believers, particularly within the international Christian community in Dortmund.
+          {{ 'HOME.LEADER_BIO_1' | translate }}
 
 
         </p>
 
         <p class="leader-bio">
-          Pastor Gerald is passionate about Jesus, the local church, and global missions.
+          {{ 'HOME.LEADER_BIO_2' | translate }}
         </p>
 
         <div class="leader-socials">
@@ -250,7 +250,7 @@
   <section class="discipleship-section">
     <div>
       <div class="relative inline-block pb-1">
-        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">welcoming</h3>
+        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">{{ 'HOME.TEAM_WELCOMING' | translate }}</h3>
         <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#5ce1e6] -z-0 opacity-80"></span>
       </div>
     </div>
@@ -262,7 +262,7 @@
       <div class="disciple-card">
         <img src="/1.jpeg" alt="Richard Hopkins" class="disciple-image" />
         <h3 class="disciple-name">Aaliyah Adofo</h3>
-        <p class="disciple-role">TRANSLATOR</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_TRANSLATOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -272,7 +272,7 @@
       <div class="disciple-card">
         <img src="/3.jpeg" alt="Kristen Baldus" class="disciple-image" />
         <h3 class="disciple-name">Irene Yeboah</h3>
-        <p class="disciple-role">Elder</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_ELDER' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -283,7 +283,7 @@
       <div class="disciple-card">
         <img src="/6.jpeg" alt="Creative Lead" class="disciple-image" />
         <h3 class="disciple-name">Sandra Fischäss</h3>
-        <p class="disciple-role">Translator</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_TRANSLATOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -293,7 +293,7 @@
       <div class="disciple-card">
         <img src="/4.jpeg" alt="Shonte Compton" class="disciple-image" />
         <h3 class="disciple-name"> Michael Badu Antwi</h3>
-        <p class="disciple-role">Chief Usher</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_CHIEF_USHER' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -307,7 +307,7 @@
 
     <div>
       <div class="relative inline-block pb-1">
-        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">worship & creative</h3>
+        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">{{ 'HOME.TEAM_WORSHIP_CREATIVE' | translate }}</h3>
         <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#CF0921] -z-0 opacity-80"></span>
       </div>
     </div>
@@ -318,7 +318,7 @@
       <div class="disciple-card">
         <img src="/8.jpeg" alt="Worship Leader" class="disciple-image" />
         <h3 class="disciple-name">Peter Njogu</h3>
-        <p class="disciple-role"> Worship Leader</p>
+        <p class="disciple-role"> {{ 'HOME.ROLE_WORSHIP_LEADER' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -337,7 +337,7 @@
           />
         </div>
         <h3 class="disciple-name">Tyra Kalla Lobe</h3>
-        <p class="disciple-role">Praise & Worship Team</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_PRAISE_TEAM' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -348,7 +348,7 @@
       <div class="disciple-card">
         <img src="/7.jpeg" alt="Production Director" class="disciple-image" />
         <h3 class="disciple-name">Juliet</h3>
-        <p class="disciple-role">Praise & Worship Team</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_PRAISE_TEAM' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -358,7 +358,7 @@
       <div class="disciple-card">
         <img src="/9.jpeg" alt="Tech & Media" class="disciple-image" />
         <h3 class="disciple-name">Melanie Kuhn</h3>
-        <p class="disciple-role">Praise & Worship Team</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_PRAISE_TEAM' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -370,7 +370,7 @@
   <section class="discipleship-section">
     <div>
       <div class="relative inline-block pb-1">
-        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">media team</h3>
+        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">{{ 'HOME.TEAM_MEDIA' | translate }}</h3>
         <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#FCD20F] -z-0 opacity-80"></span>
       </div>
     </div>
@@ -382,7 +382,7 @@
       <div class="disciple-card">
         <img src="/17.jpeg" alt="Welcome Leader" class="disciple-image" />
         <h3 class="disciple-name"> Cai Reuter</h3>
-        <p class="disciple-role">Media Technician</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_MEDIA_TECHNICIAN' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -391,7 +391,7 @@
       <div class="disciple-card">
         <img src="/19.jpeg" alt="Greeter Coordinator" class="disciple-image" />
         <h3 class="disciple-name">Tiffany</h3>
-        <p class="disciple-role">Music Department</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_MUSIC_DEPARTMENT' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -401,7 +401,7 @@
       <div class="disciple-card">
         <img src="/18.jpeg" alt="Hospitality Lead" class="disciple-image" />
         <h3 class="disciple-name">Prince</h3>
-        <p class="disciple-role">Translator</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_TRANSLATOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -413,7 +413,7 @@
       <div class="disciple-card">
         <img src="/eagles_staff_1.jpeg" alt="First Impressions" class="disciple-image" />
         <h3 class="disciple-name">Emmanuel</h3>
-        <p class="disciple-role">Usher</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_USHER' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -427,7 +427,7 @@
   <section class="discipleship-section">
     <div>
       <div class="relative inline-block pb-1">
-        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">discipleship</h3>
+        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">{{ 'HOME.TEAM_DISCIPLESHIP' | translate }}</h3>
         <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#016B3D] -z-0 opacity-80"></span>
       </div>
     </div>
@@ -439,7 +439,7 @@
       <div class="disciple-card">
         <img src="/10.jpeg" alt="Welcome Leader" class="disciple-image" />
         <h3 class="disciple-name"> Alex Adofo</h3>
-        <p class="disciple-role">Music Director</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_MUSIC_DIRECTOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -449,7 +449,7 @@
       <div class="disciple-card">
         <img src="/11.jpeg" alt="Hospitality Lead" class="disciple-image" />
         <h3 class="disciple-name">Pastor Dein Shalom Amen</h3>
-        <p class="disciple-role">Associate Pastor</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_ASSOCIATE_PASTOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -459,7 +459,7 @@
       <div class="disciple-card">
         <img src="/jolly.jpeg" alt="Greeter Coordinator" class="disciple-image" />
         <h3 class="disciple-name">Pastor Jolly Igbinosa</h3>
-        <p class="disciple-role">Assistant Pastor</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_ASSISTANT_PASTOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -469,7 +469,7 @@
       <div class="disciple-card">
         <img src="/henry.jpeg" alt="First Impressions" class="disciple-image" />
         <h3 class="disciple-name">Pastor Henry Obi</h3>
-        <p class="disciple-role">Associate Pastor</p>
+        <p class="disciple-role">{{ 'HOME.ROLE_ASSOCIATE_PASTOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -497,7 +497,7 @@
   <section class="py-16 lg:py-24 bg-gray-50">
     <div class="container mx-auto px-6">
       <div class="text-center mb-12" data-aos="fade-up">
-        <h2 class="text-4xl md:text-5xl font-bold text-church-dark">Find Your Community</h2>
+        <h2 class="text-4xl md:text-5xl font-bold text-church-dark">{{ 'HOME.FIND_COMMUNITY' | translate }}</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -537,7 +537,7 @@
         >
           <img src="/eagles_church.png" alt="" class="w-full h-auto object-cover rounded-lg transition-transform duration-500" />
           <div class="absolute inset-0 flex items-center justify-center">
-            <h2 class="text-white text-3xl font-extrabold uppercase drop-shadow-lg">Small Groups</h2>
+            <h2 class="text-white text-3xl font-extrabold uppercase drop-shadow-lg">{{ 'NAV.SMALL_GROUPS' | translate }}</h2>
           </div>
         </div>
       </div>
@@ -547,8 +547,8 @@
   <section class="max-w-4xl mx-auto p-6 space-y-10"> <!-- Header Section -->
     <div data-aos="fade-up"
          data-aos-delay="200" class="flex flex-col md:flex-row items-center gap-6"> <img src="eagles_11.jpeg" alt="Worship celebration" class="w-full md:w-1/2 rounded-lg shadow-md" />
-      <div class="text-center md:text-left"> <h1 class="text-4xl font-bold text-black">Next Steps</h1>
-        <p class="mt-2 text-lg text-gray-600">life-change begins with a next step.</p>
+      <div class="text-center md:text-left"> <h1 class="text-4xl font-bold text-black">{{ 'HOME.NEXT_STEPS_TITLE' | translate }}</h1>
+        <p class="mt-2 text-lg text-gray-600">{{ 'HOME.NEXT_STEPS_TAGLINE' | translate }}</p>
       </div>
     </div> <!-- Middle Section -->
     <div class="flex flex-col md:flex-row items-center gap-6">
@@ -556,24 +556,21 @@
       <div data-aos="fade-up"
            data-aos-delay="200" class="md:w-1/2 space-y-4">
         <p class="text-lg text-gray-700 leading-relaxed">
-          No matter where you find yourself in your faith journey, there’s a NEXT step for you.
-          We want to help you grow in your relationship with Jesus and connect with others while you do it.
-          There are so many ways for you to get involved at Eagles Church International, Dortmund.
-          So, what is your next best step?
+          {{ 'HOME.NEXT_STEPS_P1' | translate }}
         </p>
 
         <div>
-          <h2 class="text-xl font-semibold text-black mb-2">Next Steps After Joining a Church</h2>
+          <h2 class="text-xl font-semibold text-black mb-2">{{ 'HOME.NEXT_AFTER_JOINING' | translate }}</h2>
           <ul class="list-disc list-inside text-gray-700 space-y-1">
-            <li>Attend New Believer or Orientation Classes</li>
-            <li>Connect with a Small Group or Bible Study</li>
-            <li>Develop a Personal Devotional Life</li>
-            <li>Baptism (if not already baptized)</li>
-            <li>Serve in Ministry or Volunteer Opportunities</li>
-            <li>Participate in Church Events and Worship Services</li>
-            <li>Stewardship and Giving</li>
-            <li>Discipleship and Mentorship</li>
-            <li>Share Your Faith (Evangelism)</li>
+            <li>{{ 'HOME.NS_LIST_1' | translate }}</li>
+            <li>{{ 'HOME.NS_LIST_2' | translate }}</li>
+            <li>{{ 'HOME.NS_LIST_3' | translate }}</li>
+            <li>{{ 'HOME.NS_LIST_4' | translate }}</li>
+            <li>{{ 'HOME.NS_LIST_5' | translate }}</li>
+            <li>{{ 'HOME.NS_LIST_6' | translate }}</li>
+            <li>{{ 'HOME.NS_LIST_7' | translate }}</li>
+            <li>{{ 'HOME.NS_LIST_8' | translate }}</li>
+            <li>{{ 'HOME.NS_LIST_9' | translate }}</li>
           </ul>
         </div>
       </div>
@@ -597,12 +594,12 @@
 
    <section class="py-16 lg:py-24 bg-gray-50 text-center">
       <div class="container mx-auto px-6">
-        <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-4">Make An Impact</h2>
+        <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-4">{{ 'HOME.MAKE_IMPACT' | translate }}</h2>
         <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
-            You can be a part of what God is doing at Eagles Church International Dortmund. Your generosity is making a difference in our church, our community, and our world.
+            {{ 'HOME.IMPACT_P1' | translate }}
         </p>
         <a routerLink="/impact" class="inline-block bg-church-gold text-white font-bold py-3 px-8 rounded-full uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">
-            Learn More
+            {{ 'HOME.LEARN_MORE' | translate }}
         </a>
       </div>
    </section>

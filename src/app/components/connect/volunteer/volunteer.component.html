@@ -4,9 +4,9 @@
            style="background-image: url('/eagles_50.jpg');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">VOLUNTEER</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'VOLUNTEER.TITLE' | translate }}</h1>
       <p class="mt-4 white-p text-lg md:text-xl max-w-2xl mx-auto">
-        “Each of you should use whatever gift you have received to serve others.” – 1 Peter 4:10
+        {{ 'VOLUNTEER.HERO_VERSE' | translate }}
       </p>
     </div>
   </section>
@@ -16,18 +16,14 @@
     <!-- SECTION 1 -->
     <section class="section">
       <div class="section-text">
-        <h2>Make a Difference</h2>
+        <h2>{{ 'VOLUNTEER.S1_TITLE' | translate }}</h2>
         <p>
-          God has uniquely gifted you with talents, passions, and abilities.
-          Volunteering is an opportunity to use those gifts to serve others and build God’s Kingdom.
-          When you serve, you reflect the heart of Jesus and become part of something bigger than yourself.
+          {{ 'VOLUNTEER.S1_P1' | translate }}
         </p>
 
-        <h3>Why Serve?</h3>
+        <h3>{{ 'VOLUNTEER.S1_SUBTITLE' | translate }}</h3>
         <p>
-          Serving strengthens your faith, builds meaningful relationships,
-          and allows you to grow spiritually. It’s not just about filling a role —
-          it’s about making an eternal impact in the lives of others.
+          {{ 'VOLUNTEER.S1_P2' | translate }}
         </p>
       </div>
 
@@ -39,26 +35,24 @@
     <!-- SECTION 2 -->
     <section class="section reverse">
       <div class="section-text">
-        <h2>Where Can I Serve?</h2>
+        <h2>{{ 'VOLUNTEER.S2_TITLE' | translate }}</h2>
         <p>
-          There are many opportunities to get involved. Whether you love welcoming people,
-          working with children, serving behind the scenes, or using creative talents —
-          there’s a place for you.
+          {{ 'VOLUNTEER.S2_P1' | translate }}
         </p>
 
         <div class="prayer-box">
           <p>
-            <strong>Volunteer Areas:</strong><br><br>
-            • Welcome & Hospitality Team<br>
-            • Kids & Youth Ministry<br>
-            • Worship & Media Team<br>
-            • Small Group Leaders<br>
-            • Outreach & Community Care
+            <strong>{{ 'VOLUNTEER.AREAS_TITLE' | translate }}</strong><br><br>
+            {{ 'VOLUNTEER.AREA_1' | translate }}<br>
+            {{ 'VOLUNTEER.AREA_2' | translate }}<br>
+            {{ 'VOLUNTEER.AREA_3' | translate }}<br>
+            {{ 'VOLUNTEER.AREA_4' | translate }}<br>
+            {{ 'VOLUNTEER.AREA_5' | translate }}
           </p>
         </div>
 
         <p>
-          No experience is required — we will equip and support you every step of the way.
+          {{ 'VOLUNTEER.S2_P2' | translate }}
         </p>
       </div>
 
@@ -70,21 +64,18 @@
     <!-- SECTION 3 -->
     <section class="section">
       <div class="section-text">
-        <h2>Take the Next Step</h2>
+        <h2>{{ 'VOLUNTEER.S3_TITLE' | translate }}</h2>
         <p>
-          If you are ready to get involved, we would love to connect with you.
-          Volunteering is one of the best ways to grow, build friendships,
-          and discover your purpose within the church community.
+          {{ 'VOLUNTEER.S3_P1' | translate }}
         </p>
 
         <p>
-          Let us know your interests and availability, and we will help you
-          find the perfect team to serve with.
+          {{ 'VOLUNTEER.S3_P2' | translate }}
         </p>
 
         <div class="button-group">
-          <button class="btn-primary">Join a Team</button>
-          <button class="btn-secondary">Learn More</button>
+          <button class="btn-primary">{{ 'VOLUNTEER.JOIN_TEAM' | translate }}</button>
+          <button class="btn-secondary">{{ 'VOLUNTEER.LEARN_MORE' | translate }}</button>
         </div>
       </div>
 
@@ -97,56 +88,55 @@
 
   <!-- FAQ SECTION -->
   <div class="faq-container">
-    <h1 class="faq-title">Volunteer FAQs</h1>
+    <h1 class="faq-title">{{ 'VOLUNTEER.FAQ_TITLE' | translate }}</h1>
 
     <mat-accordion multi="true" class="faq-accordion">
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Do I need prior experience to volunteer?
+            {{ 'VOLUNTEER.FAQ_Q1' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          No experience is necessary. We provide training and guidance for every role.
+          {{ 'VOLUNTEER.FAQ_A1' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            How much time do I need to commit?
+            {{ 'VOLUNTEER.FAQ_Q2' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Commitment varies by team, but most volunteers serve once or twice a month.
+          {{ 'VOLUNTEER.FAQ_A2' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Can I try different teams?
+            {{ 'VOLUNTEER.FAQ_Q3' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Absolutely! You are welcome to explore different areas until you find the best fit.
+          {{ 'VOLUNTEER.FAQ_A3' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            How do I get started?
+            {{ 'VOLUNTEER.FAQ_Q4' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Click “Join a Team” above and fill out the interest form.
-          Our team will contact you with next steps.
+          {{ 'VOLUNTEER.FAQ_A4' | translate }}
         </p>
       </mat-expansion-panel>
 

@@ -4,9 +4,9 @@
            style="background-image: url('/eagles_51.jpg');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">GRIEF SUPPORT</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'GRIEF.HERO_TITLE' | translate }}</h1>
       <p class="mt-4 white-p text-lg md:text-xl max-w-2xl mx-auto">
-        “The Lord is close to the brokenhearted and saves those who are crushed in spirit.” – Psalm 34:18
+        {{ 'GRIEF.HERO_VERSE' | translate }}
       </p>
     </div>
   </section>
@@ -16,19 +16,14 @@
     <!-- SECTION 1 -->
     <section class="section">
       <div class="section-text">
-        <h2>You Are Not Alone</h2>
+        <h2>{{ 'GRIEF.S1_TITLE' | translate }}</h2>
         <p>
-          When a member of our church family experiences loss, trauma,
-          or a difficult life event, we want to walk alongside them
-          with compassion and care. Grief can feel overwhelming,
-          but you do not have to go through it alone.
+          {{ 'GRIEF.S1_TEXT' | translate }}
         </p>
 
-        <h3>Compassionate Care</h3>
+        <h3>{{ 'GRIEF.S1_SUBTITLE' | translate }}</h3>
         <p>
-          Our pastoral team and care members are available to provide prayer,
-          encouragement, and spiritual support during times of sorrow.
-          We are committed to helping you find comfort and hope.
+          {{ 'GRIEF.S1_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -40,26 +35,23 @@
     <!-- SECTION 2 -->
     <section class="section reverse">
       <div class="section-text">
-        <h2>How We Support You</h2>
+        <h2>{{ 'GRIEF.S2_TITLE' | translate }}</h2>
         <p>
-          Whether you are grieving the loss of a loved one,
-          recovering from an accident, or navigating a traumatic event,
-          our church family is here to care for you.
+          {{ 'GRIEF.S2_TEXT' | translate }}
         </p>
 
         <div class="prayer-box">
           <p>
-            <strong>Grief Support Includes:</strong><br><br>
-            • One-on-one pastoral care<br>
-            • Prayer and spiritual encouragement<br>
-            • Ongoing check-ins and follow-up support<br>
-            • Guidance toward professional counseling (if requested)
+            <strong>{{ 'GRIEF.INCLUDES_TITLE' | translate }}</strong><br><br>
+            • {{ 'GRIEF.INCLUDES_1' | translate }}<br>
+            • {{ 'GRIEF.INCLUDES_2' | translate }}<br>
+            • {{ 'GRIEF.INCLUDES_3' | translate }}<br>
+            • {{ 'GRIEF.INCLUDES_4' | translate }}
           </p>
         </div>
 
         <p>
-          We approach every situation with confidentiality,
-          compassion, and sensitivity.
+          {{ 'GRIEF.S2_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -71,21 +63,18 @@
     <!-- SECTION 3 -->
     <section class="section">
       <div class="section-text">
-        <h2>Reach Out for Support</h2>
+        <h2>{{ 'GRIEF.S3_TITLE' | translate }}</h2>
         <p>
-          If you or someone in our church family is going through grief,
-          trauma, or emotional distress, please contact us.
-          Our team will respond with care and prayer.
+          {{ 'GRIEF.S3_TEXT' | translate }}
         </p>
 
         <p>
-          We are here to listen, to pray, and to walk with you
-          toward healing and hope.
+          {{ 'GRIEF.S3_TEXT_2' | translate }}
         </p>
 
         <div class="button-group">
-          <button class="btn-primary">Request Grief Support</button>
-          <button class="btn-secondary">Contact Church Office</button>
+          <button class="btn-primary">{{ 'GRIEF.BTN_REQUEST' | translate }}</button>
+          <button class="btn-secondary">{{ 'GRIEF.BTN_OFFICE' | translate }}</button>
         </div>
       </div>
 
@@ -98,58 +87,55 @@
 
   <!-- FAQ SECTION -->
   <div class="faq-container">
-    <h1 class="faq-title">Grief Support FAQs</h1>
+    <h1 class="faq-title">{{ 'GRIEF.FAQ_TITLE' | translate }}</h1>
 
     <mat-accordion multi="true" class="faq-accordion">
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Who can request grief support?
+            {{ 'GRIEF.FAQ1_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Any church member or immediate family member may request support.
+          {{ 'GRIEF.FAQ1_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Is grief counseling available?
+            {{ 'GRIEF.FAQ2_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Yes. Our pastoral team provides spiritual counseling,
-          and we can also recommend professional counselors if needed.
+          {{ 'GRIEF.FAQ2_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Is my situation kept confidential?
+            {{ 'GRIEF.FAQ3_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Absolutely. All conversations and requests are handled
-          with discretion and confidentiality.
+          {{ 'GRIEF.FAQ3_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            How quickly will someone respond?
+            {{ 'GRIEF.FAQ4_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Our team will respond as soon as possible,
-          typically within 24 hours.
+          {{ 'GRIEF.FAQ4_A' | translate }}
         </p>
       </mat-expansion-panel>
 

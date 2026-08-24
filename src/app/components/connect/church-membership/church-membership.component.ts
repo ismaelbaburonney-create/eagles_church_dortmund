@@ -5,6 +5,7 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-church-membership',
@@ -12,7 +13,8 @@ import {
     MatAccordion,
     MatExpansionPanel,
     MatExpansionPanelHeader,
-    MatExpansionPanelTitle
+    MatExpansionPanelTitle,
+    TranslateModule
   ],
   templateUrl: './church-membership.component.html',
   styleUrl: './church-membership.component.scss'

@@ -14,9 +14,10 @@ import {
 } from '@angular/fire/firestore';
 import {ActivatedRoute} from '@angular/router';
 import {EventsModel} from '../../../models/Events.model';
+import {TranslateModule} from '@ngx-translate/core';
 @Component({
   selector: 'app-update-upcoming-event-card',
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './update-upcoming-event-card.component.html',
   styleUrl: './update-upcoming-event-card.component.scss'
 })

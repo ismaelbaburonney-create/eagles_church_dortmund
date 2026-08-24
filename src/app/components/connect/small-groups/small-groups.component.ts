@@ -5,6 +5,7 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-small-groups',
@@ -13,7 +14,8 @@ import {
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
-    MatAccordion
+    MatAccordion,
+    TranslateModule
   ],
   templateUrl: './small-groups.component.html',
   styleUrl: './small-groups.component.scss',

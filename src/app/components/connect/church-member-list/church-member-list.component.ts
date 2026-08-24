@@ -11,11 +11,12 @@ import {
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-church-member-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './church-member-list.component.html',
   styleUrls: ['./church-member-list.component.scss']
 })
@@ -40,7 +41,7 @@ export class ChurchMemberListComponent implements OnInit {
 
   availabilityOptions = ['Weekdays', 'Weekends', 'Mornings', 'Evenings'];
 
-  constructor(private firestore: Firestore, private cdr: ChangeDetectorRef) {}
+  constructor(private firestore: Firestore, private cdr: ChangeDetectorRef, private translate: TranslateService) {}
 
   ngOnInit() {
     const membersCollection = collection(this.firestore, 'churchMembers');
@@ -49,15 +50,15 @@ export class ChurchMemberListComponent implements OnInit {
 
   /** Delete a member */
   async deleteMember(member: any) {
-    if (!confirm(`Are you sure you want to delete ${member.name}?`)) return;
+    if (!confirm(this.translate.instant('MEMBERLIST.CONFIRM_DELETE', { name: member.name }))) return;
 
     try {
       const docRef = doc(this.firestore, `churchMembers/${member.id}`);
       await deleteDoc(docRef);
-      alert('Member deleted successfully!');
+      alert(this.translate.instant('MEMBERLIST.DELETED_SUCCESS'));
     } catch (error) {
       console.error('Error deleting member:', error);
-      alert('Failed to delete member.');
+      alert(this.translate.instant('MEMBERLIST.DELETE_ERROR'));
     }
   }
 
@@ -83,7 +84,7 @@ export class ChurchMemberListComponent implements OnInit {
 
     // Optional: limit size
     if (file.size > 500 * 1024) {
-      alert('Please upload an image smaller than 500 KB.');
+      alert(this.translate.instant('MEMBERLIST.PHOTO_TOO_LARGE'));
       input.value = '';
       return;
     }
@@ -146,13 +147,13 @@ export class ChurchMemberListComponent implements OnInit {
         ...this.selectedMember,
         updatedAt: serverTimestamp()
       });
-      alert('Member updated successfully!');
+      alert(this.translate.instant('MEMBERLIST.UPDATED_SUCCESS'));
       this.selectedMember = null;
       this.photoPreview = null;
       form.resetForm();
     } catch (error) {
       console.error('Error updating member:', error);
-      alert('Failed to update member.');
+      alert(this.translate.instant('MEMBERLIST.UPDATE_ERROR'));
     }
   }
 

@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
 import {CommonModule} from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-our-mission',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   templateUrl: './our-mission.component.html',
   styleUrl: './our-mission.component.scss'
 })
 export class OurMissionComponent {
 
-  values = [ { title: 'Love God', points: [ 'We have intimacy with the Holy Spirit', 'Our love for God defines our character', 'Our love for God fuels our calling' ] }, { title: 'Love People', points: [ 'We see people as they could be', 'We say what we see in others', 'We intentionally develop people' ] }, { title: 'Pursue Excellence', points: [ 'We do all things well', 'We do it before we are asked', 'We do more than is expected' ] }, { title: 'Be Life-Giving', points: [ 'We are servants', 'We choose positivity', 'We are faith-filled' ] } ];
+  values = [ { title: 'MISSION.VALUE_LOVE_GOD_TITLE', points: [ 'MISSION.VALUE_LOVE_GOD_P1', 'MISSION.VALUE_LOVE_GOD_P2', 'MISSION.VALUE_LOVE_GOD_P3' ] }, { title: 'MISSION.VALUE_LOVE_PEOPLE_TITLE', points: [ 'MISSION.VALUE_LOVE_PEOPLE_P1', 'MISSION.VALUE_LOVE_PEOPLE_P2', 'MISSION.VALUE_LOVE_PEOPLE_P3' ] }, { title: 'MISSION.VALUE_PURSUE_EXCELLENCE_TITLE', points: [ 'MISSION.VALUE_PURSUE_EXCELLENCE_P1', 'MISSION.VALUE_PURSUE_EXCELLENCE_P2', 'MISSION.VALUE_PURSUE_EXCELLENCE_P3' ] }, { title: 'MISSION.VALUE_BE_LIFE_GIVING_TITLE', points: [ 'MISSION.VALUE_BE_LIFE_GIVING_P1', 'MISSION.VALUE_BE_LIFE_GIVING_P2', 'MISSION.VALUE_BE_LIFE_GIVING_P3' ] } ];
 
 }

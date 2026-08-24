@@ -2,7 +2,7 @@
 
  <div class="text-center mt-1">
   <p class="text-white  leading-tight" style="font-size: 2.5rem; letter-spacing: 1px;">
-    Know God. Find Freedom.<br> Discover Purpose.<br> Make A Difference. </p>
+    {{ 'FOOTER.TAGLINE_1' | translate }}<br> {{ 'FOOTER.TAGLINE_2' | translate }}<br> {{ 'FOOTER.TAGLINE_3' | translate }} </p>
 </div>
 
   <div class="container mt-10 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-center md:text-left">
@@ -13,14 +13,11 @@
         <img  src="/eagles_icon.jpg"   style="margin-bottom: 10px" alt="Homepage" class="logo-img w-35">
         <div class="flex flex-col leading-tight">
      <span style="font-family: 'Great Vibes', cursive; font-size: 2rem;">
-        Eagles
+        {{ 'BRAND.NAME' | translate }}
       </span>
           <span class="logo-text-2 text-sm">
-            Church International e.V
+            {{ 'BRAND.TAGLINE_EV' | translate }}
       </span>
-<!--          <span class="text-sm">-->
-<!--            Zur vielfalt 21 , 44147 Dortmund-->
-<!--          </span>-->
           <div class="flex space-x-4 mt-4">
             <a href="#" aria-label="Facebook" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
             <a href="#" aria-label="Instagram" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
@@ -40,31 +37,31 @@
 
     <!-- Quick Links -->
     <div class="flex flex-col items-center md:items-start space-y-2">
-      <h3 class="text-xl font-semibold uppercase mb-2" >About</h3>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/about-us">About Us</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/faith-statement">Faith Statement</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/our-mission">Our Mission</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/gallery">Gallery</a>
+      <h3 class="text-xl font-semibold uppercase mb-2" >{{ 'NAV.ABOUT' | translate }}</h3>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/about-us">{{ 'NAV.ABOUT_US' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/faith-statement">{{ 'NAV.FAITH_STATEMENT' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/our-mission">{{ 'NAV.OUR_MISSION' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/about/gallery">{{ 'NAV.GALLERY' | translate }}</a>
     </div>
 
     <!-- Events -->
     <div class="flex flex-col items-center md:items-start space-y-2">
-      <h3 class="text-xl font-semibold uppercase mb-2">Events</h3>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/upcoming-events">Upcoming Events</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/sunday-service">Sunday Service</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/holy-communion">Holy Communion</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/baptism">Baptism Service</a>
+      <h3 class="text-xl font-semibold uppercase mb-2">{{ 'NAV.EVENTS' | translate }}</h3>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/upcoming-events">{{ 'NAV.UPCOMING_EVENTS' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/sunday-service">{{ 'NAV.SUNDAY_SERVICE' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/holy-communion">{{ 'NAV.HOLY_COMMUNION' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/events/baptism">{{ 'NAV.BAPTISM_SERVICE' | translate }}</a>
 
 
     </div>
 
     <!-- Media & Social -->
     <div class="flex flex-col items-center md:items-start space-y-2">
-      <h3 class="text-xl font-semibold uppercase mb-2">Connect</h3>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/small-groups">Small Groups</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/volunteer">Volunteer</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/ministries">Ministries</a>
-      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/evangelism-and-outreach">Evangelismn</a>
+      <h3 class="text-xl font-semibold uppercase mb-2">{{ 'NAV.CONNECT' | translate }}</h3>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/small-groups">{{ 'NAV.SMALL_GROUPS' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/volunteer">{{ 'NAV.VOLUNTEER' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/ministries">{{ 'NAV.MINISTRIES' | translate }}</a>
+      <a href="#" class="text-gray-400 hover:text-white transition" routerLink="/connect/evangelism-and-outreach">{{ 'NAV.EVANGELISM_AND_OUTREACH' | translate }}</a>
 
 
     </div>
@@ -73,9 +70,9 @@
   <div class="border-t border-gray-700 mt-10 pt-6 text-center text-gray-500">
     <div class="mb-4 space-x-4">
       <a routerLink="/impressum" class="hover:text-white underline">Impressum</a>
-      <a routerLink="/privacy-policy" class="hover:text-white underline">Privacy Policy</a>
+      <a routerLink="/privacy-policy" class="hover:text-white underline">{{ 'COMMON.PRIVACY_POLICY' | translate }}</a>
     </div>
 
-    <p>&copy; 2026 Eagles Church International  e.V.         Made with ❤️ by Ismael .</p>
+    <p>&copy; 2026 Eagles Church International e.V. &nbsp;&nbsp;&nbsp;&nbsp; {{ 'FOOTER.MADE_WITH_LOVE' | translate }}</p>
   </div>
 </footer>

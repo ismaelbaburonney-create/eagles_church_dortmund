@@ -1,8 +1,9 @@
 import { Component, AfterViewInit } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-ministries',
-  imports: [],
+  imports: [TranslateModule],
   templateUrl: './ministries.component.html',
   styleUrl: './ministries.component.scss'
 })

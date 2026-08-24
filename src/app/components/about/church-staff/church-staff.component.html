@@ -9,11 +9,11 @@
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
       <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold tracking-tight">
-        CHURCH TEAM MEMBERS
+        {{ 'STAFF.HERO_TITLE' | translate }}
       </h1>
 
       <p class="mt-4 text-base sm:text-lg md:text-xl max-w-2xl mx-auto">
-        1 Corinthians 12:27 - Now you are the body of Christ and individually members of it.
+        {{ 'STAFF.HERO_VERSE' | translate }}
       </p>
     </div>
   </section>
@@ -27,7 +27,7 @@
           <iframe
             class="rounded-lg shadow-2xl"
             [src]="safeVideoUrl"
-            title="Church Vision Video"
+            [title]="'STAFF.VIDEO_TITLE' | translate"
             frameborder="0"
             allowfullscreen>
           </iframe>
@@ -36,10 +36,9 @@
 
 
       <div class="lg:w-1/2 text-center lg:text-left">
-        <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-6">Our Vision</h2>
+        <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-6">{{ 'STAFF.VISION_TITLE' | translate }}</h2>
         <p class="text-lg text-gray-600 leading-relaxed mb-8">
-          We are a Jesus church.
-          We want our church to encounter the living God, be a place of discipleship, serve the local community and the world creating impact through the name of Jesus Christ.
+          {{ 'STAFF.VISION_TEXT' | translate }}
         </p>
 
       </div>
@@ -61,20 +60,20 @@
 
       <!-- TEXT CONTENT -->
       <div class="leader-content">
-        <p class="leader-subtitle">Our Leadership</p>
-        <h2 class="leader-title">meet the team</h2>
+        <p class="leader-subtitle">{{ 'STAFF.LEADERSHIP_SUBTITLE' | translate }}</p>
+        <h2 class="leader-title">{{ 'STAFF.MEET_THE_TEAM' | translate }}</h2>
 
         <h3 class="leader-name">Gerald Yankey</h3>
-        <p class="leader-role">SENIOR PASTOR</p>
+        <p class="leader-role">{{ 'STAFF.LEADER_ROLE' | translate }}</p>
 
         <p class="leader-bio">
-          Gerald Yankey is a Ghanaian Pentecostal preacher based in Dortmund, Germany. He is dedicated to sharing the Gospel through passionate teaching, prayer, and community outreach, with a strong focus on faith, spiritual growth, and practical Christian living. Rooted in Pentecostal tradition, his ministry emphasizes the power of the Holy Spirit, transformation through Christ, and unity among believers, particularly within the international Christian community in Dortmund.
+          {{ 'STAFF.LEADER_BIO_1' | translate }}
 
 
         </p>
 
         <p class="leader-bio">
-          Pastor Gerald is passionate about Jesus, the local church, and global missions.
+          {{ 'STAFF.LEADER_BIO_2' | translate }}
         </p>
 
         <div class="leader-socials">
@@ -89,7 +88,7 @@
   </section>
 
   <section class="discipleship-section">
-    <h2 class="discipleship-title">welcoming</h2>
+    <h2 class="discipleship-title">{{ 'STAFF.SECTION_WELCOMING' | translate }}</h2>
 
     <div class="discipleship-grid" staggerOnScroll>
 
@@ -97,7 +96,7 @@
       <div class="disciple-card">
         <img src="/1.jpeg" alt="Richard Hopkins" class="disciple-image" />
         <h3 class="disciple-name">Aaliyah Adofo</h3>
-        <p class="disciple-role">TRANSLATOR</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_TRANSLATOR_CAPS' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -107,7 +106,7 @@
       <div class="disciple-card">
         <img src="/3.jpeg" alt="Kristen Baldus" class="disciple-image" />
         <h3 class="disciple-name">Irene Yeboah</h3>
-        <p class="disciple-role">Elder</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_ELDER' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -118,7 +117,7 @@
       <div class="disciple-card">
         <img src="/6.jpeg" alt="Creative Lead" class="disciple-image" />
         <h3 class="disciple-name">Sandra Fischäss</h3>
-        <p class="disciple-role">Translator</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_TRANSLATOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -128,7 +127,7 @@
       <div class="disciple-card">
         <img src="/4.jpeg" alt="Shonte Compton" class="disciple-image" />
         <h3 class="disciple-name"> Michael Badu Antwi</h3>
-        <p class="disciple-role">Chief Usher</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_CHIEF_USHER' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -139,7 +138,7 @@
 
 
   <section class="discipleship-section" >
-    <h2 class="discipleship-title">worship & creative</h2>
+    <h2 class="discipleship-title">{{ 'STAFF.SECTION_WORSHIP_CREATIVE' | translate }}</h2>
 
     <div class="discipleship-grid" staggerOnScroll>
 
@@ -147,7 +146,7 @@
       <div class="disciple-card">
         <img src="/8.jpeg" alt="Worship Leader" class="disciple-image" />
         <h3 class="disciple-name">Peter Njogu</h3>
-        <p class="disciple-role"> Worship Leader</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_WORSHIP_LEADER' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -166,7 +165,7 @@
           />
         </div>
         <h3 class="disciple-name">Tyra Kalla Lobe</h3>
-        <p class="disciple-role">Praise & Worship Team</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_PRAISE_WORSHIP_TEAM' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -177,7 +176,7 @@
       <div class="disciple-card">
         <img src="/7.jpeg" alt="Production Director" class="disciple-image" />
         <h3 class="disciple-name">Juliet</h3>
-        <p class="disciple-role">Praise & Worship Team</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_PRAISE_WORSHIP_TEAM' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -187,7 +186,7 @@
       <div class="disciple-card">
         <img src="/9.jpeg" alt="Tech & Media" class="disciple-image" />
         <h3 class="disciple-name">Melanie Kuhn</h3>
-        <p class="disciple-role">Praise & Worship Team</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_PRAISE_WORSHIP_TEAM' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -197,7 +196,7 @@
   </section>
 
   <section class="discipleship-section">
-    <h2 class="discipleship-title">Media Team</h2>
+    <h2 class="discipleship-title">{{ 'STAFF.SECTION_MEDIA' | translate }}</h2>
 
     <div class="discipleship-grid" staggerOnScroll>
 
@@ -205,7 +204,7 @@
       <div class="disciple-card">
         <img src="/17.jpeg" alt="Welcome Leader" class="disciple-image" />
         <h3 class="disciple-name"> Cai Reuter</h3>
-        <p class="disciple-role">Media Technician</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_MEDIA_TECHNICIAN' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -214,7 +213,7 @@
       <div class="disciple-card">
         <img src="/19.jpeg" alt="Greeter Coordinator" class="disciple-image" />
         <h3 class="disciple-name">Tiffany</h3>
-        <p class="disciple-role">Music Department</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_MUSIC_DEPARTMENT' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -224,7 +223,7 @@
       <div class="disciple-card">
         <img src="/18.jpeg" alt="Hospitality Lead" class="disciple-image" />
         <h3 class="disciple-name">Prince</h3>
-        <p class="disciple-role">Translator</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_TRANSLATOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -236,7 +235,7 @@
       <div class="disciple-card">
         <img src="/eagles_staff_1.jpeg" alt="First Impressions" class="disciple-image" />
         <h3 class="disciple-name">Emmanuel</h3>
-        <p class="disciple-role">Usher</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_USHER' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -248,7 +247,7 @@
 
 
   <section class="discipleship-section">
-    <h2 class="discipleship-title">discipleship</h2>
+    <h2 class="discipleship-title">{{ 'STAFF.SECTION_DISCIPLESHIP' | translate }}</h2>
 
     <div class="discipleship-grid" staggerOnScroll>
 
@@ -256,7 +255,7 @@
       <div class="disciple-card">
         <img src="/10.jpeg" alt="Welcome Leader" class="disciple-image" />
         <h3 class="disciple-name"> Alex Adofo</h3>
-        <p class="disciple-role">Music Director</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_MUSIC_DIRECTOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -266,7 +265,7 @@
       <div class="disciple-card">
         <img src="/11.jpeg" alt="Hospitality Lead" class="disciple-image" />
         <h3 class="disciple-name">Pastor Dein Shalom Amen</h3>
-        <p class="disciple-role">Associate Pastor</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_ASSOCIATE_PASTOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -276,7 +275,7 @@
       <div class="disciple-card">
         <img src="/jolly.jpeg" alt="Greeter Coordinator" class="disciple-image" />
         <h3 class="disciple-name">Pastor Jolly Igbinosa</h3>
-        <p class="disciple-role">Assistant Pastor</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_ASSISTANT_PASTOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -286,7 +285,7 @@
       <div class="disciple-card">
         <img src="/henry.jpeg" alt="First Impressions" class="disciple-image" />
         <h3 class="disciple-name">Pastor Henry Obi</h3>
-        <p class="disciple-role">Associate Pastor</p>
+        <p class="disciple-role">{{ 'STAFF.ROLE_ASSOCIATE_PASTOR' | translate }}</p>
         <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
@@ -303,7 +302,7 @@
       <!-- Bible Verse Rotator -->
       <div class="mt-10 p-6 bg-gray-50   ">
         <p class="text-3xl font-semibold  transition-all duration-500 verse-fade"
-           [class.fade-in]="fadeIn"> {{ currentVerse }} </p> </div>
+           [class.fade-in]="fadeIn"> {{ currentVerse | translate }} </p> </div>
 
     </div>
 

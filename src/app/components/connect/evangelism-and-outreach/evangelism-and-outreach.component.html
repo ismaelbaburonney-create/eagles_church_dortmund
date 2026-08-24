@@ -5,10 +5,10 @@
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
       <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">
-        EVANGELISM & OUTREACH
+        {{ 'EVANGELISM.TITLE' | translate }}
       </h1>
       <p class="mt-4 white-p text-lg md:text-xl max-w-2xl mx-auto">
-        “Go into all the world and preach the gospel to all creation.” – Mark 16:15
+        {{ 'EVANGELISM.HERO_VERSE' | translate }}
       </p>
     </div>
   </section>
@@ -18,19 +18,14 @@
     <!-- SECTION 1 -->
     <section class="section">
       <div class="section-text">
-        <h2>Sharing the Good News</h2>
+        <h2>{{ 'EVANGELISM.S1_TITLE' | translate }}</h2>
         <p>
-          Evangelism is at the heart of the Gospel. Jesus calls every believer
-          to share His love and truth with the world. Through outreach,
-          we extend hope, compassion, and the message of salvation to our
-          community and beyond.
+          {{ 'EVANGELISM.S1_P1' | translate }}
         </p>
 
-        <h3>Why Evangelism Matters</h3>
+        <h3>{{ 'EVANGELISM.S1_SUBTITLE' | translate }}</h3>
         <p>
-          The Gospel transforms lives. When we share our faith, we partner
-          with God in bringing light into darkness. Evangelism is not about
-          pressure — it is about love, compassion, and obedience to Christ’s command.
+          {{ 'EVANGELISM.S1_P2' | translate }}
         </p>
       </div>
 
@@ -42,28 +37,24 @@
     <!-- SECTION 2 -->
     <section class="section reverse">
       <div class="section-text">
-        <h2>Our Outreach Mission</h2>
+        <h2>{{ 'EVANGELISM.S2_TITLE' | translate }}</h2>
         <p>
-          We are committed to serving our city and reaching people
-          where they are. Whether through prayer walks, community service,
-          mission trips, or local events, we seek to demonstrate
-          God’s love in practical ways.
+          {{ 'EVANGELISM.S2_P1' | translate }}
         </p>
 
         <div class="prayer-box">
           <p>
-            <strong>Outreach Opportunities:</strong><br><br>
-            • Street Evangelism<br>
-            • Community Service Projects<br>
-            • Food & Clothing Drives<br>
-            • Hospital & Prison Ministry<br>
-            • Local & International Missions
+            <strong>{{ 'EVANGELISM.OPPS_TITLE' | translate }}</strong><br><br>
+            {{ 'EVANGELISM.OPP_1' | translate }}<br>
+            {{ 'EVANGELISM.OPP_2' | translate }}<br>
+            {{ 'EVANGELISM.OPP_3' | translate }}<br>
+            {{ 'EVANGELISM.OPP_4' | translate }}<br>
+            {{ 'EVANGELISM.OPP_5' | translate }}
           </p>
         </div>
 
         <p>
-          You don’t need to have all the answers — just a willing heart.
-          God uses ordinary people to accomplish extraordinary things.
+          {{ 'EVANGELISM.S2_P2' | translate }}
         </p>
       </div>
 
@@ -75,21 +66,18 @@
     <!-- SECTION 3 -->
     <section class="section">
       <div class="section-text">
-        <h2>Get Involved</h2>
+        <h2>{{ 'EVANGELISM.S3_TITLE' | translate }}</h2>
         <p>
-          If you have a passion to reach others and make a difference,
-          we invite you to join our Evangelism & Outreach team.
-          Together, we can impact lives and expand God’s Kingdom.
+          {{ 'EVANGELISM.S3_P1' | translate }}
         </p>
 
         <p>
-          Whether you are new to sharing your faith or experienced
-          in outreach ministry, there is a place for you to serve.
+          {{ 'EVANGELISM.S3_P2' | translate }}
         </p>
 
         <div class="button-group">
-          <button class="btn-primary">Join Outreach Team</button>
-          <button class="btn-secondary">Upcoming Outreach Events</button>
+          <button class="btn-primary">{{ 'EVANGELISM.JOIN_TEAM' | translate }}</button>
+          <button class="btn-secondary">{{ 'EVANGELISM.UPCOMING_EVENTS' | translate }}</button>
         </div>
       </div>
 
@@ -102,56 +90,51 @@
 
   <!-- FAQ SECTION -->
   <div class="faq-container">
-    <h1 class="faq-title">Evangelism & Outreach FAQs</h1>
+    <h1 class="faq-title">{{ 'EVANGELISM.FAQ_TITLE' | translate }}</h1>
 
     <mat-accordion multi="true" class="faq-accordion">
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Do I need special training to participate?
+            {{ 'EVANGELISM.FAQ_Q1' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p>
-          No. We provide guidance and simple training to help you feel confident
-          sharing your faith.
+          {{ 'EVANGELISM.FAQ_A1' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Is outreach only for certain people?
+            {{ 'EVANGELISM.FAQ_Q2' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p>
-          Evangelism is a calling for every believer.
-          Everyone can participate in some way — through prayer,
-          serving, or sharing.
+          {{ 'EVANGELISM.FAQ_A2' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            How often do outreach events happen?
+            {{ 'EVANGELISM.FAQ_Q3' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p>
-          Outreach events take place regularly throughout the year.
-          Check the events page for upcoming opportunities.
+          {{ 'EVANGELISM.FAQ_A3' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Can I invite friends to join?
+            {{ 'EVANGELISM.FAQ_Q4' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p>
-          Absolutely! Outreach is a wonderful opportunity to serve
-          together and grow in faith as a team.
+          {{ 'EVANGELISM.FAQ_A4' | translate }}
         </p>
       </mat-expansion-panel>
 

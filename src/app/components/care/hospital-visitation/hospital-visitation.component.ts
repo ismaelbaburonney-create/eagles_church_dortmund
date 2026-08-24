@@ -6,6 +6,7 @@ import {
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
 import {CommonModule} from '@angular/common';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-hospital-visitation',
@@ -15,7 +16,8 @@ import {CommonModule} from '@angular/common';
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
-    CommonModule
+    CommonModule,
+    TranslateModule
   ],
   templateUrl: './hospital-visitation.component.html',
   styleUrl: './hospital-visitation.component.scss'
@@ -50,11 +52,11 @@ Thank you.`;
   }
 
   contacts = [
-    { name: 'Care Team 1', phone: this.phoneNumber },
-    { name: 'Care Team 2', phone: this.phoneNumber2 },
-    { name: 'Care Team 3', phone: this.phoneNumber3 },
-    { name: 'Care Team 4', phone: this.phoneNumber4 },
-    { name: 'Care Team 5', phone: this.phoneNumber5 }
+    { name: 'HOSPITAL.TEAM_1', phone: this.phoneNumber },
+    { name: 'HOSPITAL.TEAM_2', phone: this.phoneNumber2 },
+    { name: 'HOSPITAL.TEAM_3', phone: this.phoneNumber3 },
+    { name: 'HOSPITAL.TEAM_4', phone: this.phoneNumber4 },
+    { name: 'HOSPITAL.TEAM_5', phone: this.phoneNumber5 }
   ];
 
   getWhatsappLink(phone: string): string {

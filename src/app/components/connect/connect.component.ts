@@ -4,6 +4,7 @@ import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {RouterOutlet} from '@angular/router';
+import {TranslateModule} from '@ngx-translate/core';
 import {SeoServiceService} from '../../services/seo-service.service';
 
 @Component({

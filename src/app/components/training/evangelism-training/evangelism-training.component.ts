@@ -5,13 +5,15 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle
 } from '@angular/material/expansion';
+import {TranslateModule} from '@ngx-translate/core';
 @Component({
   selector: 'app-evangelism-training',
   imports: [
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
-    MatAccordion
+    MatAccordion,
+    TranslateModule
   ],
   templateUrl: './evangelism-training.component.html',
   styleUrl: './evangelism-training.component.scss'

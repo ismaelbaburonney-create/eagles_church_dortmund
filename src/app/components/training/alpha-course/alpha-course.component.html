@@ -7,9 +7,9 @@
     <div class="overlay"></div>
 
     <div class="hero-content">
-      <h1>ALPHA COURSE</h1>
+      <h1>{{ 'ALPHA.HERO_TITLE' | translate }}</h1>
       <p class="hero-text">
-        “Come and see.” – John 1:39
+        {{ 'ALPHA.HERO_VERSE' | translate }}
       </p>
     </div>
 
@@ -22,22 +22,20 @@
     <section class="section">
 
       <div class="section-text">
-        <h2>What is Alpha?</h2>
+        <h2>{{ 'ALPHA.W1_TITLE' | translate }}</h2>
 
         <p>
-          Alpha is a series of sessions exploring the basics of the Christian faith.
-          Each session looks at a different question about life and faith.
+          {{ 'ALPHA.W1_TEXT' | translate }}
         </p>
 
         <div class="highlight-box">
           <p>
-            “For God so loved the world that he gave his one and only Son.” – John 3:16
+            {{ 'ALPHA.VERSE_JOHN' | translate }}
           </p>
         </div>
 
         <p>
-          It’s a safe place to ask questions, share thoughts, and discover
-          what Christianity is all about.
+          {{ 'ALPHA.W1_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -52,22 +50,20 @@
     <section class="section reverse">
 
       <div class="section-text">
-        <h2>Who is Alpha For?</h2>
+        <h2>{{ 'ALPHA.W2_TITLE' | translate }}</h2>
 
         <p>
-          Alpha is for everyone — especially those who are curious about faith
-          or new to Christianity.
+          {{ 'ALPHA.W2_TEXT' | translate }}
         </p>
 
         <div class="highlight-box">
           <p>
-            “Seek and you will find; knock and the door will be opened.” – Matthew 7:7
+            {{ 'ALPHA.VERSE_MATT' | translate }}
           </p>
         </div>
 
         <p>
-          Whether you have many questions or simply want to learn more about Jesus,
-          Alpha welcomes you.
+          {{ 'ALPHA.W2_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -83,24 +79,23 @@
 
       <div class="section-text">
 
-        <h2>What Happens at Alpha?</h2>
+        <h2>{{ 'ALPHA.W3_TITLE' | translate }}</h2>
 
-        <p>Each Alpha session includes:</p>
+        <p>{{ 'ALPHA.W3_LEAD' | translate }}</p>
 
         <div class="highlight-box">
 
           <ul>
-            <li>✔ A meal or time to connect</li>
-            <li>✔ A short talk about Christian faith</li>
-            <li>✔ Small group discussion</li>
-            <li>✔ Opportunity to ask questions</li>
+            <li>✔ {{ 'ALPHA.ITEM_MEAL' | translate }}</li>
+            <li>✔ {{ 'ALPHA.ITEM_TALK' | translate }}</li>
+            <li>✔ {{ 'ALPHA.ITEM_DISCUSSION' | translate }}</li>
+            <li>✔ {{ 'ALPHA.ITEM_QUESTIONS' | translate }}</li>
           </ul>
 
         </div>
 
         <p>
-          Alpha usually runs weekly for several weeks and ends with a
-          special session about the Holy Spirit.
+          {{ 'ALPHA.W3_TEXT_2' | translate }}
         </p>
 
         <div class="button-group">
@@ -108,13 +103,13 @@
              [href]="whatsappLink"
              target="_blank">
 
-            Contact WhatsApp Care Team
+            {{ 'ALPHA.BTN_WHATSAPP' | translate }}
 
           </a>
 
           <div class="tooltip-container">
-            <button class="btn-secondary">Contact Pastor</button>
-            <span class="tooltip-text">eagleschurchint&#64;yahoo.com OR geraldyankey&#64;hotmail.com</span>
+            <button class="btn-secondary">{{ 'ALPHA.BTN_PASTOR' | translate }}</button>
+            <span class="tooltip-text">{{ 'ALPHA.TOOLTIP' | translate }}</span>
           </div>
         </div>
 
@@ -132,7 +127,7 @@
   <!-- FAQ -->
   <div class="faq-container">
 
-    <h1 class="faq-title">Alpha Course FAQs</h1>
+    <h1 class="faq-title">{{ 'ALPHA.FAQ_TITLE' | translate }}</h1>
 
     <mat-accordion multi="true">
 
@@ -140,12 +135,12 @@
 
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Is Alpha free?
+            {{ 'ALPHA.FAQ1_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Yes, Alpha is completely free and open to everyone.
+          {{ 'ALPHA.FAQ1_A' | translate }}
         </p>
 
       </mat-expansion-panel>
@@ -155,12 +150,12 @@
 
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Do I need to be a Christian?
+            {{ 'ALPHA.FAQ2_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          No. Alpha is designed especially for people exploring Christianity.
+          {{ 'ALPHA.FAQ2_A' | translate }}
         </p>
 
       </mat-expansion-panel>
@@ -185,12 +180,12 @@
 
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Can I invite friends?
+            {{ 'ALPHA.FAQ3_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Absolutely! Alpha is perfect to attend with friends or family.
+          {{ 'ALPHA.FAQ3_A' | translate }}
         </p>
 
       </mat-expansion-panel>

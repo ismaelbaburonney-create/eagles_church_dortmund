@@ -4,9 +4,9 @@
            style="background-image: url('/music_training.jpg');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">MUSIC TRAINING CLASS</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'MUSIC.HERO_TITLE' | translate }}</h1>
       <p class="mt-4 hero-text max-w-2xl mx-auto">
-        “Sing to the Lord a new song; sing to the Lord, all the earth.” – Psalm 96:1
+        {{ 'MUSIC.HERO_VERSE' | translate }}
       </p>
     </div>
   </section>
@@ -16,20 +16,19 @@
     <!-- SECTION 1 -->
     <section class="section">
       <div class="section-text">
-        <h2>Purpose of the Music Training Class</h2>
+        <h2>{{ 'MUSIC.S1_TITLE' | translate }}</h2>
         <p>
-          The Music Training Class equips believers to worship God through music.
-          It is a biblical approach to developing skills in singing, instruments, and music ministry.
+          {{ 'MUSIC.S1_TEXT' | translate }}
         </p>
 
         <div class="highlight-box">
           <p>
-            “Praise him with the sounding of the trumpet, praise him with the harp and lyre.” – Psalm 150:3
+            {{ 'MUSIC.S1_VERSE' | translate }}
           </p>
         </div>
 
         <p>
-          Students will learn to lead worship, understand musical theory, and develop their gifts to glorify God in the church.
+          {{ 'MUSIC.S1_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -41,20 +40,19 @@
     <!-- SECTION 2 -->
     <section class="section reverse">
       <div class="section-text">
-        <h2>Who Should Join?</h2>
+        <h2>{{ 'MUSIC.S2_TITLE' | translate }}</h2>
         <p>
-          Anyone with a desire to serve God through music is welcome.
-          Beginners and experienced musicians alike will find guidance, training, and encouragement.
+          {{ 'MUSIC.S2_TEXT' | translate }}
         </p>
 
         <div class="highlight-box">
           <p>
-            “Let everything that has breath praise the Lord.” – Psalm 150:6
+            {{ 'MUSIC.S2_VERSE' | translate }}
           </p>
         </div>
 
         <p>
-          Whether you want to play instruments, sing in the choir, or lead worship, this class will help you grow spiritually and musically.
+          {{ 'MUSIC.S2_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -66,35 +64,35 @@
     <!-- SECTION 3 -->
     <section class="section">
       <div class="section-text">
-        <h2>Class Details</h2>
+        <h2>{{ 'MUSIC.S3_TITLE' | translate }}</h2>
         <p>
-          Our Music Training Class includes:
+          {{ 'MUSIC.S3_LEAD' | translate }}
         </p>
 
         <div class="highlight-box">
           <ul>
-            <li>✔ Vocal training and harmonization</li>
-            <li>✔ Instrument lessons (keyboard, guitar, drums, etc.)</li>
-            <li>✔ Worship leading and stage presence</li>
-            <li>✔ Biblical foundations for worship</li>
+            <li>✔ {{ 'MUSIC.ITEM_1' | translate }}</li>
+            <li>✔ {{ 'MUSIC.ITEM_2' | translate }}</li>
+            <li>✔ {{ 'MUSIC.ITEM_3' | translate }}</li>
+            <li>✔ {{ 'MUSIC.ITEM_4' | translate }}</li>
           </ul>
         </div>
 
         <p>
-          By the end of the class, participants will be able to confidently lead worship and serve in the music ministry.
+          {{ 'MUSIC.S3_TEXT_2' | translate }}
         </p>
 
         <div class="button-group">
           <a class="btn-primary"
              [href]="whatsappLink"
              target="_blank">
-            Contact WhatsApp Music Team
+            {{ 'MUSIC.BTN_WHATSAPP' | translate }}
 
           </a>
 
           <div class="tooltip-container">
-            <button class="btn-secondary">Contact Pastor</button>
-            <span class="tooltip-text">eagleschurchint&#64;yahoo.com OR geraldyankey&#64;hotmail.com</span>
+            <button class="btn-secondary">{{ 'MUSIC.BTN_PASTOR' | translate }}</button>
+            <span class="tooltip-text">{{ 'MUSIC.TOOLTIP' | translate }}</span>
         </div>
 
       </div>
@@ -109,51 +107,51 @@
 
   <!-- FAQ SECTION -->
   <div class="faq-container">
-    <h1 class="faq-title">Music Class FAQs</h1>
+    <h1 class="faq-title">{{ 'MUSIC.FAQ_TITLE' | translate }}</h1>
 
     <mat-accordion multi="true" class="faq-accordion">
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Do I need prior musical experience?
+            {{ 'MUSIC.FAQ1_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p>
-          No prior experience is needed. Beginners are welcome, and instruction is biblical and practical.
+          {{ 'MUSIC.FAQ1_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            What instruments are included?
+            {{ 'MUSIC.FAQ2_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p>
-          Classes include keyboard, guitar, drums, and vocal training, but other instruments can be discussed with the worship team.
+          {{ 'MUSIC.FAQ2_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            How long is the class?
+            {{ 'MUSIC.FAQ3_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p>
-          Classes are typically on Saturday, depending on participant schedules and appointment.
+          {{ 'MUSIC.FAQ3_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Can I join the worship team after training?
+            {{ 'MUSIC.FAQ4_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <p>
-          Yes! Graduates are encouraged to join the worship ministry and lead in services.
+          {{ 'MUSIC.FAQ4_A' | translate }}
         </p>
       </mat-expansion-panel>
 

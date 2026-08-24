@@ -337,8 +337,9 @@
 /* RESPONSIVE DESIGN */
 /* ============================= */
 
-/* Large tablets */
-@media (max-width: 1024px) {
+/* Large tablets & small laptops (iPad Pro portrait 1024px,
+   Nest Hub 1024px, Zenbook Fold folded) */
+@media (max-width: 1279.98px) {
 
   .leader-container {
     flex-direction: column;

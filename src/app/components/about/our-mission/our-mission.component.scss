@@ -71,7 +71,8 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 30px;
-  margin-top: 40px;
+  margin: 40px auto 0 auto;
+  max-width: 1200px;
 }
 
 .value-card {
@@ -112,6 +113,14 @@
 }
 
 /* Responsive */
+/* Large tablets & small laptops (Nest Hub Max / Zenbook Fold 1280px,
+   iPad Pro portrait / landscape) */
+@media (max-width: 1279.98px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
   .card-grid {
     grid-template-columns: repeat(2, 1fr);

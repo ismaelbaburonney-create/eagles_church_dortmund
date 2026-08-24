@@ -1,0 +1,77 @@
+/* ==========================================================================
+   HEADER — RESPONSIVE
+   --------------------------------------------------------------------------
+   Breakpoint strategy (see src/styles.scss):
+     - < 1280px (lg)  : hamburger menu is shown (handled by Tailwind classes)
+       -> covers iPad Pro portrait, Nest Hub, Zenbook Fold folded
+     - >= 1280px      : full desktop nav; compacted between 1280-1599px so it
+       fits Nest Hub Max / Zenbook Fold (1280px) and iPad Pro landscape
+     - Ultra-wide     : logo scales up gently on the unfolded Zenbook Fold
+   ========================================================================== */
+
+.logo-img {
+  width: 5.5rem; /* 88px */
+  height: auto;
+}
+
+.brand-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.35rem, 1.75vw + 0.6rem, 2.25rem);
+  line-height: 1.2;
+}
+
+/* Desktop nav links: fluid size instead of one fixed cramped row */
+.nav-desktop > div > a {
+  font-size: clamp(0.72rem, 0.3vw + 0.55rem, 0.95rem);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.nav-desktop {
+  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+  min-width: 0;
+}
+
+.nav-actions {
+  flex-shrink: 0;
+  gap: 1rem;
+}
+
+/* Compact mode: full desktop nav on medium-wide screens.
+   Nest Hub Max / Zenbook Fold (1280x800), iPad Pro landscape (1366). */
+@media (min-width: 80rem) and (max-width: 99.99rem) {
+
+  .logo-img {
+    width: 4rem; /* 64px */
+  }
+
+  .brand-name {
+    font-size: 1.4rem;
+  }
+
+  .logo-text-2 {
+    font-size: 0.7rem;
+  }
+
+  .nav-desktop {
+    gap: 0.9rem;
+  }
+
+  .nav-desktop > div > a {
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-actions {
+    gap: 0.6rem;
+  }
+
+  .nav-actions a,
+  .nav-actions button {
+    font-size: 0.7rem;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+}

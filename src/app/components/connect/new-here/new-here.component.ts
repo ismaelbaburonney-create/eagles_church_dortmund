@@ -1,14 +1,17 @@
 import { Component } from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {FormsModule} from '@angular/forms';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-new-here',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './new-here.component.html',
   styleUrl: './new-here.component.scss'
 })
 export class NewHereComponent {
+
+  constructor(private translate: TranslateService) {}
 
 
 
@@ -38,7 +41,7 @@ export class NewHereComponent {
 
     console.log("Connection Card Submitted:", payload);
 
-    alert("Thank you for connecting with us! Someone from our team will reach out to you.");
+    alert(this.translate.instant('NHERE.ALERT_THANK_YOU'));
   }
 
 }

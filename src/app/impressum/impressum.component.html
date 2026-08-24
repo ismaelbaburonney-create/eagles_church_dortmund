@@ -4,9 +4,9 @@
   <section class="hero">
     <div class="overlay"></div>
     <div class="hero-content">
-      <h1 class="hero-title">Imprint</h1>
+      <h1 class="hero-title">{{ 'IMPRESSUM.HERO_TITLE' | translate }}</h1>
       <p class="hero-subtitle">
-        Information according to § 5 TMG – Eagles International Church Dortmund
+        {{ 'IMPRESSUM.HERO_SUBTITLE' | translate }}
       </p>
     </div>
   </section>
@@ -15,17 +15,17 @@
 
     <!-- SECTION 1 -->
     <section class="imp-section reveal">
-      <h2>1. Responsible for the Content</h2>
+      <h2>{{ 'IMPRESSUM.S1_TITLE' | translate }}</h2>
       <p>
         Eagles International Church Dortmund<br>
-        Represented by the Church Leadership
+        {{ 'IMPRESSUM.REPRESENTED_BY' | translate }}
       </p>
 
       <div class="info-box">
-        <p><strong>Address:</strong><br>
+        <p><strong>{{ 'IMPRESSUM.ADDRESS_LABEL' | translate }}:</strong><br>
           {{address}}</p>
 
-        <p><strong>Email:</strong><br>
+        <p><strong>{{ 'IMPRESSUM.EMAIL_LABEL' | translate }}:</strong><br>
           eagleschurchint&#64;yahoo.com</p>
 
       </div>
@@ -33,64 +33,55 @@
 
     <!-- SECTION 2 -->
     <section class="imp-section reveal">
-      <h2>2. Legal Form</h2>
+      <h2>{{ 'IMPRESSUM.S2_TITLE' | translate }}</h2>
       <p>
-        Eagles International Church Dortmund is an independent Christian church.
-        We operate exclusively for charitable and religious purposes.
+        {{ 'IMPRESSUM.S2_TEXT' | translate }}
       </p>
     </section>
 
     <!-- SECTION 3 -->
     <section class="imp-section reveal">
-      <h2>3. Liability for Content</h2>
+      <h2>{{ 'IMPRESSUM.S3_TITLE' | translate }}</h2>
       <p>
-        As a service provider, we are responsible for our own content on these pages in accordance with § 7 (1) TMG and general legislation.
-        According to §§ 8 to 10 TMG, however, we are not obligated to monitor transmitted or stored third-party information
-        or to investigate circumstances that indicate illegal activity.
+        {{ 'IMPRESSUM.S3_TEXT_1' | translate }}
       </p>
       <p>
-        Obligations to remove or block the use of information under general laws remain unaffected.
-        Liability in this respect is only possible from the moment we become aware of a specific legal violation.
-        If we become aware of such violations, we will remove the content immediately.
+        {{ 'IMPRESSUM.S3_TEXT_2' | translate }}
       </p>
     </section>
 
     <!-- SECTION 4 -->
     <section class="imp-section reveal">
-      <h2>4. Liability for Links</h2>
+      <h2>{{ 'IMPRESSUM.S4_TITLE' | translate }}</h2>
       <p>
-        Our website contains links to external third-party websites over whose content we have no control.
-        Therefore, we cannot assume any liability for this external content. The respective provider or operator
-        of the linked pages is always responsible for their content.
+        {{ 'IMPRESSUM.S4_TEXT_1' | translate }}
       </p>
       <p>
-        If we become aware of legal violations, we will remove such links immediately.
+        {{ 'IMPRESSUM.S4_TEXT_2' | translate }}
       </p>
     </section>
 
     <!-- SECTION 5 -->
     <section class="imp-section reveal">
-      <h2>5. Copyright</h2>
+      <h2>{{ 'IMPRESSUM.S5_TITLE' | translate }}</h2>
       <p>
-        The content and works created by the website operators on these pages are subject to German copyright law.
-        Third-party contributions are marked as such. Reproduction, editing, distribution, and any kind of use
-        outside the limits of copyright law require the written consent of the respective author or creator.
+        {{ 'IMPRESSUM.S5_TEXT' | translate }}
       </p>
     </section>
 
     <!-- SECTION 6 -->
     <section class="imp-section reveal">
-      <h2>6. Contacting the Church Leadership</h2>
+      <h2>{{ 'IMPRESSUM.S6_TITLE' | translate }}</h2>
       <div class="info-box">
         <p><strong>Eagles International Church Dortmund</strong></p>
         <p>{{address}}</p>
-        <p>Email: eagleschurchint&#64;yahoo.com</p>
+        <p>{{ 'IMPRESSUM.EMAIL_LABEL' | translate }}: eagleschurchint&#64;yahoo.com</p>
       </div>
     </section>
 
     <!-- LAST UPDATED -->
     <section class="imp-section reveal">
-      <p class="updated">Last updated: March 2026</p>
+      <p class="updated">{{ 'IMPRESSUM.UPDATED' | translate }}</p>
     </section>
 
   </div>

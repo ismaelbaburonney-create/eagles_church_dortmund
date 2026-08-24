@@ -9,6 +9,7 @@ import {FormsModule} from '@angular/forms';
 import {AuthService} from '../../services/auth.service';
 import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
 import {SeoService} from '../../services/seo.service';
+import {TranslateModule} from '@ngx-translate/core';
 
 
 @Component({
@@ -16,7 +17,7 @@ import {SeoService} from '../../services/seo.service';
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgStyle, NgIf, CommonModule, FormsModule],
+  imports: [RouterLink, NgStyle, NgIf, CommonModule, FormsModule, TranslateModule],
 })
 export class HomeComponent implements AfterViewInit, OnInit {
 

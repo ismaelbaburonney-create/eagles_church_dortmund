@@ -1,25 +1,22 @@
 <div class="mission-container">
   <div class="background-text">EAGLES</div>
 
-  <h2 class="title">Our Mission</h2>
+  <h2 class="title">{{ 'MISSION.TITLE' | translate }}</h2>
 
   <h1 class="mission-statement">
-    We Exist to Lead People far From God into a Full Life in Christ.
+    {{ 'MISSION.STATEMENT' | translate }}
   </h1>
 
   <p class="body-text">
-    At Eagles International Church, Dortmund, we believe you were created on purpose for a purpose, and that
-    God has a unique design for your life.
+    {{ 'MISSION.BODY_1' | translate }}
   </p>
 
   <p class="body-text">
-    God wants you to know Him, find freedom, discover your purpose, and make a
-    difference in the lives of others. This is living fully alive.
+    {{ 'MISSION.BODY_2' | translate }}
   </p>
 
   <p class="body-text">
-    Our goal is to help everyone take next steps on this spiritual pathway, no
-    matter their starting point.
+    {{ 'MISSION.BODY_3' | translate }}
   </p>
 </div>
 
@@ -27,19 +24,18 @@
 
 
 <div class="values-section">
-  <h2 class="header">Our Values</h2>
+  <h2 class="header">{{ 'MISSION.VALUES_TITLE' | translate }}</h2>
 
   <p class="subheader">
-    Our four core values reflect the priorities of our staff and Dream Team,
-    keeping the mission of Eagles International Church clear:
+    {{ 'MISSION.VALUES_SUBHEADER' | translate }}
   </p>
 
   <div class="card-grid">
     <div class="value-card" *ngFor="let value of values">
-      <h3 class="value-title">{{ value.title }}</h3>
+      <h3 class="value-title">{{ value.title | translate }}</h3>
 
       <ul class="value-points">
-        <li *ngFor="let point of value.points">{{ point }}</li>
+        <li *ngFor="let point of value.points">{{ point | translate }}</li>
       </ul>
     </div>
   </div>

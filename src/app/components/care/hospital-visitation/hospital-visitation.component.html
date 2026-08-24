@@ -4,9 +4,9 @@
            style="background-image: url('/eagles_53.jpg');">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">HOSPITAL VISITATION</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'HOSPITAL.HERO_TITLE' | translate }}</h1>
       <p class="mt-4 white-p text-lg md:text-xl max-w-2xl mx-auto">
-        “I was sick and you visited me.” – Matthew 25:36
+        {{ 'HOSPITAL.HERO_VERSE' | translate }}
       </p>
     </div>
   </section>
@@ -16,19 +16,14 @@
     <!-- SECTION 1 -->
     <section class="section">
       <div class="section-text">
-        <h2>Caring in Times of Need</h2>
+        <h2>{{ 'HOSPITAL.S1_TITLE' | translate }}</h2>
         <p>
-          When someone from our church family is hospitalized or unwell,
-          we want to be there with prayer, encouragement, and support.
-          Hospital visitation is one way we demonstrate Christ’s love
-          during difficult times.
+          {{ 'HOSPITAL.S1_TEXT' | translate }}
         </p>
 
-        <h3>Why Request a Visit?</h3>
+        <h3>{{ 'HOSPITAL.S1_SUBTITLE' | translate }}</h3>
         <p>
-          A visit from a church member or pastor brings comfort,
-          spiritual encouragement, and prayer. You are not alone —
-          your church family is here to stand with you.
+          {{ 'HOSPITAL.S1_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -40,26 +35,24 @@
     <!-- SECTION 2 -->
     <section class="section reverse">
       <div class="section-text">
-        <h2>How It Works</h2>
+        <h2>{{ 'HOSPITAL.S2_TITLE' | translate }}</h2>
         <p>
-          If you or a loved one from our church is admitted to the hospital,
-          please let us know so we can arrange a visit.
+          {{ 'HOSPITAL.S2_TEXT' | translate }}
         </p>
 
         <div class="prayer-box">
           <p>
-            <strong>We Can Provide:</strong><br><br>
-            • Prayer and spiritual encouragement<br>
-            • A pastoral visit<br>
-            • Prayer Oil Healing<br>
-            • Support for family members<br>
-            • Ongoing follow-up care
+            <strong>{{ 'HOSPITAL.PROVIDE_TITLE' | translate }}</strong><br><br>
+            • {{ 'HOSPITAL.PROVIDE_1' | translate }}<br>
+            • {{ 'HOSPITAL.PROVIDE_2' | translate }}<br>
+            • {{ 'HOSPITAL.PROVIDE_3' | translate }}<br>
+            • {{ 'HOSPITAL.PROVIDE_4' | translate }}<br>
+            • {{ 'HOSPITAL.PROVIDE_5' | translate }}
           </p>
         </div>
 
         <p>
-          Due to hospital policies, we kindly ask that you provide
-          the hospital name, room number (if available), and preferred visiting times.
+          {{ 'HOSPITAL.S2_TEXT_2' | translate }}
         </p>
       </div>
 
@@ -71,16 +64,13 @@
     <!-- SECTION 3 -->
     <section class="section">
       <div class="section-text">
-        <h2>Request a Visit</h2>
+        <h2>{{ 'HOSPITAL.S3_TITLE' | translate }}</h2>
         <p>
-          If you would like someone from the church to visit,
-          please reach out to us. Our pastoral care team will
-          contact you to arrange a suitable time.
+          {{ 'HOSPITAL.S3_TEXT' | translate }}
         </p>
 
         <p>
-          We are committed to supporting you in prayer and presence
-          during your recovery.
+          {{ 'HOSPITAL.S3_TEXT_2' | translate }}
         </p>
 
         <div class="button-group">
@@ -88,13 +78,13 @@
              [href]="whatsappLink"
              target="_blank">
 
-            Contact Care Team
+            {{ 'HOSPITAL.BTN_CARE_TEAM' | translate }}
 
           </a>
 
           <div class="tooltip-container">
-            <button class="btn-secondary">Contact Church Leader</button>
-            <span class="tooltip-text">eagleschurchint&#64;yahoo.com OR geraldyankey&#64;hotmail.com</span>
+            <button class="btn-secondary">{{ 'HOSPITAL.BTN_LEADER' | translate }}</button>
+            <span class="tooltip-text">{{ 'HOSPITAL.TOOLTIP' | translate }}</span>
           </div>
         </div>
 
@@ -110,18 +100,17 @@
 
     <section class="emergency-contact">
 
-      <h2>Emergency Hospital Visitation Contact</h2>
+      <h2>{{ 'HOSPITAL.EMERGENCY_TITLE' | translate }}</h2>
 
       <p>
-        If someone from our church is hospitalized urgently, please contact
-        our Care & Counselling Team immediately.
+        {{ 'HOSPITAL.EMERGENCY_TEXT' | translate }}
       </p>
 
       <div class="contact-list">
 
         <div class="contact-card" *ngFor="let contact of contacts">
 
-          <h4>{{contact.name}}</h4>
+          <h4>{{contact.name | translate}}</h4>
 
 <!--          <p>-->
 <!--            <a [href]="'tel:' + contact.phone">-->
@@ -132,7 +121,7 @@
           <a class="whatsapp-btn"
              [href]="getWhatsappLink(contact.phone)"
              target="_blank">
-            WhatsApp
+            {{ 'HOSPITAL.WHATSAPP_BTN' | translate }}
           </a>
 
         </div>
@@ -140,7 +129,7 @@
       </div>
 
       <div class="email-contact">
-        <strong>Email:</strong>
+        <strong>{{ 'HOSPITAL.EMAIL_LABEL' | translate }}</strong>
         <a [href]="'mailto:' + email">{{email}}</a>
       </div>
 
@@ -150,57 +139,55 @@
 
   <!-- FAQ SECTION -->
   <div class="faq-container">
-    <h1 class="faq-title">Hospital Visitation FAQs</h1>
+    <h1 class="faq-title">{{ 'HOSPITAL.FAQ_TITLE' | translate }}</h1>
 
     <mat-accordion multi="true" class="faq-accordion">
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Who can request a hospital visit?
+            {{ 'HOSPITAL.FAQ1_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Any church member or immediate family member may request a visit.
+          {{ 'HOSPITAL.FAQ1_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            What information do I need to provide?
+            {{ 'HOSPITAL.FAQ2_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Please share the hospital name, patient name, room number (if available),
-          and preferred visiting times.
+          {{ 'HOSPITAL.FAQ2_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            Can I request prayer only?
+            {{ 'HOSPITAL.FAQ3_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Absolutely. If a visit is not possible, we are happy to pray
-          and follow up by phone.
+          {{ 'HOSPITAL.FAQ3_A' | translate }}
         </p>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            How soon will someone respond?
+            {{ 'HOSPITAL.FAQ4_Q' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
         <p>
-          Our team will respond as soon as possible.
+          {{ 'HOSPITAL.FAQ4_A' | translate }}
         </p>
       </mat-expansion-panel>
 

@@ -5,14 +5,14 @@
       style="background-image: url('/eagles_student_1.jpg'); background-position: center 30%;">
     <div class="absolute inset-0 bg-black opacity-60"></div>
     <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">We Worship God through our giving</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'GIVEPAGE.HERO_TITLE' | translate }}</h1>
     </div>
   </section>
 
   <!-- SECTION 1 -->
   <div class="section-container">
-    <section class="section"> <div class="section-text"> <h2>Why We Give</h2> <p> Giving is an act of worship. Throughout Scripture, God invites His people to give joyfully, generously, and faithfully. Tithing — giving the first 10%  is a biblical principle that teaches us to put God first in every area of our lives. Offerings are gifts we give above the tithe, expressing gratitude and trust in God’s provision. </p> <h3>Giving Reflects the Heart</h3>
-      <p> Jesus taught that where our treasure is, our heart will be also (Matthew 6:21). When we give, we declare that God is our source and our provider. Giving strengthens our faith, blesses others, and fuels the mission of the church. </p>
+    <section class="section"> <div class="section-text"> <h2>{{ 'GIVEPAGE.WHY_WE_GIVE' | translate }}</h2> <p> {{ 'GIVEPAGE.WHY_INTRO' | translate }} </p> <h3>{{ 'GIVEPAGE.GIVING_REFLECTS_HEART' | translate }}</h3>
+      <p> {{ 'GIVEPAGE.HEART_PARA' | translate }} </p>
     </div>
       <div class="section-image reveal-image">
         <img src="/eagles_student_2.jpg" alt="Giving Worship" />
@@ -25,9 +25,7 @@
   <div class="donation-container">
 
     <h2>
-      Eagles Church International Dortmund is supported entirely by the
-      donations of our visitors and members. We do not receive funds from
-      the German church tax.
+      {{ 'GIVEPAGE.SUPPORTED_BY' | translate }}
     </h2>
 
     <mat-accordion multi>
@@ -36,16 +34,15 @@
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            1. During the Worship Service
+            {{ 'GIVEPAGE.METHOD_SERVICE_TITLE' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
-        <p>Present tithes and offerings during worship.</p>
+        <p>{{ 'GIVEPAGE.METHOD_SERVICE_TEXT' | translate }}</p>
 
         <p>
-          <strong>For a German tax statement:</strong><br>
-          Place your gift in an envelope with your
-          name and address clearly written.
+          <strong>{{ 'GIVEPAGE.TAX_STATEMENT' | translate }}</strong><br>
+          {{ 'GIVEPAGE.ENVELOPE_INSTRUCTION' | translate }}
         </p>
       </mat-expansion-panel>
 
@@ -53,7 +50,7 @@
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            2. PayPal (via Linktree)
+            {{ 'GIVEPAGE.METHOD_PAYPAL_TITLE' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
@@ -70,11 +67,11 @@
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>
-            3. Online Donation (Bank Transfer)
+            {{ 'GIVEPAGE.METHOD_BANK_TITLE' | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
 
-        <p>You can donate using the following bank details:</p>
+        <p>{{ 'GIVEPAGE.BANK_DETAILS_INTRO' | translate }}</p>
 
         <img
           [src]="bankDetailsImage"
@@ -93,9 +90,9 @@
 
   <section class="w-full bg-black text-white py-20">
     <div class="max-w-6xl mx-auto px-6">
-      <h2 class="text-4xl font-bold mb-4">Ways to Give</h2>
+      <h2 class="text-4xl font-bold mb-4">{{ 'GIVEPAGE.WAYS_TO_GIVE' | translate }}</h2>
       <p class="text-gray-300 mb-12">
-        we have multiple safe ways for you to give at Eagles Church International.
+        {{ 'GIVEPAGE.WAYS_INTRO' | translate }}
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -110,9 +107,9 @@
             </svg>
           </div>
 
-          <h3 class="text-xl font-semibold mb-2">GIVE BY ENVELOPE</h3>
+          <h3 class="text-xl font-semibold mb-2">{{ 'GIVEPAGE.GIVE_ENVELOPE' | translate }}</h3>
           <p class="text-gray-300">
-            You can also give by placing your gift in an offering envelope and submitting it during service in the offering bag. Every contribution is handled with care and gratitude.
+            {{ 'GIVEPAGE.GIVE_ENVELOPE_TEXT' | translate }}
           </p>
 
         </div>
@@ -127,9 +124,9 @@
             </svg>
           </div>
 
-          <h3 class="text-xl font-semibold mb-2">GIVE ONLINE</h3>
+          <h3 class="text-xl font-semibold mb-2">{{ 'GIVEPAGE.GIVE_ONLINE' | translate }}</h3>
           <p class="text-gray-300">
-            Give securely and confidently through our safe online platform. Every gift is protected and directly supports our mission, helping us make a meaningful difference in the lives of others.
+            {{ 'GIVEPAGE.GIVE_ONLINE_TEXT' | translate }}
           </p>
         </div>
 
@@ -145,9 +142,9 @@
             </svg>
           </div>
 
-          <h3 class="text-xl font-semibold mb-2">GIVE VIA PAYPAL</h3>
+          <h3 class="text-xl font-semibold mb-2">{{ 'GIVEPAGE.GIVE_PAYPAL' | translate }}</h3>
           <p class="text-gray-300">
-            Give conveniently through PayPal using our secure online payment option. It’s a simple and trusted way to support our mission from anywhere.
+            {{ 'GIVEPAGE.GIVE_PAYPAL_TEXT' | translate }}
           </p>
         </div>
 
@@ -160,32 +157,32 @@
 
   <!-- FAQ SECTION -->
   <div class="faq-container">
-    <h1 class="faq-title">Giving FAQs</h1>
+    <h1 class="faq-title">{{ 'GIVEPAGE.FAQ_TITLE' | translate }}</h1>
     <mat-accordion multi="true" class="faq-accordion">
     <mat-expansion-panel>
       <mat-expansion-panel-header>
-        <mat-panel-title> What is tithing? </mat-panel-title> </mat-expansion-panel-header>
-      <p> Tithing is giving the first 10% of your income to God. It is a biblical principle of worship and trust.
-        <span class="faq-scripture">(Malachi 3:10)</span> </p>
+        <mat-panel-title> {{ 'GIVEPAGE.FAQ_Q1' | translate }} </mat-panel-title> </mat-expansion-panel-header>
+      <p> {{ 'GIVEPAGE.FAQ_A1' | translate }}
+        <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S1' | translate }}</span> </p>
     </mat-expansion-panel>
     <mat-expansion-panel>
       <mat-expansion-panel-header>
-        <mat-panel-title> What is the difference between tithes and offerings? </mat-panel-title>
-      </mat-expansion-panel-header> <p> Tithes are the first 10%. Offerings are gifts given above and beyond the tithe.
-      <span class="faq-scripture">(2 Corinthians 9:6–7)</span> </p>
+        <mat-panel-title> {{ 'GIVEPAGE.FAQ_Q2' | translate }} </mat-panel-title>
+      </mat-expansion-panel-header> <p> {{ 'GIVEPAGE.FAQ_A2' | translate }}
+      <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S2' | translate }}</span> </p>
     </mat-expansion-panel>
     <mat-expansion-panel>
       <mat-expansion-panel-header>
-        <mat-panel-title> How is my giving used?
+        <mat-panel-title> {{ 'GIVEPAGE.FAQ_Q3' | translate }}
         </mat-panel-title>
       </mat-expansion-panel-header>
-      <p> Giving supports ministry, outreach, missions, discipleship, and the operations of the church.
-        <span class="faq-scripture">(Acts 4:32–35)</span> </p>
+      <p> {{ 'GIVEPAGE.FAQ_A3' | translate }}
+        <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S3' | translate }}</span> </p>
     </mat-expansion-panel>
     <mat-expansion-panel>
       <mat-expansion-panel-header>
-        <mat-panel-title> Is online giving secure? </mat-panel-title>
-      </mat-expansion-panel-header> <p> Yes. We use encrypted, secure giving platforms to protect your information. </p>
+        <mat-panel-title> {{ 'GIVEPAGE.FAQ_Q4' | translate }} </mat-panel-title>
+      </mat-expansion-panel-header> <p> {{ 'GIVEPAGE.FAQ_A4' | translate }} </p>
     </mat-expansion-panel>
   </mat-accordion> </div>
 

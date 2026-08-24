@@ -1,11 +1,11 @@
-<h3>Add Church Member</h3>
+<h3>{{ 'ADDMEMBER.TITLE' | translate }}</h3>
 
 <form #memberForm="ngForm" (ngSubmit)="onSubmit()" class="member-form">
 
   <!-- Profile Photo -->
   <div class="photo-section">
     <label class="photo-label">
-      Profile Photo
+      {{ 'ADDMEMBER.PROFILE_PHOTO' | translate }}
       <input
         type="file"
         accept="image/*"
@@ -24,7 +24,7 @@
   <input
     name="name"
     [(ngModel)]="member.name"
-    placeholder="Full Name"
+    [placeholder]="'ADDMEMBER.FULL_NAME' | translate"
     required
   />
 
@@ -32,13 +32,13 @@
     name="email"
     [(ngModel)]="member.email"
     type="email"
-    placeholder="Email"
+    [placeholder]="'ADDMEMBER.EMAIL' | translate"
   />
 
   <input
     name="phone"
     [(ngModel)]="member.phone"
-    placeholder="Phone Number"
+    [placeholder]="'ADDMEMBER.PHONE' | translate"
   />
 
   <input
@@ -46,65 +46,65 @@
     name="dateOfBirth"
     [(ngModel)]="member.dateOfBirth"
     [max]="today"
-    placeholder="Date of Birth"
+    [placeholder]="'ADDMEMBER.DOB' | translate"
   />
 
   <textarea
     name="address"
     [(ngModel)]="member.address"
-    placeholder="Address"
+    [placeholder]="'ADDMEMBER.ADDRESS' | translate"
   ></textarea>
 
   <select name="maritalStatus" [(ngModel)]="member.maritalStatus">
-    <option value="">Marital Status</option>
-    <option>Single</option>
-    <option>Married</option>
-    <option>Widowed</option>
-    <option>Divorced</option>
-    <option>Separated</option>
-    <option>Annulled</option>
-    <option>Engaged</option>
-    <option>In a Relationship</option>
-    <option>Not Disclosed</option>
+    <option value="">{{ 'ADDMEMBER.MARITAL_STATUS' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_SINGLE' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_MARRIED' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_WIDOWED' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_DIVORCED' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_SEPARATED' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_ANNULLED' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_ENGAGED' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_RELATIONSHIP' | translate }}</option>
+    <option>{{ 'ADDMEMBER.STATUS_NOT_DISCLOSED' | translate }}</option>
   </select>
 
   <select name="gender" [(ngModel)]="member.gender">
-    <option value="">Gender</option>
-    <option>Male</option>
-    <option>Female</option>
+    <option value="">{{ 'ADDMEMBER.GENDER' | translate }}</option>
+    <option>{{ 'ADDMEMBER.MALE' | translate }}</option>
+    <option>{{ 'ADDMEMBER.FEMALE' | translate }}</option>
   </select>
 
   <input
     type="text"
-    placeholder="Languages (comma separated)"
+    [placeholder]="'ADDMEMBER.LANGUAGES' | translate"
     (change)="onLanguagesChange($event)"
   />
 
   <input
     name="countryOfOrigin"
     [(ngModel)]="member.countryOfOrigin"
-    placeholder="Country of Origin"
+    [placeholder]="'ADDMEMBER.COUNTRY_ORIGIN' | translate"
   />
 
   <input
     name="occupation"
     [(ngModel)]="member.occupation"
-    placeholder="Occupation"
+    [placeholder]="'ADDMEMBER.OCCUPATION' | translate"
   />
 
   <input
     name="previousChurch"
     [(ngModel)]="member.previousChurch"
-    placeholder="Previous Church"
+    [placeholder]="'ADDMEMBER.PREVIOUS_CHURCH' | translate"
   />
 
   <textarea
     name="spiritualGifts"
     [(ngModel)]="member.spiritualGifts"
-    placeholder="Spiritual Gifts"
+    [placeholder]="'ADDMEMBER.GIFTS' | translate"
   ></textarea>
 
-  <h4>Ministry Interests</h4>
+  <h4>{{ 'ADDMEMBER.MINISTRY_INTERESTS' | translate }}</h4>
   <label class="checkbox" *ngFor="let m of ministryOptions">
     <input
       type="checkbox"
@@ -113,7 +113,7 @@
     {{ m }}
   </label>
 
-  <h4>Volunteer Availability</h4>
+  <h4>{{ 'ADDMEMBER.AVAILABILITY' | translate }}</h4>
   <label class="checkbox" *ngFor="let a of availabilityOptions">
     <input
       type="checkbox"
@@ -122,5 +122,5 @@
     {{ a }}
   </label>
 
-  <button type="submit">Save Member</button>
+  <button type="submit">{{ 'ADDMEMBER.SAVE_MEMBER' | translate }}</button>
 </form>

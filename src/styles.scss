@@ -1,2 +1,49 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
+
+/* ==========================================================================
+   RESPONSIVE DEVICE SUPPORT
+   --------------------------------------------------------------------------
+   Target devices and their viewport sizes:
+     - iPad Pro 12.9" ....... 1024 x 1366 (portrait) / 1366 x 1024 (landscape)
+     - Nest Hub Max ......... 1280 x 800
+     - Nest Hub ............. 1024 x 600
+     - ASUS Zenbook Fold .... 1280 x 800 (folded)   / 2560 x 1920 (unfolded)
+
+   The desktop layout (full nav bar, multi-column grids) previously started
+   at Tailwind's default `lg` breakpoint of 1024px, which overflowed on all
+   of the above. It now starts at 1280px; devices below that get the
+   adaptive (stacked + hamburger menu) layout instead.
+   ========================================================================== */
+@theme {
+  --breakpoint-lg: 80rem; /* was 64rem (1024px) -> now 1280px */
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Ultra-wide screens: unfolded Zenbook Fold (2560px), 4K displays.
+   Scale the rem base up so content keeps comfortable proportions
+   instead of stretching into thin, sparse lines. */
+@media (min-width: 120em) {
+  /* >= 1920px */
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 150em) {
+  /* >= 2400px */
+  html {
+    font-size: 19px;
+  }
+}
+
+/* Short landscape screens (Nest Hub / smart displays): gently compact the
+   vertical rhythm so hero sections and paddings don't eat the whole screen. */
+@media (min-width: 48em) and (max-height: 45em) {
+  html {
+    font-size: 14.5px;
+  }
+}

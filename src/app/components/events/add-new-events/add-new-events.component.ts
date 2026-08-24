@@ -9,10 +9,11 @@ import {
   setDoc
 } from '@angular/fire/firestore';
 import {CommonModule} from '@angular/common';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-add-new-events',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './add-new-events.component.html',
   styleUrl: './add-new-events.component.scss'
 })
