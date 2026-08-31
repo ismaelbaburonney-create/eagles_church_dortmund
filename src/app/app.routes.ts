@@ -12,33 +12,45 @@ import {PrivacyPolicyComponent} from './privacy-policy/privacy-policy.component'
 import {ImpressumComponent} from './impressum/impressum.component';
 import {PageNotFoundComponent} from './components/page-not-found/page-not-found.component';
 
+const SITE_NAME = 'Eagles Church Dortmund';
+
 export const APP_ROUTES: Routes = [
-  { path: 'home', component: HomeComponent },
+  { path: 'home', component: HomeComponent, title: `Home | ${SITE_NAME}` },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  {path :'kids', component:KidsComponent},
-  {path :'students', component:StudentsComponent},
-  {path :'small-groups', component:SmallGroupsComponent},
-  { path:'about', loadChildren:() =>       import('./components/about/about.module').then(m => m.AboutModule)
+  { path: 'kids', component: KidsComponent, title: `Kids | ${SITE_NAME}` },
+  { path: 'students', component: StudentsComponent, title: `Students | ${SITE_NAME}` },
+  { path: 'small-groups', component: SmallGroupsComponent, title: `Small Groups | ${SITE_NAME}` },
+  {
+    path: 'about',
+    loadChildren: () => import('./components/about/about.module').then(m => m.AboutModule),
+    title: `About Us | ${SITE_NAME}`
   },
-  { path:'events', loadChildren:() =>       import('./components/events/events.module').then(m => m.EventsModule)
+  {
+    path: 'events',
+    loadChildren: () => import('./components/events/events.module').then(m => m.EventsModule),
+    title: `Events | ${SITE_NAME}`
   },
-  { path:'connect', loadChildren:() =>       import('./components/connect/connect.module').then(m => m.ConnectModule)
+  {
+    path: 'connect',
+    loadChildren: () => import('./components/connect/connect.module').then(m => m.ConnectModule),
+    title: `Connect | ${SITE_NAME}`
   },
-
-  { path:'care', loadChildren:() =>       import('./components/care/care.module').then(m => m.CareModule)
+  {
+    path: 'care',
+    loadChildren: () => import('./components/care/care.module').then(m => m.CareModule),
+    title: `Care | ${SITE_NAME}`
   },
-
-  { path:'training', loadChildren:() =>       import('./components/training/training.module').then(m => m.TrainingModule)
+  {
+    path: 'training',
+    loadChildren: () => import('./components/training/training.module').then(m => m.TrainingModule),
+    title: `Training | ${SITE_NAME}`
   },
-
-
-  { path: 'impact', component: ImpactComponent },
-  { path: 'give', component: GiveComponent },
-  { path: 'contact', component: ContactUsComponent },
-  { path: 'login', component: LoginComponent  },
-  { path: 'sign-up', component: SignUpComponent  },
-  { path: 'privacy-policy', component: PrivacyPolicyComponent  },
-  { path: 'impressum', component: ImpressumComponent  },
-  { path: '**', component: PageNotFoundComponent }
-
+  { path: 'impact', component: ImpactComponent, title: `Impact | ${SITE_NAME}` },
+  { path: 'give', component: GiveComponent, title: `Give | ${SITE_NAME}` },
+  { path: 'contact', component: ContactUsComponent, title: `Contact Us | ${SITE_NAME}` },
+  { path: 'login', component: LoginComponent, title: `Login | ${SITE_NAME}` },
+  { path: 'sign-up', component: SignUpComponent, title: `Sign Up | ${SITE_NAME}` },
+  { path: 'privacy-policy', component: PrivacyPolicyComponent, title: `Privacy Policy | ${SITE_NAME}` },
+  { path: 'impressum', component: ImpressumComponent, title: `Impressum | ${SITE_NAME}` },
+  { path: '**', component: PageNotFoundComponent, title: `Page Not Found | ${SITE_NAME}` }
 ];

@@ -1,49 +1,63 @@
-// src/app/services/seo-service.service.ts
 import { Injectable } from '@angular/core';
-import { Title, Meta } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
+
+const SITE_URL = 'https://eagles-international-dortmund.vercel.app';
+const SITE_NAME = 'Eagles Church Dortmund';
+const DEFAULT_IMAGE = `${SITE_URL}/eagles_icon.jpg`;
 
 @Injectable({
   providedIn: 'root'
 })
 export class SeoServiceService {
+
   constructor(private title: Title, private meta: Meta) {}
 
-  /**
-   * setMeta
-   * @param titlePage page title
-   * @param description meta description
-   * @param schemas - a single JSON-LD object or an array of JSON-LD objects
-   * @param canonicalUrl - optional canonical URL
-   */
-  setMeta(titlePage: string, description: string, schemas?: any | any[], canonicalUrl?: string) {
-    // title + description
+  setMeta(
+    titlePage: string,
+    description: string,
+    schemas?: any | any[],
+    canonicalUrl?: string,
+    imageUrl?: string
+  ) {
     this.title.setTitle(titlePage);
     this.meta.updateTag({ name: 'description', content: description || '' });
 
-    // remove old dynamic JSON-LD scripts
-    const oldScripts = Array.from(document.querySelectorAll('script[data-dynamic-schema]'));
-    oldScripts.forEach(s => s.remove());
-
-    // set canonical
+    // Open Graph
+    this.meta.updateTag({ property: 'og:title', content: titlePage });
+    this.meta.updateTag({ property: 'og:description', content: description || '' });
+    this.meta.updateTag({ property: 'og:type', content: 'website' });
+    this.meta.updateTag({ property: 'og:site_name', content: SITE_NAME });
+    this.meta.updateTag({ property: 'og:image', content: imageUrl || DEFAULT_IMAGE });
     if (canonicalUrl) {
-      // remove existing canonical links
+      this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    }
+
+    // Twitter Card
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:title', content: titlePage });
+    this.meta.updateTag({ name: 'twitter:description', content: description || '' });
+    this.meta.updateTag({ name: 'twitter:image', content: imageUrl || DEFAULT_IMAGE });
+
+    // Canonical
+    if (canonicalUrl) {
       const oldCanon = document.querySelectorAll('link[rel="canonical"]');
       oldCanon.forEach(n => n.remove());
-
       const link = document.createElement('link');
       link.setAttribute('rel', 'canonical');
       link.setAttribute('href', canonicalUrl);
       document.head.appendChild(link);
     }
 
-    // accept single object or array
+    // JSON-LD
+    const oldScripts = Array.from(document.querySelectorAll('script[data-dynamic-schema]'));
+    oldScripts.forEach(s => s.remove());
+
     if (schemas) {
       const arr = Array.isArray(schemas) ? schemas : [schemas];
       arr.forEach(schemaObj => {
         const script = document.createElement('script');
         script.type = 'application/ld+json';
         script.setAttribute('data-dynamic-schema', 'true');
-        // pretty JSON not necessary, but readable
         script.text = JSON.stringify(schemaObj);
         document.head.appendChild(script);
       });

@@ -3,40 +3,30 @@
   <section class="relative h-[70vh] md:h-screen bg-cover bg-center flex items-center  text-white">
     <!-- Background Video or Fallback Image -->
     <ng-container *ngIf="isVideoPlaying; else fallbackImage">
-      <video
-        #heroVideo
-        class="absolute inset-0 w-full h-full object-cover"
-        muted
-        loop
-        playsinline
-        webkit-playsinline
-        autoplay
-        preload="auto"
-      >
+      <video #heroVideo class="absolute inset-0 w-full h-full object-cover" muted loop playsinline webkit-playsinline
+        autoplay preload="auto">
         <source src="/new_promo.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
     </ng-container>
 
     <ng-template #fallbackImage>
-      <div
-        class="absolute inset-0 w-full h-full bg-cover bg-center"
-        [ngStyle]="{'background-image': 'url(/eagles_church.png)'}"
-      ></div>
+      <div class="absolute inset-0 w-full h-full bg-cover bg-center"
+        [ngStyle]="{'background-image': 'url(/eagles_church.png)'}"></div>
     </ng-template>
 
     <!-- Dark overlay -->
     <div class="absolute inset-0 bg-black opacity-50"></div>
 
     <!-- Hero content -->
-<!--    <div class="relative z-10 text-center px-4">-->
-<!--      <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-wider">-->
-<!--        Welcome to Our Church-->
-<!--      </h1>-->
-<!--      <p class="text-lg md:text-xl mt-2">-->
-<!--        "My house shall be called a house of prayer for all nations." – <span class="font-semibold">Isaiah 56:7</span>-->
-<!--      </p>-->
-<!--    </div>-->
+    <!--    <div class="relative z-10 text-center px-4">-->
+    <!--      <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-wider">-->
+    <!--        Welcome to Our Church-->
+    <!--      </h1>-->
+    <!--      <p class="text-lg md:text-xl mt-2">-->
+    <!--        "My house shall be called a house of prayer for all nations." – <span class="font-semibold">Isaiah 56:7</span>-->
+    <!--      </p>-->
+    <!--    </div>-->
 
 
     <div class="relative z-10 px-6 md:px-16 text-left max-w-4xl">
@@ -66,8 +56,9 @@
     <!-- Right: Service Info -->
     <div class="w-full md:w-1/2 bg-white p-10 rounded-lg shadow-md relative">
       <!-- Small round update button (visible when logged in) -->
-      <button *ngIf="isLoggedIn()" class="update-btn absolute top-4 right-4 p-2 rounded-full bg-yellow-400 text-black hover:bg-yellow-500 transition"
-              (click)="toggleForm()">
+      <button *ngIf="isLoggedIn()"
+        class="update-btn absolute top-4 right-4 p-2 rounded-full bg-yellow-400 text-black hover:bg-yellow-500 transition"
+        (click)="toggleForm()">
         ⟳
       </button>
 
@@ -75,11 +66,13 @@
       <form *ngIf="showForm" (ngSubmit)="updateTime()" class="mb-6 space-y-4">
         <div>
           <label class="block font-semibold">{{ 'HOME.FORM_TIME_LABEL' | translate }}</label>
-          <input type="text" [(ngModel)]="serviceTime" name="serviceTime" [placeholder]="'HOME.FORM_TIME_PLACEHOLDER' | translate" class="w-full p-2 border rounded" />
+          <input type="text" [(ngModel)]="serviceTime" name="serviceTime"
+            [placeholder]="'HOME.FORM_TIME_PLACEHOLDER' | translate" class="w-full p-2 border rounded" />
         </div>
         <div>
           <label class="block font-semibold">{{ 'HOME.FORM_ADDRESS_LABEL' | translate }}</label>
-          <input type="text" [(ngModel)]="serviceAddress" name="serviceAddress" [placeholder]="'HOME.FORM_ADDRESS_PLACEHOLDER' | translate" class="w-full p-2 border rounded" />
+          <input type="text" [(ngModel)]="serviceAddress" name="serviceAddress"
+            [placeholder]="'HOME.FORM_ADDRESS_PLACEHOLDER' | translate" class="w-full p-2 border rounded" />
         </div>
         <button type="submit" class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded">
           {{ 'HOME.SAVE' | translate }}
@@ -103,20 +96,18 @@
 
         <!-- Video Section -->
         <div class="lg:w-1/2">
-          <iframe
-            class="rounded-lg shadow-2xl w-full h-[450px]"
-            [src]="safeVideoUrl"
-            [title]="'HOME.VIDEO_TITLE' | translate"
-            frameborder="0"
-            allowfullscreen>
+          <iframe class="rounded-lg shadow-2xl w-full h-[450px]" [src]="safeVideoUrl"
+            [title]="'HOME.VIDEO_TITLE' | translate" frameborder="0" allowfullscreen>
           </iframe>
         </div>
 
 
         <div class="lg:w-1/2 text-center lg:text-left">
-<!--          <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-6"> Welcome Home</h2>-->
+          <!--          <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-6"> Welcome Home</h2>-->
           <div class="relative inline-block pb-1">
-            <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight leading-none ">{{ 'HOME.WELCOME_HOME' | translate }}</h3>
+            <h3
+              class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight leading-none ">
+              {{ 'HOME.WELCOME_HOME' | translate }}</h3>
             <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#A61C2D] -z-0 opacity-80"></span>
           </div>
 
@@ -148,14 +139,17 @@
       <h3 class="text-2xl font-bold text-gray-800 mb-6">{{ 'HOME.JESUS_CHURCH' | translate }}</h3>
 
       <p class="text-gray-700 text-lg mb-6 leading-relaxed">
-        {{ 'HOME.VISION_P1A' | translate }} <span class="font-semibold">{{ 'HOME.WORD_ENCOUNTER' | translate }}</span>, <span class="font-semibold">{{ 'HOME.WORD_DISCIPLE' | translate }}</span>, <span class="font-semibold">{{ 'HOME.WORD_SERVE' | translate }}</span> {{ 'HOME.VISION_P1B' | translate }}
+        {{ 'HOME.VISION_P1A' | translate }} <span class="font-semibold">{{ 'HOME.WORD_ENCOUNTER' | translate }}</span>,
+        <span class="font-semibold">{{ 'HOME.WORD_DISCIPLE' | translate }}</span>, <span class="font-semibold">{{
+          'HOME.WORD_SERVE' | translate }}</span> {{ 'HOME.VISION_P1B' | translate }}
       </p>
 
       <p class="text-gray-700 text-lg mb-8 leading-relaxed">
         {{ 'HOME.ABOUT_P1A' | translate }}<b>{{serviceAddress}}</b>{{ 'HOME.ABOUT_P1B' | translate }}
       </p>
 
-      <a [routerLink]="'/about/about-us'"  class="inline-block bg-black text-white font-bold py-3 px-6 rounded hover:bg-gray-800 transition">
+      <a [routerLink]="'/about/about-us'"
+        class="inline-block bg-black text-white font-bold py-3 px-6 rounded hover:bg-gray-800 transition">
         {{ 'NAV.ABOUT_US' | translate }}
       </a>
 
@@ -168,31 +162,26 @@
 
     <!-- Right: Worship Image -->
 
-    <div class="w-full lg:w-1/2 h-96 flex items-center justify-center"
-         data-aos="fade-up"
-         data-aos-delay="300"
-    >
+    <div class="w-full lg:w-1/2 h-96 flex items-center justify-center" data-aos="fade-up" data-aos-delay="300">
       <!-- Image Section -->
 
-      <img
-        src="/eagles_smallgroups_2.png"
-        alt="Small Groups"
-        class="rounded-lg shadow-lg w-full h-full object-cover object-top transition-transform duration-500"
-      >      <!-- Optional overlay text if needed -->
+      <img src="/eagles_smallgroups_2.png" alt="Small Groups"
+        class="rounded-lg shadow-lg w-full h-full object-cover object-top transition-transform duration-500">
+      <!-- Optional overlay text if needed -->
 
 
       <!-- Video Section -->
-<!--      <div class="w-full lg:w-1/2 flex items-center justify-center" data-aos="fade-up" data-aos-delay="300">-->
-<!--        <div class="w-full max-w-5xl aspect-video">-->
-<!--          <iframe-->
-<!--            class="w-full h-full rounded-lg shadow-2xl"-->
-<!--            [src]="safeVideoUrl"-->
-<!--            title="Church Vision Video"-->
-<!--            frameborder="0"-->
-<!--            allowfullscreen>-->
-<!--          </iframe>-->
-<!--        </div>-->
-<!--      </div>-->
+      <!--      <div class="w-full lg:w-1/2 flex items-center justify-center" data-aos="fade-up" data-aos-delay="300">-->
+      <!--        <div class="w-full max-w-5xl aspect-video">-->
+      <!--          <iframe-->
+      <!--            class="w-full h-full rounded-lg shadow-2xl"-->
+      <!--            [src]="safeVideoUrl"-->
+      <!--            title="Church Vision Video"-->
+      <!--            frameborder="0"-->
+      <!--            allowfullscreen>-->
+      <!--          </iframe>-->
+      <!--        </div>-->
+      <!--      </div>-->
 
 
 
@@ -211,11 +200,7 @@
 
       <!-- IMAGE -->
       <div class="leader-image-wrapper">
-        <img
-          src="/gerald_yankey_3.jpeg"
-          alt="Senior Pastor"
-          class="leader-image"
-        />
+        <img src="/gerald_yankey_3.jpeg" alt="Senior Pastor" class="leader-image" />
       </div>
 
       <!-- TEXT CONTENT -->
@@ -240,7 +225,8 @@
           <a href="mailto:geraldyankey@hotmail.com" class="social-icon"><i class="fa-solid fa-envelope"></i>
             <span class="tooltip-text">geraldyankey&#64;hotmail.com</span>
           </a>
-          <a href="https://www.instagram.com/geraldyankey/" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.instagram.com/geraldyankey/" class="social-icon"><i
+              class="fa-brands fa-instagram"></i></a>
         </div>
       </div>
 
@@ -250,7 +236,9 @@
   <section class="discipleship-section">
     <div>
       <div class="relative inline-block pb-1">
-        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">{{ 'HOME.TEAM_WELCOMING' | translate }}</h3>
+        <h3
+          class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">
+          {{ 'HOME.TEAM_WELCOMING' | translate }}</h3>
         <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#5ce1e6] -z-0 opacity-80"></span>
       </div>
     </div>
@@ -263,7 +251,7 @@
         <img src="/1.jpeg" alt="Richard Hopkins" class="disciple-image" />
         <h3 class="disciple-name">Aaliyah Adofo</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_TRANSLATOR' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -273,7 +261,7 @@
         <img src="/3.jpeg" alt="Kristen Baldus" class="disciple-image" />
         <h3 class="disciple-name">Irene Yeboah</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_ELDER' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -284,7 +272,7 @@
         <img src="/6.jpeg" alt="Creative Lead" class="disciple-image" />
         <h3 class="disciple-name">Sandra Fischäss</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_TRANSLATOR' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -294,7 +282,7 @@
         <img src="/4.jpeg" alt="Shonte Compton" class="disciple-image" />
         <h3 class="disciple-name"> Michael Badu Antwi</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_CHIEF_USHER' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -303,11 +291,13 @@
   </section>
 
 
-  <section class="discipleship-section" >
+  <section class="discipleship-section">
 
     <div>
       <div class="relative inline-block pb-1">
-        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">{{ 'HOME.TEAM_WORSHIP_CREATIVE' | translate }}</h3>
+        <h3
+          class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">
+          {{ 'HOME.TEAM_WORSHIP_CREATIVE' | translate }}</h3>
         <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#CF0921] -z-0 opacity-80"></span>
       </div>
     </div>
@@ -319,7 +309,7 @@
         <img src="/8.jpeg" alt="Worship Leader" class="disciple-image" />
         <h3 class="disciple-name">Peter Njogu</h3>
         <p class="disciple-role"> {{ 'HOME.ROLE_WORSHIP_LEADER' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -328,17 +318,14 @@
 
 
       <div class="disciple-card">
-        <div style="width: 100%; max-width: 260px; height: 320px; overflow: hidden; border-radius: 6px; margin: 0 auto 20px auto;">
-          <img
-            src="/2.2.jpg"
-            alt="Derek Ray"
-            class="disciple-image"
-            style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transform: scale(1.2);"
-          />
+        <div
+          style="width: 100%; max-width: 260px; height: 320px; overflow: hidden; border-radius: 6px; margin: 0 auto 20px auto;">
+          <img src="/2.2.jpg" alt="Derek Ray" class="disciple-image"
+            style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transform: scale(1.2);" />
         </div>
         <h3 class="disciple-name">Tyra Kalla Lobe</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_PRAISE_TEAM' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -349,7 +336,7 @@
         <img src="/7.jpeg" alt="Production Director" class="disciple-image" />
         <h3 class="disciple-name">Juliet</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_PRAISE_TEAM' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -359,7 +346,7 @@
         <img src="/9.jpeg" alt="Tech & Media" class="disciple-image" />
         <h3 class="disciple-name">Melanie Kuhn</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_PRAISE_TEAM' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com"class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -370,7 +357,9 @@
   <section class="discipleship-section">
     <div>
       <div class="relative inline-block pb-1">
-        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">{{ 'HOME.TEAM_MEDIA' | translate }}</h3>
+        <h3
+          class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">
+          {{ 'HOME.TEAM_MEDIA' | translate }}</h3>
         <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#FCD20F] -z-0 opacity-80"></span>
       </div>
     </div>
@@ -383,7 +372,7 @@
         <img src="/17.jpeg" alt="Welcome Leader" class="disciple-image" />
         <h3 class="disciple-name"> Cai Reuter</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_MEDIA_TECHNICIAN' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -392,7 +381,7 @@
         <img src="/19.jpeg" alt="Greeter Coordinator" class="disciple-image" />
         <h3 class="disciple-name">Tiffany</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_MUSIC_DEPARTMENT' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -402,7 +391,7 @@
         <img src="/18.jpeg" alt="Hospitality Lead" class="disciple-image" />
         <h3 class="disciple-name">Prince</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_TRANSLATOR' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -414,7 +403,64 @@
         <img src="/eagles_staff_1.jpeg" alt="First Impressions" class="disciple-image" />
         <h3 class="disciple-name">Emmanuel</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_USHER' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="discipleship-section">
+    <div>
+      <div class="relative inline-block pb-1">
+        <h3
+          class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">
+          {{ 'HOME.ANNOUNCEMENT_TEAM' | translate }}</h3>
+        <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#FCD20F] -z-0 opacity-80"></span>
+      </div>
+    </div>
+    <br>
+
+    <div class="discipleship-grid" staggerOnScroll>
+
+      <!-- TEAM MEMBER 1 -->
+      <div class="disciple-card">
+        <img src="/26.png" alt="Joy" class="disciple-image" />
+        <h3 class="disciple-name"> Joy</h3>
+        <p class="disciple-role">{{ 'HOME.ROLE_WOMEN_LEADER' | translate }}</p>
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+      <!-- TEAM MEMBER 3 -->
+      <div class="disciple-card">
+        <img src="/27.png" alt="Greeter Coordinator" class="disciple-image" />
+        <h3 class="disciple-name">Your Name</h3>
+        <p class="disciple-role">{{ 'HOME.ROLE_MUSIC_DEPARTMENT' | translate }}</p>
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+
+      <!-- TEAM MEMBER 2 -->
+      <div class="disciple-card">
+        <img src="/keisha.jpeg" alt="Announcement Team" class="disciple-image" />
+        <h3 class="disciple-name">Keisha</h3>
+        <p class="disciple-role">{{ 'HOME.ROLE_ANNOUNCEMENT_TEAM' | translate }}</p>
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+
+
+
+      <!-- TEAM MEMBER 4 -->
+      <div class="disciple-card">
+        <img src="/29.png" alt="Drummer" class="disciple-image" />
+        <h3 class="disciple-name">Emmanuel</h3>
+        <p class="disciple-role">{{ 'HOME.ROLE_DRUMMER' | translate }}</p>
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -424,10 +470,13 @@
 
 
 
+
   <section class="discipleship-section">
     <div>
       <div class="relative inline-block pb-1">
-        <h3 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">{{ 'HOME.TEAM_DISCIPLESHIP' | translate }}</h3>
+        <h3
+          class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none lowercase">
+          {{ 'HOME.TEAM_DISCIPLESHIP' | translate }}</h3>
         <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#016B3D] -z-0 opacity-80"></span>
       </div>
     </div>
@@ -440,7 +489,7 @@
         <img src="/10.jpeg" alt="Welcome Leader" class="disciple-image" />
         <h3 class="disciple-name"> Alex Adofo</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_MUSIC_DIRECTOR' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -450,7 +499,7 @@
         <img src="/11.jpeg" alt="Hospitality Lead" class="disciple-image" />
         <h3 class="disciple-name">Pastor Dein Shalom Amen</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_ASSOCIATE_PASTOR' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -460,7 +509,7 @@
         <img src="/jolly.jpeg" alt="Greeter Coordinator" class="disciple-image" />
         <h3 class="disciple-name">Pastor Jolly Igbinosa</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_ASSISTANT_PASTOR' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -470,7 +519,7 @@
         <img src="/henry.jpeg" alt="First Impressions" class="disciple-image" />
         <h3 class="disciple-name">Pastor Henry Obi</h3>
         <p class="disciple-role">{{ 'HOME.ROLE_ASSOCIATE_PASTOR' | translate }}</p>
-        <a  href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
+        <a href="mailto:eagleschurchint@yahoo.com" class="disciple-email">
           <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
@@ -479,19 +528,19 @@
   </section>
 
 
-<!--  <section class="flex flex-wrap items-center justify-between bg-gray-100 p-10 font-sans">-->
+  <!--  <section class="flex flex-wrap items-center justify-between bg-gray-100 p-10 font-sans">-->
 
-<!--    <div class="w-full bg-white p-10 rounded-lg shadow-md mb-10">-->
+  <!--    <div class="w-full bg-white p-10 rounded-lg shadow-md mb-10">-->
 
-<!--      &lt;!&ndash; Bible Verse Rotator &ndash;&gt;-->
-<!--      <div class="mt-10 p-6 bg-gray-50   ">-->
-<!--        <p class="text-3xl font-semibold  transition-all duration-500 verse-fade"-->
-<!--           [class.fade-in]="fadeIn"> {{ currentVerse }} </p> </div>-->
+  <!--      &lt;!&ndash; Bible Verse Rotator &ndash;&gt;-->
+  <!--      <div class="mt-10 p-6 bg-gray-50   ">-->
+  <!--        <p class="text-3xl font-semibold  transition-all duration-500 verse-fade"-->
+  <!--           [class.fade-in]="fadeIn"> {{ currentVerse }} </p> </div>-->
 
-<!--    </div>-->
+  <!--    </div>-->
 
 
-<!--  </section>-->
+  <!--  </section>-->
 
   <!-- Find Your Community Section -->
   <section class="py-16 lg:py-24 bg-gray-50">
@@ -504,12 +553,9 @@
         <!-- Kids -->
         <div
           class="relative cursor-pointer overflow-hidden rounded-lg transform transition duration-500 hover:scale-105 hover:brightness-110"
-
-          [routerLink]="'/kids'"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          <img src="/eagles_kids.jpg" alt="" class="w-full h-auto object-cover rounded-lg transition-transform duration-500" />
+          [routerLink]="'/kids'" data-aos="fade-up" data-aos-delay="100">
+          <img src="/eagles_kids.jpg" alt=""
+            class="w-full h-auto object-cover rounded-lg transition-transform duration-500" />
           <div class="absolute inset-0 flex items-center justify-center">
             <h2 class="text-white text-3xl font-extrabold uppercase drop-shadow-lg">Kids</h2>
           </div>
@@ -518,11 +564,9 @@
         <!-- Students -->
         <div
           class="relative cursor-pointer overflow-hidden rounded-lg transform transition duration-500 hover:scale-105 hover:brightness-110"
-          [routerLink]="'/students'"
-          data-aos="fade-up"
-          data-aos-delay="200"
-        >
-          <img src="/eagles_student_1.jpg" alt="" class="w-full h-auto object-cover rounded-lg transition-transform duration-500" />
+          [routerLink]="'/students'" data-aos="fade-up" data-aos-delay="200">
+          <img src="/eagles_student_1.jpg" alt=""
+            class="w-full h-auto object-cover rounded-lg transition-transform duration-500" />
           <div class="absolute inset-0 flex items-center justify-center">
             <h2 class="text-white text-3xl font-extrabold uppercase drop-shadow-lg">Students</h2>
           </div>
@@ -531,13 +575,12 @@
         <!-- Small Groups -->
         <div
           class="relative cursor-pointer overflow-hidden rounded-lg transform transition duration-500 hover:scale-105 hover:brightness-110"
-          [routerLink]="'/small-groups'"
-          data-aos="fade-up"
-          data-aos-delay="300"
-        >
-          <img src="/eagles_church.png" alt="" class="w-full h-auto object-cover rounded-lg transition-transform duration-500" />
+          [routerLink]="'/small-groups'" data-aos="fade-up" data-aos-delay="300">
+          <img src="/eagles_church.png" alt=""
+            class="w-full h-auto object-cover rounded-lg transition-transform duration-500" />
           <div class="absolute inset-0 flex items-center justify-center">
-            <h2 class="text-white text-3xl font-extrabold uppercase drop-shadow-lg">{{ 'NAV.SMALL_GROUPS' | translate }}</h2>
+            <h2 class="text-white text-3xl font-extrabold uppercase drop-shadow-lg">{{ 'NAV.SMALL_GROUPS' | translate }}
+            </h2>
           </div>
         </div>
       </div>
@@ -545,16 +588,16 @@
   </section>
 
   <section class="max-w-4xl mx-auto p-6 space-y-10"> <!-- Header Section -->
-    <div data-aos="fade-up"
-         data-aos-delay="200" class="flex flex-col md:flex-row items-center gap-6"> <img src="eagles_11.jpeg" alt="Worship celebration" class="w-full md:w-1/2 rounded-lg shadow-md" />
-      <div class="text-center md:text-left"> <h1 class="text-4xl font-bold text-black">{{ 'HOME.NEXT_STEPS_TITLE' | translate }}</h1>
+    <div data-aos="fade-up" data-aos-delay="200" class="flex flex-col md:flex-row items-center gap-6"> <img
+        src="eagles_11.jpeg" alt="Worship celebration" class="w-full md:w-1/2 rounded-lg shadow-md" />
+      <div class="text-center md:text-left">
+        <h1 class="text-4xl font-bold text-black">{{ 'HOME.NEXT_STEPS_TITLE' | translate }}</h1>
         <p class="mt-2 text-lg text-gray-600">{{ 'HOME.NEXT_STEPS_TAGLINE' | translate }}</p>
       </div>
     </div> <!-- Middle Section -->
     <div class="flex flex-col md:flex-row items-center gap-6">
       <!-- Text Column -->
-      <div data-aos="fade-up"
-           data-aos-delay="200" class="md:w-1/2 space-y-4">
+      <div data-aos="fade-up" data-aos-delay="200" class="md:w-1/2 space-y-4">
         <p class="text-lg text-gray-700 leading-relaxed">
           {{ 'HOME.NEXT_STEPS_P1' | translate }}
         </p>
@@ -576,8 +619,8 @@
       </div>
 
       <!-- Image Column -->
-      <img data-aos="fade-up"
-           data-aos-delay="200" src="eagles_12.jpg" alt="Volunteer smiling" class="w-full md:w-1/2 rounded-lg shadow-md" />
+      <img data-aos="fade-up" data-aos-delay="200" src="eagles_12.jpg" alt="Volunteer smiling"
+        class="w-full md:w-1/2 rounded-lg shadow-md" />
     </div>
 
     <!-- Baptism Section -->
@@ -592,15 +635,16 @@
 
 
 
-   <section class="py-16 lg:py-24 bg-gray-50 text-center">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-4">{{ 'HOME.MAKE_IMPACT' | translate }}</h2>
-        <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
-            {{ 'HOME.IMPACT_P1' | translate }}
-        </p>
-        <a routerLink="/impact" class="inline-block bg-church-gold text-white font-bold py-3 px-8 rounded-full uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">
-            {{ 'HOME.LEARN_MORE' | translate }}
-        </a>
-      </div>
-   </section>
+  <section class="py-16 lg:py-24 bg-gray-50 text-center">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-bold text-church-dark mb-4">{{ 'HOME.MAKE_IMPACT' | translate }}</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+        {{ 'HOME.IMPACT_P1' | translate }}
+      </p>
+      <a routerLink="/impact"
+        class="inline-block bg-church-gold text-white font-bold py-3 px-8 rounded-full uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">
+        {{ 'HOME.LEARN_MORE' | translate }}
+      </a>
+    </div>
+  </section>
 </main>

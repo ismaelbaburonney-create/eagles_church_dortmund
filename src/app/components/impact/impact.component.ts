@@ -32,6 +32,21 @@ export class ImpactComponent implements OnInit, OnDestroy  {
     this.intervalId = setInterval(() => {
       this.changeVerse();
     }, 5000);
+
+    const impactSchema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "url": "https://eagles-international-dortmund.vercel.app/impact",
+      "name": "Impact - Eagles Church Dortmund",
+      "description": "Discover the local and global impact of Eagles Church International Dortmund through community outreach, missions, and serving initiatives."
+    };
+
+    this.seo.setMeta(
+      'Impact | Eagles Church Dortmund',
+      'Discover the local and global impact of Eagles Church International Dortmund through community outreach, missions, and serving initiatives.',
+      impactSchema,
+      'https://eagles-international-dortmund.vercel.app/impact'
+    );
   }
 
   changeVerse() {

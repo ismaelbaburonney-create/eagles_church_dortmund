@@ -51,6 +51,21 @@ export class ContactUsComponent implements OnInit, OnDestroy {
     this.intervalId = setInterval(() => {
       this.changeVerse();
     }, 5000);
+
+    const contactSchema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "url": "https://eagles-international-dortmund.vercel.app/contact",
+      "name": "Contact Us - Eagles Church Dortmund",
+      "description": "Get in touch with Eagles Church International Dortmund. Reach us by email or phone for prayer, questions, or to connect with our church family."
+    };
+
+    this.seo.setMeta(
+      'Contact Us | Eagles Church Dortmund',
+      'Get in touch with Eagles Church International Dortmund. Reach us by email or phone for prayer, questions, or to connect with our church family.',
+      contactSchema,
+      'https://eagles-international-dortmund.vercel.app/contact'
+    );
   }
 
   changeVerse() {

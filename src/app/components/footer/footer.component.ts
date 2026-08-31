@@ -15,8 +15,14 @@ import {TranslateModule} from '@ngx-translate/core';
 })
 export class FooterComponent {
 
-  youtubeLink ="https://www.youtube.com/@LIFELINE-Herne"
-  facebookLink = "https://www.facebook.com/InternationalSDAChurchinHerne/";
-  instagramLink ="https://www.instagram.com/internationalsdachurchinherne/"
-  emailLink="kontakt@herne-international-sda.de";
+  youtubeLink = "https://www.youtube.com/@eagleschurchdortmund";
+  facebookLink = "https://www.facebook.com/EaglesChurchDortmund";
+  instagramLink = "https://www.instagram.com/eagles_church_dortmund/";
+  emailLink = "eagleschurchint@yahoo.com";
+
+  socialLinks = [
+    { name: 'Facebook', icon: 'fab fa-facebook-f', url: 'https://www.facebook.com/EaglesChurchDortmund', color: '#1877F2' },
+    { name: 'Instagram', icon: 'fab fa-instagram', url: 'https://www.instagram.com/eagles_church_dortmund/', color: '#E4405F' },
+    { name: 'YouTube', icon: 'fab fa-youtube', url: 'https://www.youtube.com/@eagleschurchdortmund', color: '#FF0000' }
+  ];
 }

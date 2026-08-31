@@ -6,8 +6,68 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://eagles-international-dortmund.vercel.app/kids</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/students</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/small-groups</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/about</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://eagles-international-dortmund.vercel.app/about/about-us</loc>
     <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/about/our-pastor</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/about/our-mission</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/about/faith-statement</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/about/history</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/about/church-staff</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/about/gallery</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/about/location</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/events</loc>
+    <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -16,18 +76,158 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://eagles-international-dortmund.vercel.app/give</loc>
+    <loc>https://eagles-international-dortmund.vercel.app/events/sunday-service</loc>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://eagles-international-dortmund.vercel.app/contact</loc>
+    <loc>https://eagles-international-dortmund.vercel.app/events/holy-communion</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/events/baptism</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/events/child-dedication</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/events/prayer-oil</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/connect</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/connect/new-here</loc>
     <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/connect/small-groups</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/connect/volunteer</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/connect/ministries</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/connect/evangelism-and-outreach</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/connect/church-membership</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/care</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://eagles-international-dortmund.vercel.app/care/counselling</loc>
     <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/care/grief-support</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/care/hospital-visitation</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/care/memorial-service</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/care/mental-service</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/training</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/training/water-baptism-class</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/training/music-class</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/training/leadership-development</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/training/marriage-preparation</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/training/alpha-course</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/training/evangelism-training</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/training/prayer-training</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/impact</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/give</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/contact</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/privacy-policy</loc>
+    <priority>0.3</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://eagles-international-dortmund.vercel.app/impressum</loc>
+    <priority>0.3</priority>
+    <changefreq>yearly</changefreq>
   </url>
 </urlset>
