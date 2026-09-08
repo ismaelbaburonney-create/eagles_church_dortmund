@@ -40,7 +40,7 @@ export class ConnectComponent implements OnInit{
     const connectWebPage = {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "url": "https://eagles-international-dortmund.vercel.app/connect/new-here",
+      "url": "https://www.eagleschurchinternational.org/connect/new-here",
       "name": "Connect - Eagles Church International Dortmund",
       "description": "Connect with Eagles Church International Dortmund. Get involved in our church community, join ministries, request prayer, or speak with our team."
     };
@@ -53,13 +53,13 @@ export class ConnectComponent implements OnInit{
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://eagles-international-dortmund.vercel.app/"
+          "item": "https://www.eagleschurchinternational.org/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Connect",
-          "item": "https://eagles-international-dortmund.vercel.app/connect/new-here"
+          "item": "https://www.eagleschurchinternational.org/connect/new-here"
         }
       ]
     };
@@ -68,7 +68,7 @@ export class ConnectComponent implements OnInit{
       'Connect | Eagles Church International Dortmund',
       'Connect with Eagles Church International Dortmund. Join ministries, request prayer, and become part of our church community.',
       [connectWebPage, connectBreadcrumb],
-      'https://eagles-international-dortmund.vercel.app/connect/new-here'
+      'https://www.eagleschurchinternational.org/connect/new-here'
     );
 
   }

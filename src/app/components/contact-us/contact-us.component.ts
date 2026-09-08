@@ -55,7 +55,7 @@ export class ContactUsComponent implements OnInit, OnDestroy {
     const contactSchema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "url": "https://eagles-international-dortmund.vercel.app/contact",
+      "url": "https://www.eagleschurchinternational.org/contact",
       "name": "Contact Us - Eagles Church Dortmund",
       "description": "Get in touch with Eagles Church International Dortmund. Reach us by email or phone for prayer, questions, or to connect with our church family."
     };
@@ -64,7 +64,7 @@ export class ContactUsComponent implements OnInit, OnDestroy {
       'Contact Us | Eagles Church Dortmund',
       'Get in touch with Eagles Church International Dortmund. Reach us by email or phone for prayer, questions, or to connect with our church family.',
       contactSchema,
-      'https://eagles-international-dortmund.vercel.app/contact'
+      'https://www.eagleschurchinternational.org/contact'
     );
   }
 

@@ -1,6 +1,6 @@
 # Eagles Church International Dortmund 
 
-URL: https://eagles-international-dortmund.vercel.app/home
+URL: https://www.eagleschurchinternational.org/
 
 
 A modern, responsive, and user-friendly church website developed for Eagles Church International Dortmund using Angular and Firebase. The platform serves as a central digital hub where members and visitors can access church information, service schedules, upcoming events, ministries, sermons, and community updates.

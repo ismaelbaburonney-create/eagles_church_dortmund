@@ -25,7 +25,7 @@ export class AboutComponent implements OnInit{
     const aboutWebPage = {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "url": "https://eagles-international-dortmund.vercel.app/home",
+      "url": "https://www.eagleschurchinternational.org/about/about-us",
       "name": "About - Eagles Church International Dortmund",
       "description": "Learn more about Eagles Church International Dortmund, our vision, mission, and community dedicated to worship, discipleship, and spiritual growth."
     };
@@ -38,13 +38,13 @@ export class AboutComponent implements OnInit{
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://eagles-international-dortmund.vercel.app/home"
+          "item": "https://www.eagleschurchinternational.org/home"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "About",
-          "item": "https://eagles-international-dortmund.vercel.app/about/about-us"
+          "item": "https://www.eagleschurchinternational.org/about/about-us"
         }
       ]
     };
@@ -53,7 +53,7 @@ export class AboutComponent implements OnInit{
       'About | Eagles Church International Dortmund',
       'Learn more about Eagles Church International Dortmund, our vision, mission, and community focused on worship, discipleship, and spiritual growth.',
       [aboutWebPage, aboutBreadcrumb],
-      'https://eagles-international-dortmund.vercel.app/about/about-us'
+      'https://www.eagleschurchinternational.org/about/about-us'
     );
     }
 }

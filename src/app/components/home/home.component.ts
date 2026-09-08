@@ -92,7 +92,7 @@ export class HomeComponent implements AfterViewInit, OnInit {
     // ✅ SEO (EAGLES CHURCH)
     // =========================
 
-    const url = "https://eagleschurchinternational.de/";
+    const url = "https://www.eagleschurchinternational.org";
 
     const homeSchema = {
       "@context": "https://schema.org",

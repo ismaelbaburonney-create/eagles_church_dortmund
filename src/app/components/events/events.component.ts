@@ -24,7 +24,7 @@ export class EventsComponent implements  OnInit {
     const eventsWebPage = {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "url": "https://eagles-international-dortmund.vercel.app/events/upcoming-events",
+      "url": "https://www.eagleschurchinternational.org/events/upcoming-events",
       "name": "Events - Eagles Church International Dortmund",
       "description": "Stay updated with upcoming services, Bible studies, prayer meetings, and fellowship events at Eagles Church International Dortmund."
     };
@@ -37,13 +37,13 @@ export class EventsComponent implements  OnInit {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://eagles-international-dortmund.vercel.app/"
+          "item": "https://www.eagleschurchinternational.org/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Events",
-          "item": "https://eagles-international-dortmund.vercel.app/events/upcoming-events"
+          "item": "https://www.eagleschurchinternational.org/events/upcoming-events"
         }
       ]
     };
@@ -52,7 +52,7 @@ export class EventsComponent implements  OnInit {
       'Events | Eagles Church International Dortmund',
       'Discover upcoming worship services, Bible studies, prayer meetings, and fellowship events at Eagles Church International Dortmund.',
       [eventsWebPage, eventsBreadcrumb],
-      'https://eagles-international-dortmund.vercel.app/events/upcoming-events'
+      'https://www.eagleschurchinternational.org/events/upcoming-events'
     );
   }
 

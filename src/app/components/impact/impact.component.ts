@@ -36,7 +36,7 @@ export class ImpactComponent implements OnInit, OnDestroy  {
     const impactSchema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "url": "https://eagles-international-dortmund.vercel.app/impact",
+      "url": "https://www.eagleschurchinternational.org/impact",
       "name": "Impact - Eagles Church Dortmund",
       "description": "Discover the local and global impact of Eagles Church International Dortmund through community outreach, missions, and serving initiatives."
     };
@@ -45,7 +45,7 @@ export class ImpactComponent implements OnInit, OnDestroy  {
       'Impact | Eagles Church Dortmund',
       'Discover the local and global impact of Eagles Church International Dortmund through community outreach, missions, and serving initiatives.',
       impactSchema,
-      'https://eagles-international-dortmund.vercel.app/impact'
+      'https://www.eagleschurchinternational.org/impact'
     );
   }
 

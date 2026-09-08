@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
-const SITE_URL = 'https://eagles-international-dortmund.vercel.app';
+const SITE_URL = 'https://www.eagleschurchinternational.org';
 const SITE_NAME = 'Eagles Church Dortmund';
 const DEFAULT_IMAGE = `${SITE_URL}/eagles_icon.jpg`;
 

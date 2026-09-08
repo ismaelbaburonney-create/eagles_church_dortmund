@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eagles-international-dortmund.vercel.app/sitemap.xml
+# Exclude auth and admin management pages from indexing
+Disallow: /login
+Disallow: /sign-up
+Disallow: /events/add-events
+Disallow: /events/update-upcoming-events/
+Disallow: /connect/add-church-member
+Disallow: /connect/church-member-list
+
+# XML Sitemap
+Sitemap: https://www.eagleschurchinternational.org/sitemap.xml
