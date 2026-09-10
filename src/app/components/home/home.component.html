@@ -79,50 +79,50 @@
         <li>{{ 'HOME.MOTTO' | translate }}</li>
       </ul>
     </div>
+  </section>
 
-    <!-- Social Media Section Below Join Us & Service Info -->
-    <div class="w-full mt-10 lg:mt-12">
-      <div class="home-social-card-wrapper">
-        <div class="home-social-header">
-          <div>
-            <div class="home-social-pill">
-              <span class="pulse-dot"></span>
-              <i class="bi bi-share-fill"></i>
-              <span>{{ 'HOME.FOLLOW_US' | translate }}</span>
-            </div>
-            <h3 class="home-social-title">
-              {{ 'CONTACT.CONNECT_SOCIAL' | translate }}
-            </h3>
+  <!-- Full-Width Social Media Section (No margin from left & right) -->
+  <section class="home-social-fullwidth">
+    <div class="home-social-content-container">
+      <div class="home-social-header">
+        <div>
+          <div class="home-social-pill">
+            <span class="pulse-dot"></span>
+            <i class="bi bi-share-fill"></i>
+            <span>{{ 'HOME.FOLLOW_US' | translate }}</span>
           </div>
-          <p class="home-social-subtitle">
-            {{ 'CONTACT.CONNECT_SUBTITLE' | translate }}
-          </p>
+          <h3 class="home-social-title">
+            {{ 'CONTACT.CONNECT_SOCIAL' | translate }}
+          </h3>
         </div>
+        <p class="home-social-subtitle">
+          {{ 'CONTACT.CONNECT_SUBTITLE' | translate }}
+        </p>
+      </div>
 
-        <div class="home-social-grid">
-          @for (social of socialLinks; track social.name) {
-            <a [href]="social.url"
-               target="_blank"
-               rel="noopener noreferrer"
-               [class]="'social-card ' + social.cardClass"
-               [attr.aria-label]="social.name">
-              <div class="social-card-icon">
-                <i [class]="social.icon"></i>
+      <div class="home-social-grid">
+        @for (social of socialLinks; track social.name) {
+          <a [href]="social.url"
+             target="_blank"
+             rel="noopener noreferrer"
+             [class]="'social-card ' + social.cardClass"
+             [attr.aria-label]="social.name">
+            <div class="social-card-icon">
+              <i [class]="social.icon"></i>
+            </div>
+            <div class="social-card-body">
+              <div class="social-card-header">
+                <span class="social-name">{{ social.name }}</span>
+                <span class="social-badge">{{ social.actionText }}</span>
               </div>
-              <div class="social-card-body">
-                <div class="social-card-header">
-                  <span class="social-name">{{ social.name }}</span>
-                  <span class="social-badge">{{ social.actionText }}</span>
-                </div>
-                <span class="social-handle">{{ social.handle }}</span>
-                <span class="social-url">{{ social.urlDisplay }}</span>
-              </div>
-              <div class="social-card-arrow">
-                <i class="bi bi-arrow-up-right"></i>
-              </div>
-            </a>
-          }
-        </div>
+              <span class="social-handle">{{ social.handle }}</span>
+              <span class="social-url">{{ social.urlDisplay }}</span>
+            </div>
+            <div class="social-card-arrow">
+              <i class="bi bi-arrow-up-right"></i>
+            </div>
+          </a>
+        }
       </div>
     </div>
   </section>
