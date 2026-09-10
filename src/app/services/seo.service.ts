@@ -10,7 +10,7 @@ const DEFAULT_IMAGE = `${SITE_URL}/eagles_icon.jpg`;
 })
 export class SeoService {
 
-  constructor(private title: Title, private meta: Meta) { }
+  constructor(private title: Title, private meta: Meta) {}
 
   setMeta(
     titlePage: string,

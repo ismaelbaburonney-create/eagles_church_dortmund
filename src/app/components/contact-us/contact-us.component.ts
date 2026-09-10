@@ -27,7 +27,8 @@ export class ContactUsComponent implements OnInit, OnDestroy {
     "CONTACT.VERSE_10"
   ];
 
-  emailId1 ="eagleschurchint@yahoo.com";
+  emailId0 ="info@eagleschurchinternational.org";
+  emailId1 ="eagleschurchdortmund@gmail.com";
   emaildId2="geraldyankey@hotmail.com";
   phoneNumber1 ="+49-15730134105";
   phoneNumber2 ="015750089448";
