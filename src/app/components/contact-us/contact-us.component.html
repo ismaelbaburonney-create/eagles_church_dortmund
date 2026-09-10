@@ -66,17 +66,13 @@
           <i class="bi bi-telephone"></i>
           <div>
             <h3>{{ 'CONTACT.CALL_US' | translate }}</h3>
-            <p>{{phoneNumber1}}</p>
-            <p>{{phoneNumber2}}</p>
-            <p>{{phoneNumber3}}</p>
-            <p>{{phoneNumber4}}</p>
-            <p>{{phoneNumber5}}</p>
-
-
-
-
-
-
+            <div class="contact-links-list">
+              <a [href]="'tel:' + phoneNumber1" class="contact-link">{{phoneNumber1}}</a>
+              <a [href]="'tel:' + phoneNumber2" class="contact-link">{{phoneNumber2}}</a>
+              <a [href]="'tel:' + phoneNumber3" class="contact-link">{{phoneNumber3}}</a>
+              <a [href]="'tel:' + phoneNumber4" class="contact-link">{{phoneNumber4}}</a>
+              <a [href]="'tel:' + phoneNumber5" class="contact-link">{{phoneNumber5}}</a>
+            </div>
           </div>
         </div>
 
@@ -84,17 +80,45 @@
           <i class="bi bi-envelope"></i>
           <div>
             <h3>{{ 'CONTACT.EMAIL_US' | translate }}</h3>
-            <p>{{emailId1}}</p>
-            <p>{{emaildId2}}</p>
+            <div class="contact-links-list">
+              <a [href]="'mailto:' + emailId1" class="contact-link">{{emailId1}}</a>
+              <a [href]="'mailto:' + emaildId2" class="contact-link">{{emaildId2}}</a>
+            </div>
           </div>
         </div>
 
-        <div class="info-item">
-          <i class="bi bi-facebook"></i>
+        <div class="social-section">
+          <div class="social-header">
+            <i class="bi bi-share-fill"></i>
+            <div>
+              <h3>{{ 'CONTACT.CONNECT_SOCIAL' | translate }}</h3>
+              <p class="social-subtitle">{{ 'CONTACT.CONNECT_SUBTITLE' | translate }}</p>
+            </div>
+          </div>
 
-          <div>
-            <h3>Facebook</h3>
-            <p> https://www.facebook.com/EaglesChurchDortmund</p>
+          <div class="social-grid">
+            @for (social of socialLinks; track social.name) {
+              <a [href]="social.url"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 [class]="'social-card ' + social.cardClass"
+                 [attr.aria-label]="social.name">
+                <div class="social-card-icon">
+                  <i [class]="social.icon"></i>
+                </div>
+                <div class="social-card-body">
+                  <div class="social-card-header">
+                    <span class="social-name">{{ social.name }}</span>
+                    <span class="social-badge">{{ social.actionText }}</span>
+                  </div>
+                  <span class="social-handle">{{ social.handle }}</span>
+                  <span class="social-url">{{ social.urlDisplay }}</span>
+                </div>
+                <div class="social-card-arrow">
+                  <i class="bi bi-arrow-up-right"></i>
+                </div>
+              </a>
+            }
           </div>
         </div>
 
@@ -107,6 +131,8 @@
         <img src="/eagles_8.jpg" class="contact-img" alt="">
         <img src="/eagles_14.jpg" class="contact-img" alt="">
         <img src="/eagles_25.jpg" class="contact-img" alt="">
+        <img src="/eagles_baptism_0.jpeg" class="contact-img" alt="">
+        <img src="/eagles_baptism_4.jpeg" class="contact-img" alt="">
       </div>
 
     </div>

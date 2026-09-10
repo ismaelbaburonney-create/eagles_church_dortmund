@@ -36,6 +36,49 @@ export class ContactUsComponent implements OnInit, OnDestroy {
   phoneNumber4 ="017682310573";
   phoneNumber5 ="015214292846";
 
+  readonly socialLinks = [
+    {
+      name: 'Facebook',
+      handle: '@EaglesChurchDortmund',
+      url: 'https://www.facebook.com/EaglesChurchDortmund/',
+      urlDisplay: 'facebook.com/EaglesChurchDortmund',
+      icon: 'bi bi-facebook',
+      cardClass: 'social-card--facebook',
+      actionText: 'Follow',
+      description: 'News, announcements & live streams'
+    },
+    {
+      name: 'Instagram',
+      handle: '@eagles_church_dortmund',
+      url: 'https://www.instagram.com/eagles_church_dortmund/',
+      urlDisplay: 'instagram.com/eagles_church_dortmund',
+      icon: 'bi bi-instagram',
+      cardClass: 'social-card--instagram',
+      actionText: 'Connect',
+      description: 'Photos, stories & weekly moments'
+    },
+    {
+      name: 'TikTok',
+      handle: '@eagleschurchdortmund',
+      url: 'https://www.tiktok.com/@eagleschurchdortmund',
+      urlDisplay: 'tiktok.com/@eagleschurchdortmund',
+      icon: 'bi bi-tiktok',
+      cardClass: 'social-card--tiktok',
+      actionText: 'Watch',
+      description: 'Inspirational clips & youth messages'
+    },
+    {
+      name: 'YouTube',
+      handle: '@eagleschurchdortmund',
+      url: 'https://www.youtube.com/@eagleschurchdortmund',
+      urlDisplay: 'youtube.com/@eagleschurchdortmund',
+      icon: 'bi bi-youtube',
+      cardClass: 'social-card--youtube',
+      actionText: 'Subscribe',
+      description: 'Full services, worship & sermon archive'
+    }
+  ];
+
 
 
   currentVerse: string = "";

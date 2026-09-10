@@ -1,6 +1,7 @@
 <main>
   <!-- Hero Section -->
-  <section class="relative h-[70vh] md:h-screen bg-cover bg-center flex items-center  text-white">
+  <!-- Hero Section -->
+  <section class="relative h-[70vh] md:h-screen bg-cover bg-center flex items-center text-white">
     <!-- Background Video or Fallback Image -->
     <ng-container *ngIf="isVideoPlaying; else fallbackImage">
       <video #heroVideo class="absolute inset-0 w-full h-full object-cover" muted loop playsinline webkit-playsinline
@@ -19,16 +20,6 @@
     <div class="absolute inset-0 bg-black opacity-50"></div>
 
     <!-- Hero content -->
-    <!--    <div class="relative z-10 text-center px-4">-->
-    <!--      <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-wider">-->
-    <!--        Welcome to Our Church-->
-    <!--      </h1>-->
-    <!--      <p class="text-lg md:text-xl mt-2">-->
-    <!--        "My house shall be called a house of prayer for all nations." – <span class="font-semibold">Isaiah 56:7</span>-->
-    <!--      </p>-->
-    <!--    </div>-->
-
-
     <div class="relative z-10 px-6 md:px-16 text-left max-w-4xl">
       <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-wider leading-tight">
         <span class="block hero-line delay-1">{{ 'HOME.HERO_LINE_1' | translate }}</span>
@@ -36,7 +27,7 @@
         <span class="block hero-line delay-3">{{ 'HOME.HERO_LINE_3' | translate }}</span>
       </h1>
 
-      <p class="text-lg md:text-xl mt-4  hero-verse ">
+      <p class="text-lg md:text-xl mt-4 hero-verse">
         {{ 'HOME.HERO_VERSE' | translate }}
         <span class="font-semibold">{{ 'HOME.HERO_VERSE_REF' | translate }}</span>
       </p>
@@ -87,6 +78,52 @@
         <li>{{ 'HOME.AT_LABEL' | translate }} {{ serviceAddress || 'Zur Vielfalt 21, 44147, Dortmund' }}</li>
         <li>{{ 'HOME.MOTTO' | translate }}</li>
       </ul>
+    </div>
+
+    <!-- Social Media Section Below Join Us & Service Info -->
+    <div class="w-full mt-10 lg:mt-12">
+      <div class="home-social-card-wrapper">
+        <div class="home-social-header">
+          <div>
+            <div class="home-social-pill">
+              <span class="pulse-dot"></span>
+              <i class="bi bi-share-fill"></i>
+              <span>{{ 'HOME.FOLLOW_US' | translate }}</span>
+            </div>
+            <h3 class="home-social-title">
+              {{ 'CONTACT.CONNECT_SOCIAL' | translate }}
+            </h3>
+          </div>
+          <p class="home-social-subtitle">
+            {{ 'CONTACT.CONNECT_SUBTITLE' | translate }}
+          </p>
+        </div>
+
+        <div class="home-social-grid">
+          @for (social of socialLinks; track social.name) {
+            <a [href]="social.url"
+               target="_blank"
+               rel="noopener noreferrer"
+               [class]="'social-card ' + social.cardClass"
+               [attr.aria-label]="social.name">
+              <div class="social-card-icon">
+                <i [class]="social.icon"></i>
+              </div>
+              <div class="social-card-body">
+                <div class="social-card-header">
+                  <span class="social-name">{{ social.name }}</span>
+                  <span class="social-badge">{{ social.actionText }}</span>
+                </div>
+                <span class="social-handle">{{ social.handle }}</span>
+                <span class="social-url">{{ social.urlDisplay }}</span>
+              </div>
+              <div class="social-card-arrow">
+                <i class="bi bi-arrow-up-right"></i>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
     </div>
   </section>
 

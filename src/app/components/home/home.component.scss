@@ -57,6 +57,308 @@
   animation-delay: 2.2s; /* appears after the 3 hero lines */
 }
 
+/* Social Media Integration (below Join Us Section) */
+.home-social-card-wrapper {
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.5rem;
+  padding: 2.25rem 2.5rem;
+  color: #ffffff;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(234, 179, 8, 0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    padding: 1.75rem 1.25rem;
+    border-radius: 1.25rem;
+  }
+}
+
+.home-social-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.home-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #facc15;
+  margin-bottom: 0.5rem;
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+    display: inline-block;
+  }
+
+  i {
+    font-size: 0.85rem;
+  }
+}
+
+.home-social-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+
+  @media (max-width: 640px) {
+    font-size: 1.45rem;
+  }
+}
+
+.home-social-subtitle {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  max-width: 480px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.home-social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 540px) {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1rem 1.15rem;
+  background: #000000;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  text-decoration: none;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.12), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    background: #0a0a0a;
+
+    &::before {
+      opacity: 1;
+    }
+
+    .social-card-icon {
+      transform: scale(1.08);
+    }
+
+    .social-card-arrow {
+      color: #ffffff;
+      opacity: 1;
+      transform: translate(3px, -3px);
+    }
+  }
+
+  /* Specific Platform Hover & Icon States */
+  &.social-card--facebook {
+    .social-card-icon {
+      background: linear-gradient(135deg, #1877F2, #0d6efd);
+      color: #fff;
+    }
+
+    &:hover {
+      border-color: rgba(24, 119, 242, 0.85);
+      box-shadow: 0 12px 30px rgba(24, 119, 242, 0.35);
+
+      .social-badge {
+        background: #1877F2;
+        color: #fff;
+      }
+    }
+  }
+
+  &.social-card--instagram {
+    .social-card-icon {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+    }
+
+    &:hover {
+      border-color: rgba(228, 64, 95, 0.85);
+      box-shadow: 0 12px 30px rgba(228, 64, 95, 0.35);
+
+      .social-badge {
+        background: linear-gradient(45deg, #e1306c, #fd1d1d);
+        color: #fff;
+      }
+    }
+  }
+
+  &.social-card--tiktok {
+    .social-card-icon {
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      text-shadow: -1px -1px 0 #fe2c55, 1px 1px 0 #00f2fe;
+    }
+
+    &:hover {
+      border-color: rgba(0, 242, 254, 0.85);
+      box-shadow: 0 12px 30px rgba(0, 242, 254, 0.25), 0 0 14px rgba(254, 44, 85, 0.25);
+
+      .social-badge {
+        background: #010101;
+        color: #00f2fe;
+        border: 1px solid rgba(0, 242, 254, 0.6);
+      }
+    }
+  }
+
+  &.social-card--youtube {
+    .social-card-icon {
+      background: linear-gradient(135deg, #FF0000, #cc0000);
+      color: #fff;
+    }
+
+    &:hover {
+      border-color: rgba(255, 0, 0, 0.85);
+      box-shadow: 0 12px 30px rgba(255, 0, 0, 0.38);
+
+      .social-badge {
+        background: #FF0000;
+        color: #fff;
+      }
+    }
+  }
+}
+
+.social-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.social-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.social-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.social-name {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.social-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.social-handle {
+  font-size: 0.84rem;
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.1px;
+}
+
+.social-url {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-card-arrow {
+  font-size: 1rem;
+  color: #cbd5e1;
+  margin-left: auto;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
 
 /* Update Button Styles */
 .update-btn {
