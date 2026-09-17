@@ -1,22 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "eagles-international-dortmund.vercel.app"
-        }
-      ],
-      "destination": "https://www.eagleschurchinternational.org/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/home",
-      "destination": "/",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     {
       "source": "/(.*)",
@@ -24,3 +6,4 @@
     }
   ]
 }
+
