@@ -1,0 +1,558 @@
+<div class="admin-dashboard-page">
+  <div class="dashboard-container">
+    <!-- Auth Verification Loading -->
+    @if (isCheckingAuth) {
+      <div class="state-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>{{ 'SERVICE_GALLERY_ADMIN.CHECKING_ACCESS' | translate }}</p>
+      </div>
+    } @else if (!isAdmin) {
+      <!-- Unauthorized State -->
+      <div class="state-card state-card--error">
+        <div class="state-icon state-icon--error">
+          <i class="bi bi-shield-lock"></i>
+        </div>
+        <h2>{{ 'SERVICE_GALLERY_ADMIN.UNAUTHORIZED_TITLE' | translate }}</h2>
+        <p>{{ 'SERVICE_GALLERY_ADMIN.UNAUTHORIZED' | translate }}</p>
+
+        @if (currentUserInfo) {
+          <div class="uid-setup-box">
+            <p class="uid-setup-title">{{ 'SERVICE_GALLERY_ADMIN.ADMIN_SETUP_HINT' | translate }}</p>
+            <div class="uid-row">
+              <span class="uid-label">UID:</span>
+              <code class="uid-code">{{ currentUserInfo.uid }}</code>
+              <button type="button" class="uid-copy-btn" (click)="copyUid()">
+                {{ (uidCopied ? 'SERVICE_GALLERY_ADMIN.COPIED' : 'SERVICE_GALLERY_ADMIN.COPY_UID') | translate }}
+              </button>
+            </div>
+            @if (currentUserInfo.email) {
+              <p class="uid-email">{{ currentUserInfo.email }}</p>
+            }
+          </div>
+        }
+
+        <a routerLink="/home" class="btn-primary-dark mt-5">
+          {{ 'SERVICE_GALLERY_ADMIN.BACK_TO_HOME' | translate }}
+        </a>
+      </div>
+    } @else {
+      <!-- Dashboard Top Header -->
+      <header class="dashboard-header">
+        <div class="header-copy">
+          <span class="eyebrow">{{ 'SERVICE_GALLERY_ADMIN.EYEBROW' | translate }}</span>
+          <h1 class="dashboard-title">{{ 'SERVICE_GALLERY_ADMIN.TITLE' | translate }}</h1>
+          <p class="dashboard-subtitle">{{ 'SERVICE_GALLERY_ADMIN.SUBTITLE' | translate }}</p>
+        </div>
+
+        <div class="header-cta-group">
+          <a routerLink="/home" fragment="service-gallery" class="btn-outline-dark">
+            <i class="bi bi-box-arrow-up-right"></i>
+            <span>{{ 'SERVICE_GALLERY_ADMIN.VIEW_PUBLIC_GALLERY' | translate }}</span>
+          </a>
+
+          <button type="button" class="btn-primary-dark btn-add-photos" (click)="openAddModal()">
+            <i class="bi bi-plus-lg"></i>
+            <span>{{ 'SERVICE_GALLERY_ADMIN.ADD_NEW_PHOTOS' | translate }}</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Success / Error Notification Banner -->
+      @if (statusMessage) {
+        <div
+          class="toast-banner"
+          [class.toast-banner--success]="statusMessage.type === 'success'"
+          [class.toast-banner--error]="statusMessage.type === 'error'"
+          role="status"
+        >
+          <div class="toast-content">
+            <i
+              class="bi"
+              [class.bi-check-circle-fill]="statusMessage.type === 'success'"
+              [class.bi-exclamation-triangle-fill]="statusMessage.type === 'error'"
+            ></i>
+            <span>{{ statusMessage.text }}</span>
+          </div>
+          <button type="button" class="toast-close" (click)="statusMessage = null" aria-label="Close">×</button>
+        </div>
+      }
+
+      <!-- Summary Stats Cards -->
+      <section class="stats-grid" [attr.aria-label]="'SERVICE_GALLERY_ADMIN.STATS_ARIA' | translate">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--total">
+            <i class="bi bi-images"></i>
+          </div>
+          <div>
+            <span class="stat-label">{{ 'SERVICE_GALLERY_ADMIN.STAT_TOTAL' | translate }}</span>
+            <strong class="stat-value">{{ images.length }}</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--published">
+            <i class="bi bi-globe2"></i>
+          </div>
+          <div>
+            <span class="stat-label">{{ 'SERVICE_GALLERY_ADMIN.STAT_PUBLISHED' | translate }}</span>
+            <strong class="stat-value">{{ publishedCount }}</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--draft">
+            <i class="bi bi-file-earmark-lock"></i>
+          </div>
+          <div>
+            <span class="stat-label">{{ 'SERVICE_GALLERY_ADMIN.STAT_DRAFT' | translate }}</span>
+            <strong class="stat-value">{{ unpublishedCount }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search, Filter & Sort Toolbar -->
+      <section class="gallery-panel">
+        <div class="toolbar-grid">
+          <!-- Search by Title -->
+          <div class="search-field">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              type="search"
+              [(ngModel)]="searchQuery"
+              [placeholder]="'SERVICE_GALLERY_ADMIN.SEARCH_PLACEHOLDER' | translate"
+              [attr.aria-label]="'SERVICE_GALLERY_ADMIN.SEARCH_PLACEHOLDER' | translate"
+            />
+            @if (searchQuery) {
+              <button
+                type="button"
+                class="search-clear"
+                (click)="searchQuery = ''"
+                [attr.aria-label]="'SERVICE_GALLERY_ADMIN.CLEAR_SEARCH' | translate"
+              >
+                ×
+              </button>
+            }
+          </div>
+
+          <!-- Category Filter -->
+          <div class="select-field">
+            <label for="filterCategory">{{ 'SERVICE_GALLERY_ADMIN.FILTER_CATEGORY' | translate }}</label>
+            <select id="filterCategory" [(ngModel)]="selectedFilterCategory">
+              <option value="ALL">{{ 'SERVICE_GALLERY.CATEGORIES.ALL_SERVICES' | translate }}</option>
+              @for (cat of categories; track cat.value) {
+                <option [value]="cat.value">{{ cat.translationKey | translate }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Publishing Status Filter -->
+          <div class="select-field">
+            <label for="filterStatus">{{ 'SERVICE_GALLERY_ADMIN.FILTER_STATUS' | translate }}</label>
+            <select id="filterStatus" [(ngModel)]="selectedStatusFilter">
+              <option value="ALL">{{ 'SERVICE_GALLERY_ADMIN.STATUS_ALL' | translate }}</option>
+              <option value="PUBLISHED">{{ 'SERVICE_GALLERY_ADMIN.STATUS_PUBLISHED' | translate }}</option>
+              <option value="DRAFT">{{ 'SERVICE_GALLERY_ADMIN.STATUS_UNPUBLISHED' | translate }}</option>
+            </select>
+          </div>
+
+          <!-- Sort Order -->
+          <div class="select-field">
+            <label for="sortOrder">{{ 'SERVICE_GALLERY_ADMIN.SORT_LABEL' | translate }}</label>
+            <select id="sortOrder" [(ngModel)]="sortOrder">
+              <option value="newest">{{ 'SERVICE_GALLERY_ADMIN.SORT_NEWEST' | translate }}</option>
+              <option value="oldest">{{ 'SERVICE_GALLERY_ADMIN.SORT_OLDEST' | translate }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="results-bar">
+          <p class="results-count">
+            {{
+              'SERVICE_GALLERY_ADMIN.SHOWING_COUNT'
+                | translate: { count: filteredImages.length, total: images.length }
+            }}
+          </p>
+
+          @if (hasActiveFilters) {
+            <button type="button" class="btn-link-reset" (click)="clearFilters()">
+              <i class="bi bi-arrow-counterclockwise"></i>
+              <span>{{ 'SERVICE_GALLERY_ADMIN.CLEAR_FILTERS' | translate }}</span>
+            </button>
+          }
+        </div>
+
+        <!-- Gallery Content States -->
+        @if (isLoading) {
+          <div class="state-card state-card--embedded">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>{{ 'SERVICE_GALLERY.LOADING' | translate }}</p>
+          </div>
+        } @else if (loadError) {
+          <div class="state-card state-card--error state-card--embedded">
+            <p>{{ loadError }}</p>
+          </div>
+        } @else if (filteredImages.length === 0) {
+          <div class="state-card state-card--embedded">
+            <div class="state-icon">
+              <i class="bi bi-camera"></i>
+            </div>
+            <h3>{{ 'SERVICE_GALLERY_ADMIN.EMPTY_TITLE' | translate }}</h3>
+            <p>
+              {{
+                (hasActiveFilters
+                  ? 'SERVICE_GALLERY_ADMIN.EMPTY_FILTERED_HINT'
+                  : 'SERVICE_GALLERY_ADMIN.EMPTY_HINT') | translate
+              }}
+            </p>
+            @if (hasActiveFilters) {
+              <button type="button" class="btn-outline-dark mt-4" (click)="clearFilters()">
+                {{ 'SERVICE_GALLERY_ADMIN.CLEAR_FILTERS' | translate }}
+              </button>
+            } @else {
+              <button type="button" class="btn-primary-dark mt-4" (click)="openAddModal()">
+                <i class="bi bi-plus-lg"></i>
+                <span>{{ 'SERVICE_GALLERY_ADMIN.ADD_NEW_PHOTOS' | translate }}</span>
+              </button>
+            }
+          </div>
+        } @else {
+          <!-- Existing Photos Grid -->
+          <div class="photo-cards-grid">
+            @for (item of filteredImages; track item.id) {
+              <article class="photo-card">
+                <div class="photo-card-media" (click)="openPreview(item)">
+                  <img [src]="item.imageBase64" [alt]="item.title" loading="lazy" />
+                  <span
+                    class="status-badge"
+                    [class.status-badge--published]="item.isPublished"
+                    [class.status-badge--draft]="!item.isPublished"
+                  >
+                    {{
+                      (item.isPublished
+                        ? 'SERVICE_GALLERY_ADMIN.STATUS_PUBLISHED'
+                        : 'SERVICE_GALLERY_ADMIN.STATUS_UNPUBLISHED') | translate
+                    }}
+                  </span>
+                </div>
+
+                <div class="photo-card-body">
+                  <div class="photo-meta-row">
+                    <span class="category-badge">{{ getCategoryKey(item.category) | translate }}</span>
+                    @if (getUploadDate(item); as uploadDate) {
+                      <span class="upload-date">
+                        <i class="bi bi-calendar3"></i>
+                        {{ uploadDate | date: 'mediumDate' }}
+                      </span>
+                    }
+                  </div>
+
+                  <h3 class="photo-title">{{ item.title }}</h3>
+
+                  @if (item.description) {
+                    <p class="photo-description">{{ item.description }}</p>
+                  }
+
+                  <div class="photo-actions">
+                    <button
+                      type="button"
+                      class="card-btn card-btn--status"
+                      [disabled]="busyImageId === item.id"
+                      (click)="togglePublish(item)"
+                    >
+                      <i
+                        class="bi"
+                        [class.bi-eye-slash]="item.isPublished"
+                        [class.bi-send-check]="!item.isPublished"
+                      ></i>
+                      <span>
+                        {{
+                          (item.isPublished
+                            ? 'SERVICE_GALLERY_ADMIN.UNPUBLISH'
+                            : 'SERVICE_GALLERY_ADMIN.PUBLISH') | translate
+                        }}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="card-btn card-btn--edit"
+                      [disabled]="busyImageId === item.id"
+                      (click)="openEditModal(item)"
+                    >
+                      <i class="bi bi-pencil-square"></i>
+                      <span>{{ 'SERVICE_GALLERY_ADMIN.EDIT' | translate }}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="card-btn card-btn--delete"
+                      [disabled]="busyImageId === item.id"
+                      (click)="requestDelete(item)"
+                    >
+                      <i class="bi bi-trash3"></i>
+                      <span>{{ 'SERVICE_GALLERY_ADMIN.DELETE' | translate }}</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+  </div>
+
+  <!-- Add / Edit Photo Modal -->
+  @if (isFormModalOpen) {
+    <div
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="
+        (isEditMode ? 'SERVICE_GALLERY_ADMIN.EDIT_MODAL_TITLE' : 'SERVICE_GALLERY_ADMIN.UPLOAD_HEADING')
+          | translate
+      "
+      (click)="!isSaving && closeFormModal(photoForm)"
+    >
+      <div class="upload-modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <div>
+            <h2>
+              {{
+                (isEditMode
+                  ? 'SERVICE_GALLERY_ADMIN.EDIT_MODAL_TITLE'
+                  : 'SERVICE_GALLERY_ADMIN.UPLOAD_HEADING') | translate
+              }}
+            </h2>
+            <p class="modal-subtitle">
+              {{
+                (isEditMode
+                  ? 'SERVICE_GALLERY_ADMIN.EDIT_MODAL_SUBTITLE'
+                  : 'SERVICE_GALLERY_ADMIN.UPLOAD_MODAL_SUBTITLE') | translate
+              }}
+            </p>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            [disabled]="isSaving"
+            (click)="closeFormModal(photoForm)"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        <form #photoForm="ngForm" (ngSubmit)="submitPhotoForm(photoForm)" class="modal-form">
+          <input
+            #modalFileInput
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            class="hidden-file-input"
+            (change)="onFileSelected($event)"
+          />
+
+          <!-- Drag-and-drop Photo Upload Area -->
+          <div class="upload-section">
+            @if (formPreview) {
+              <div class="preview-wrapper">
+                <img [src]="formPreview" [alt]="formModel.title || 'Preview'" class="preview-image" />
+                <div class="preview-actions">
+                  <button
+                    type="button"
+                    class="preview-action-btn"
+                    (click)="modalFileInput.click()"
+                  >
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>{{ 'SERVICE_GALLERY_ADMIN.REPLACE_IMAGE' | translate }}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="preview-action-btn preview-action-btn--danger"
+                    (click)="removeSelectedImage()"
+                  >
+                    <i class="bi bi-trash3"></i>
+                    <span>{{ 'SERVICE_GALLERY_ADMIN.REMOVE_IMAGE' | translate }}</span>
+                  </button>
+                </div>
+              </div>
+            } @else {
+              <div
+                class="dropzone"
+                [class.dropzone--active]="isDragging"
+                tabindex="0"
+                role="button"
+                (click)="modalFileInput.click()"
+                (keydown.enter)="modalFileInput.click()"
+                (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)"
+                (drop)="onDrop($event)"
+              >
+                <div class="dropzone-icon">
+                  <i class="bi bi-cloud-arrow-up"></i>
+                </div>
+                <p class="dropzone-primary">{{ 'SERVICE_GALLERY_ADMIN.DRAG_DROP_TITLE' | translate }}</p>
+                <p class="dropzone-secondary">{{ 'SERVICE_GALLERY_ADMIN.DRAG_DROP_BROWSE' | translate }}</p>
+                <span class="dropzone-formats">{{ 'SERVICE_GALLERY_ADMIN.SUPPORTED_FORMATS' | translate }}</span>
+              </div>
+            }
+          </div>
+
+          <!-- Photo Information -->
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="photoTitle">{{ 'SERVICE_GALLERY_ADMIN.FIELD_TITLE' | translate }} *</label>
+              <input
+                id="photoTitle"
+                name="title"
+                type="text"
+                [(ngModel)]="formModel.title"
+                [placeholder]="'SERVICE_GALLERY_ADMIN.FIELD_TITLE_PLACEHOLDER' | translate"
+                maxlength="200"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="photoCategory">{{ 'SERVICE_GALLERY_ADMIN.FIELD_CATEGORY' | translate }} *</label>
+              <select id="photoCategory" name="category" [(ngModel)]="formModel.category" required>
+                @for (cat of categories; track cat.value) {
+                  <option [value]="cat.value">{{ cat.translationKey | translate }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="photoDescription">{{ 'SERVICE_GALLERY_ADMIN.FIELD_DESCRIPTION' | translate }}</label>
+            <textarea
+              id="photoDescription"
+              name="description"
+              rows="3"
+              [(ngModel)]="formModel.description"
+              [placeholder]="'SERVICE_GALLERY_ADMIN.FIELD_DESCRIPTION_PLACEHOLDER' | translate"
+              maxlength="2000"
+            ></textarea>
+          </div>
+
+          <!-- Publishing Options -->
+          <div class="publishing-options">
+            <span class="publishing-label">{{ 'SERVICE_GALLERY_ADMIN.PUBLISHING_OPTIONS' | translate }}</span>
+            <div class="publish-radio-group">
+              <label class="publish-option" [class.publish-option--active]="formModel.isPublished">
+                <input
+                  type="radio"
+                  name="publishStatus"
+                  [value]="true"
+                  [(ngModel)]="formModel.isPublished"
+                />
+                <i class="bi bi-globe2"></i>
+                <span>{{ 'SERVICE_GALLERY_ADMIN.PUBLISH_IMMEDIATELY' | translate }}</span>
+              </label>
+
+              <label class="publish-option" [class.publish-option--active]="!formModel.isPublished">
+                <input
+                  type="radio"
+                  name="publishStatus"
+                  [value]="false"
+                  [(ngModel)]="formModel.isPublished"
+                />
+                <i class="bi bi-file-earmark-text"></i>
+                <span>{{ 'SERVICE_GALLERY_ADMIN.SAVE_AS_DRAFT' | translate }}</span>
+              </label>
+            </div>
+          </div>
+
+          @if (formError) {
+            <div class="form-error-box">
+              <i class="bi bi-exclamation-circle"></i>
+              <span>{{ formError }}</span>
+            </div>
+          }
+
+          <div class="modal-footer-actions">
+            <button
+              type="button"
+              class="btn-outline-dark"
+              [disabled]="isSaving"
+              (click)="closeFormModal(photoForm)"
+            >
+              {{ 'SERVICE_GALLERY_ADMIN.CANCEL' | translate }}
+            </button>
+
+            <button type="submit" class="btn-primary-dark" [disabled]="isSaving">
+              @if (isSaving) {
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span>{{ 'SERVICE_GALLERY_ADMIN.SAVING' | translate }}</span>
+              } @else {
+                <i class="bi bi-cloud-check"></i>
+                <span>
+                  {{
+                    (isEditMode
+                      ? 'SERVICE_GALLERY_ADMIN.SAVE_CHANGES'
+                      : 'SERVICE_GALLERY_ADMIN.UPLOAD_PHOTO') | translate
+                  }}
+                </span>
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Custom Delete Confirmation Modal -->
+  @if (imagePendingDelete; as pending) {
+    <div class="modal-backdrop" role="dialog" aria-modal="true" (click)="cancelDelete()">
+      <div class="confirm-modal-card" (click)="$event.stopPropagation()">
+        <div class="confirm-icon">
+          <i class="bi bi-trash3"></i>
+        </div>
+        <h3>{{ 'SERVICE_GALLERY_ADMIN.DELETE_MODAL_TITLE' | translate }}</h3>
+        <p>{{ 'SERVICE_GALLERY_ADMIN.CONFIRM_DELETE' | translate: { title: pending.title } }}</p>
+
+        <div class="confirm-actions">
+          <button
+            type="button"
+            class="btn-outline-dark"
+            [disabled]="isDeleting"
+            (click)="cancelDelete()"
+          >
+            {{ 'SERVICE_GALLERY_ADMIN.CANCEL' | translate }}
+          </button>
+          <button
+            type="button"
+            class="btn-danger-solid"
+            [disabled]="isDeleting"
+            (click)="confirmDelete()"
+          >
+            @if (isDeleting) {
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span>{{ 'SERVICE_GALLERY_ADMIN.DELETING' | translate }}</span>
+            } @else {
+              <span>{{ 'SERVICE_GALLERY_ADMIN.DELETE' | translate }}</span>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Quick Image Preview Modal -->
+  @if (previewModalImage; as preview) {
+    <div class="modal-backdrop modal-backdrop--dark" role="dialog" aria-modal="true" (click)="closePreview()">
+      <div class="quick-preview-card" (click)="$event.stopPropagation()">
+        <button type="button" class="quick-preview-close" (click)="closePreview()" aria-label="Close">×</button>
+        <img [src]="preview.imageBase64" [alt]="preview.title" class="quick-preview-img" />
+        <div class="quick-preview-caption">
+          <span class="category-badge">{{ getCategoryKey(preview.category) | translate }}</span>
+          <h3>{{ preview.title }}</h3>
+          @if (preview.description) {
+            <p>{{ preview.description }}</p>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

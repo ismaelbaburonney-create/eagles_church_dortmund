@@ -1,15 +1,41 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, signal} from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  computed,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AfterViewInit, ViewChild, ElementRef } from '@angular/core';
-import {CommonModule, NgIf, NgStyle} from '@angular/common';
+import { CommonModule, NgIf, NgStyle } from '@angular/common';
 import * as AOS from 'aos';
 import 'aos/dist/aos.css';
-import {doc, Firestore, getDoc, setDoc} from '@angular/fire/firestore';
-import {FormsModule} from '@angular/forms';
-import {AuthService} from '../../services/auth.service';
-import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
-import {SeoService} from '../../services/seo.service';
-import {TranslateModule} from '@ngx-translate/core';
+import {
+  Firestore,
+  collection,
+  collectionData,
+  doc,
+  getDoc,
+  query,
+  setDoc,
+  where,
+} from '@angular/fire/firestore';
+import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { AuthService } from '../../services/auth.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { SeoService } from '../../services/seo.service';
+import { TranslateModule } from '@ngx-translate/core';
+import {
+  SERVICE_IMAGE_CATEGORIES,
+  ServiceImage,
+  ServiceImageCategory,
+  getCategoryTranslationKey,
+  sortServiceImagesNewestFirst,
+} from '../../models/service-image.model';
 
 
 @Component({
@@ -19,7 +45,7 @@ import {TranslateModule} from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, NgStyle, NgIf, CommonModule, FormsModule, TranslateModule],
 })
-export class HomeComponent implements AfterViewInit, OnInit {
+export class HomeComponent implements AfterViewInit, OnInit, OnDestroy {
 
   showForm = false;
   newTime = '';
@@ -27,8 +53,39 @@ export class HomeComponent implements AfterViewInit, OnInit {
   // **New dynamic fields**
   serviceAddress = 'Zur vielfalt 21 , 44147 Dortmund\n';
   isLoggedIn = signal(false);
+  isAdmin = signal(false);
   currentVerse: string = '';
   fadeIn = false;
+
+  // Dynamic Church Service Image Gallery state
+  readonly serviceCategories = SERVICE_IMAGE_CATEGORIES;
+  readonly serviceImages = signal<ServiceImage[]>([]);
+  readonly selectedGalleryCategory = signal<'ALL' | ServiceImageCategory>('ALL');
+  readonly galleryLoading = signal(true);
+  readonly galleryError = signal<string | null>(null);
+  readonly lightboxImage = signal<ServiceImage | null>(null);
+
+  readonly filteredServiceImages = computed(() => {
+    const category = this.selectedGalleryCategory();
+    const images = this.serviceImages();
+    if (category === 'ALL') {
+      return images;
+    }
+    return images.filter(img => img.category === category);
+  });
+
+  readonly categoryCounts = computed(() => {
+    const counts: Record<string, number> = {};
+    for (const cat of this.serviceCategories) {
+      counts[cat.value] = 0;
+    }
+    for (const img of this.serviceImages()) {
+      counts[img.category] = (counts[img.category] ?? 0) + 1;
+    }
+    return counts;
+  });
+
+  private subscriptions = new Subscription();
 
   safeVideoUrl: SafeResourceUrl;
 
@@ -103,33 +160,26 @@ export class HomeComponent implements AfterViewInit, OnInit {
   };
 
   ngOnInit(): void {
-
-
-
-
     AOS.init({
       duration: 800, // animation duration in ms
       once: true,    // animate only once
     });
 
-    // 🔑 subscribe to login state
-
-
-    this.authService.isLoggedIn().subscribe(status => {
+    // 🔑 subscribe to login & admin state
+    const loginSub = this.authService.isLoggedIn().subscribe(status => {
       this.isLoggedIn.set(status);
+      this.cdr.markForCheck();
     });
+    this.subscriptions.add(loginSub);
 
-
-    AOS.init({
-      duration: 800,
-      once: true,
+    const adminSub = this.authService.isAdmin().subscribe(admin => {
+      this.isAdmin.set(admin);
+      this.cdr.markForCheck();
     });
-
-    this.authService.isLoggedIn().subscribe(status => {
-      this.isLoggedIn.set(status);
-    });
+    this.subscriptions.add(adminSub);
 
     this.loadServiceTimeAndAddress();
+    this.loadServiceImages();
 
     // =========================
     // ✅ SEO (EAGLES CHURCH)
@@ -215,10 +265,89 @@ export class HomeComponent implements AfterViewInit, OnInit {
       [homeSchema, breadcrumbSchema, churchPlaceSchema, serviceEventSchema],
       url
     );
+  }
 
+  ngOnDestroy(): void {
+    this.subscriptions.unsubscribe();
+  }
 
-    this.loadServiceTimeAndAddress();
+  private loadServiceImages(): void {
+    this.galleryLoading.set(true);
+    this.galleryError.set(null);
 
+    const publishedQuery = query(
+      collection(this.fireStore, 'serviceImages'),
+      where('isPublished', '==', true)
+    );
+
+    const gallerySub = collectionData(publishedQuery, { idField: 'id' }).subscribe({
+      next: docs => {
+        const published = (docs as ServiceImage[]).filter(item => item.isPublished === true);
+        this.serviceImages.set(sortServiceImagesNewestFirst(published));
+        this.galleryLoading.set(false);
+        this.galleryError.set(null);
+        this.cdr.markForCheck();
+      },
+      error: error => {
+        console.error('Error loading service gallery images:', error);
+        this.galleryLoading.set(false);
+        this.galleryError.set('SERVICE_GALLERY.LOAD_ERROR');
+        this.cdr.markForCheck();
+      },
+    });
+
+    this.subscriptions.add(gallerySub);
+  }
+
+  selectGalleryCategory(category: 'ALL' | ServiceImageCategory): void {
+    this.selectedGalleryCategory.set(category);
+  }
+
+  getCategoryKey(category: string): string {
+    return getCategoryTranslationKey(category);
+  }
+
+  openLightbox(image: ServiceImage): void {
+    this.lightboxImage.set(image);
+  }
+
+  closeLightbox(): void {
+    this.lightboxImage.set(null);
+  }
+
+  nextLightboxImage(event?: Event): void {
+    event?.stopPropagation();
+    const current = this.lightboxImage();
+    const list = this.filteredServiceImages();
+    if (!current || list.length <= 1) return;
+
+    const idx = list.findIndex(item => item.id === current.id);
+    const nextIdx = idx === -1 ? 0 : (idx + 1) % list.length;
+    this.lightboxImage.set(list[nextIdx]);
+  }
+
+  prevLightboxImage(event?: Event): void {
+    event?.stopPropagation();
+    const current = this.lightboxImage();
+    const list = this.filteredServiceImages();
+    if (!current || list.length <= 1) return;
+
+    const idx = list.findIndex(item => item.id === current.id);
+    const prevIdx = idx === -1 ? 0 : (idx - 1 + list.length) % list.length;
+    this.lightboxImage.set(list[prevIdx]);
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  handleLightboxKeydown(event: KeyboardEvent): void {
+    if (!this.lightboxImage()) return;
+
+    if (event.key === 'Escape') {
+      this.closeLightbox();
+    } else if (event.key === 'ArrowRight') {
+      this.nextLightboxImage();
+    } else if (event.key === 'ArrowLeft') {
+      this.prevLightboxImage();
+    }
   }
   ngAfterViewInit() {
     const video = this.heroVideo?.nativeElement;

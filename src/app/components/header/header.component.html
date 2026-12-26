@@ -42,7 +42,7 @@
               <div class="py-2">
                 @for(child of item.children; track child.nameKey) {
 
-                  @if(!child.requiresAuth || isLoggedIn()) {
+                  @if(isAllowed(child)) {
                     <a [routerLink]="[child.path]"
                        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-yellow-600">
                       {{ child.nameKey | translate }}
@@ -239,7 +239,7 @@
 
                   @for (child of item.children; track child.nameKey) {
 
-                    @if(!child.requiresAuth || isLoggedIn()) {
+                    @if(isAllowed(child)) {
                       <a [routerLink]="[child.path]"
                          class="block text-white hover:text-yellow-400 font-semibold tracking-wide text-base py-2">
                         {{ child.nameKey | translate }}

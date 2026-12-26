@@ -11,6 +11,8 @@ import {SignUpComponent} from './sign-up/sign-up.component';
 import {PrivacyPolicyComponent} from './privacy-policy/privacy-policy.component';
 import {ImpressumComponent} from './impressum/impressum.component';
 import {PageNotFoundComponent} from './components/page-not-found/page-not-found.component';
+import {ServiceImageManagementComponent} from './components/admin/service-image-management/service-image-management.component';
+import {adminGuard} from './guards/admin.guard';
 
 const SITE_NAME = 'Eagles Church Dortmund';
 
@@ -52,5 +54,11 @@ export const APP_ROUTES: Routes = [
   { path: 'sign-up', component: SignUpComponent, title: `Sign Up | ${SITE_NAME}` },
   { path: 'privacy-policy', component: PrivacyPolicyComponent, title: `Privacy Policy | ${SITE_NAME}` },
   { path: 'impressum', component: ImpressumComponent, title: `Impressum | ${SITE_NAME}` },
+  {
+    path: 'admin/service-images',
+    component: ServiceImageManagementComponent,
+    canActivate: [adminGuard],
+    title: `Service Gallery Admin | ${SITE_NAME}`
+  },
   { path: '**', component: PageNotFoundComponent, title: `Page Not Found | ${SITE_NAME}` }
 ];

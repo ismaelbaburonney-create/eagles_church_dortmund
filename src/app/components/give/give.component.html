@@ -54,13 +54,22 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
 
+        <div class="relative mx-auto w-fit max-w-full">
+          <img
+            [src]="paypalImage"
+            alt="Bank Details"
+            class="block max-w-full h-auto cursor-pointer"
+            (click)="openImage(paypalImage)"
+          />
 
-        <img
-          [src]="paypalImage"
-          alt="Bank Details"
-          style="display: block; margin-left: auto; margin-right: auto; cursor: pointer;"
-          (click)="openPaypalBankDetails()"
-        />
+          <img
+            [src]="buildingProjectImage"
+            alt="Eagles Building Project"
+            class="absolute cursor-pointer"
+            style="top: 39.5%; left: 80%; transform: translateX(-50%); height: 47%; width: auto;"
+            (click)="openImage(buildingProjectImage)"
+          />
+        </div>
       </mat-expansion-panel>
 
       <!-- 3 -->
@@ -77,7 +86,7 @@
           [src]="bankDetailsImage"
           alt="Bank Details"
           style="display: block; margin-left: auto; margin-right: auto; cursor: pointer;"
-          (click)="openBankDetails()"
+          (click)="openImage(bankDetailsImage)"
         />
       </mat-expansion-panel>
 

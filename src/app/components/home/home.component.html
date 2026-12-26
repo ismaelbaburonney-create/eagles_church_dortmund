@@ -102,26 +102,23 @@
 
       <div class="home-social-grid">
         @for (social of socialLinks; track social.name) {
-          <a [href]="social.url"
-             target="_blank"
-             rel="noopener noreferrer"
-             [class]="'social-card ' + social.cardClass"
-             [attr.aria-label]="social.name">
-            <div class="social-card-icon">
-              <i [class]="social.icon"></i>
+        <a [href]="social.url" target="_blank" rel="noopener noreferrer" [class]="'social-card ' + social.cardClass"
+          [attr.aria-label]="social.name">
+          <div class="social-card-icon">
+            <i [class]="social.icon"></i>
+          </div>
+          <div class="social-card-body">
+            <div class="social-card-header">
+              <span class="social-name">{{ social.name }}</span>
+              <span class="social-badge">{{ social.actionText }}</span>
             </div>
-            <div class="social-card-body">
-              <div class="social-card-header">
-                <span class="social-name">{{ social.name }}</span>
-                <span class="social-badge">{{ social.actionText }}</span>
-              </div>
-              <span class="social-handle">{{ social.handle }}</span>
-              <span class="social-url">{{ social.urlDisplay }}</span>
-            </div>
-            <div class="social-card-arrow">
-              <i class="bi bi-arrow-up-right"></i>
-            </div>
-          </a>
+            <span class="social-handle">{{ social.handle }}</span>
+            <span class="social-url">{{ social.urlDisplay }}</span>
+          </div>
+          <div class="social-card-arrow">
+            <i class="bi bi-arrow-up-right"></i>
+          </div>
+        </a>
         }
       </div>
     </div>
@@ -228,8 +225,148 @@
     </div>
   </section>
 
-  <section class="py-16 lg:py-24 bg-gray-50">
+  <section id="service-gallery" class="service-gallery-section py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="relative inline-block pb-1 mb-3">
+            <h2
+              class="relative z-10 font-serif text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-none">
+              {{ 'SERVICE_GALLERY.TITLE' | translate }}
+            </h2>
+            <span class="absolute left-0 bottom-0.5 h-3.5 w-[102%] bg-[#FCD20F] -z-0 opacity-85"></span>
+          </div>
+          <p class="text-base sm:text-lg text-gray-600 max-w-2xl">
+            {{ 'SERVICE_GALLERY.SUBTITLE' | translate }}
+          </p>
+        </div>
 
+        @if (isLoggedIn()) {
+        <a routerLink="/admin/service-images" class="gallery-manage-link">
+          <i class="bi bi-sliders"></i>
+          <span>{{ 'SERVICE_GALLERY.MANAGE_LINK' | translate }}</span>
+        </a>
+        }
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="gallery-filter-bar" role="tablist" [attr.aria-label]="'SERVICE_GALLERY.FILTER_ARIA' | translate">
+        <button type="button" role="tab" class="gallery-filter-pill"
+          [class.active]="selectedGalleryCategory() === 'ALL'"
+          [attr.aria-selected]="selectedGalleryCategory() === 'ALL'" (click)="selectGalleryCategory('ALL')">
+          <span>{{ 'SERVICE_GALLERY.CATEGORIES.ALL_SERVICES' | translate }}</span>
+          <span class="gallery-pill-count">{{ serviceImages().length }}</span>
+        </button>
+
+        @for (category of serviceCategories; track category.value) {
+        <button type="button" role="tab" class="gallery-filter-pill"
+          [class.active]="selectedGalleryCategory() === category.value"
+          [attr.aria-selected]="selectedGalleryCategory() === category.value"
+          (click)="selectGalleryCategory(category.value)">
+          <span>{{ category.translationKey | translate }}</span>
+          <span class="gallery-pill-count">{{ categoryCounts()[category.value] || 0 }}</span>
+        </button>
+        }
+      </div>
+
+      <!-- Loading State -->
+      @if (galleryLoading()) {
+      <div class="gallery-state-box">
+        <div class="gallery-spinner" aria-hidden="true"></div>
+        <p class="text-gray-600 font-medium">{{ 'SERVICE_GALLERY.LOADING' | translate }}</p>
+      </div>
+      } @else if (galleryError()) {
+      <!-- Error State -->
+      <div class="gallery-state-box gallery-state-box--error">
+        <i class="bi bi-exclamation-circle text-3xl text-red-600 mb-2"></i>
+        <p class="text-red-700 font-semibold">{{ galleryError()! | translate }}</p>
+      </div>
+      } @else if (filteredServiceImages().length === 0) {
+      <!-- Friendly Empty State -->
+      <div class="gallery-state-box">
+        <i class="bi bi-camera text-4xl text-gray-400 mb-3"></i>
+        <h3 class="text-xl font-bold text-gray-900 mb-1">
+          {{ 'SERVICE_GALLERY.EMPTY_TITLE' | translate }}
+        </h3>
+        <p class="text-gray-600 max-w-md">
+          {{
+          (selectedGalleryCategory() === 'ALL'
+          ? 'SERVICE_GALLERY.EMPTY_ALL'
+          : 'SERVICE_GALLERY.EMPTY_CATEGORY') | translate
+          }}
+        </p>
+        @if (isLoggedIn()) {
+        <a routerLink="/admin/service-images" class="gallery-manage-link mt-4">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <span>{{ 'SERVICE_GALLERY.MANAGE_LINK' | translate }}</span>
+        </a>
+        }
+      </div>
+      } @else {
+      <!-- Responsive Photo Grid -->
+      <div class="gallery-photo-grid">
+        @for (image of filteredServiceImages(); track image.id) {
+        <article class="gallery-photo-card group" tabindex="0" role="button" [attr.aria-label]="image.title"
+          (click)="openLightbox(image)" (keydown.enter)="openLightbox(image)">
+          <div class="gallery-photo-media">
+            <img [src]="image.imageBase64" [alt]="image.title" loading="lazy" class="gallery-photo-img" />
+            <div class="gallery-photo-overlay">
+              <span class="gallery-zoom-badge">
+                <i class="bi bi-arrows-fullscreen"></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="gallery-photo-info">
+            <span class="gallery-category-badge">
+              {{ getCategoryKey(image.category) | translate }}
+            </span>
+            <h3 class="gallery-photo-title">{{ image.title }}</h3>
+          </div>
+        </article>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Lightbox Modal -->
+    @if (lightboxImage(); as activeImage) {
+    <div class="gallery-lightbox-backdrop" role="dialog" aria-modal="true" [attr.aria-label]="activeImage.title"
+      (click)="closeLightbox()">
+      <div class="gallery-lightbox-content" (click)="$event.stopPropagation()">
+        <button type="button" class="gallery-lightbox-close" (click)="closeLightbox()"
+          [attr.aria-label]="'SERVICE_GALLERY.LIGHTBOX_CLOSE' | translate">
+          ×
+        </button>
+
+        @if (filteredServiceImages().length > 1) {
+        <button type="button" class="gallery-lightbox-nav gallery-lightbox-nav--prev"
+          (click)="prevLightboxImage($event)" [attr.aria-label]="'SERVICE_GALLERY.LIGHTBOX_PREV' | translate">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button type="button" class="gallery-lightbox-nav gallery-lightbox-nav--next"
+          (click)="nextLightboxImage($event)" [attr.aria-label]="'SERVICE_GALLERY.LIGHTBOX_NEXT' | translate">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+        }
+
+        <div class="gallery-lightbox-image-wrap">
+          <img [src]="activeImage.imageBase64" [alt]="activeImage.title" class="gallery-lightbox-img" />
+        </div>
+
+        <div class="gallery-lightbox-caption">
+          <span class="gallery-category-badge gallery-category-badge--light">
+            {{ getCategoryKey(activeImage.category) | translate }}
+          </span>
+          <h3 class="gallery-lightbox-title">{{ activeImage.title }}</h3>
+          @if (activeImage.description) {
+          <p class="gallery-lightbox-desc">{{ activeImage.description }}</p>
+          }
+        </div>
+      </div>
+    </div>
+    }
   </section>
 
   <section class="leader-section">

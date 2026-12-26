@@ -15,6 +15,7 @@ import {Language, TranslationService} from '../../services/translation.service';
 export class HeaderComponent implements OnInit {
 
   isLoggedIn = signal(false);
+  isAdmin = signal(false);
 
   isMenuOpen = signal(false);
   openMobileSubmenu = signal<string | null>(null);
@@ -28,6 +29,9 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
     this.authService.isLoggedIn().subscribe(status => {
       this.isLoggedIn.set(status);
+    });
+    this.authService.isAdmin().subscribe(admin => {
+      this.isAdmin.set(admin);
     });
   }
 
@@ -43,6 +47,7 @@ export class HeaderComponent implements OnInit {
         { nameKey: 'NAV.OUR_MISSION', path: '/about/our-mission' },
         { nameKey: 'NAV.HISTORY', path: '/about/history' },
         { nameKey: 'NAV.GALLERY', path: '/about/gallery' },
+        { nameKey: 'NAV.MANAGE_SERVICE_IMAGES', path: '/admin/service-images', requiresAuth: true },
         { nameKey: 'NAV.LOCATION', path: '/about/location' },
 
       ]
@@ -126,6 +131,9 @@ export class HeaderComponent implements OnInit {
   }
 
   isAllowed(child: any): boolean {
+    if (child.requiresAdmin && !this.isAdmin()) {
+      return false;
+    }
     return !child.requiresAuth || this.isLoggedIn();
   }
 

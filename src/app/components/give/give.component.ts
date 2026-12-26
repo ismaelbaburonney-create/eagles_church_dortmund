@@ -27,11 +27,13 @@ export class GiveComponent implements AfterViewInit, OnInit {
   readonly panelOpenState = signal(false);
   bankDetailsImage: string | null = null;
   paypalImage: string | null = null;
+  buildingProjectImage: string | null = null;
 
   async ngOnInit() {
 
     this.bankDetailsImage = "./donation_eagles_1.png"
     this.paypalImage = "./donation_eagles_2.png"
+    this.buildingProjectImage = "./eagles_building_project.jpg"
 
 
   }
@@ -51,22 +53,12 @@ export class GiveComponent implements AfterViewInit, OnInit {
     images.forEach(image => observer.observe(image));
   }
 
-  // Open image in a new tab (optional)
-  openBankDetails() {
-    if (this.bankDetailsImage) {
+  /** Open an image in a new browser tab. */
+  openImage(imageUrl: string | null) {
+    if (imageUrl) {
       const newTab = window.open();
       if (newTab) {
-        newTab.document.write(`<img src="${this.bankDetailsImage}" style="width:100%">`);
-      }
-    }
-  }
-
-  // Open image in a new tab (optional)
-  openPaypalBankDetails() {
-    if (this.paypalImage) {
-      const newTab = window.open();
-      if (newTab) {
-        newTab.document.write(`<img src="${this.paypalImage}" style="width:100%">`);
+        newTab.document.write(`<img src="${imageUrl}" style="width:100%">`);
       }
     }
   }

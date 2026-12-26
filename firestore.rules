@@ -1,0 +1,97 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Admin authorization is granted either via Firebase Auth custom claims
+    // (admin: true / role: 'admin') or an active document in /admins/{uid}.
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        request.auth.token.role == 'admin' ||
+        (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.isAdmin != false &&
+          get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active != false
+        )
+      );
+    }
+
+    function isValidServiceCategory(category) {
+      return category in [
+        'Sunday Service',
+        'Christmas Service',
+        'Prayer Oil Anointing Service',
+        'Memorial Service',
+        'Easter Service'
+      ];
+    }
+
+    function isValidServiceImage(data) {
+      return data.keys().hasAll([
+          'title',
+          'description',
+          'category',
+          'imageBase64',
+          'isPublished',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title',
+          'description',
+          'category',
+          'imageBase64',
+          'isPublished',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.title is string &&
+        data.title.size() > 0 &&
+        data.title.size() <= 200 &&
+        data.description is string &&
+        data.description.size() <= 2000 &&
+        data.category is string &&
+        isValidServiceCategory(data.category) &&
+        data.imageBase64 is string &&
+        data.imageBase64.size() > 0 &&
+        data.imageBase64.matches('^data:image/[a-zA-Z0-9+.-]+;base64,.*') &&
+        data.isPublished is bool;
+    }
+
+    // Admin directory: users can only read their own admin record; never writable from client
+    match /admins/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Service Image Gallery: public reads only for published items; writes strictly admin-only
+    match /serviceImages/{imageId} {
+      allow read: if resource.data.isPublished == true || isAdmin();
+      allow create, update: if isAdmin() && isValidServiceImage(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Existing church collections
+    match /churchTimingAddress/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /churchMembers/{memberId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /counters/{counterId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}
