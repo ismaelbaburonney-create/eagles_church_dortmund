@@ -1,12 +1,17 @@
-import {AfterViewInit, ChangeDetectionStrategy, Component, OnInit, signal} from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+  OnInit,
+  signal,
+} from '@angular/core';
 import {
   MatAccordion,
   MatExpansionPanel,
   MatExpansionPanelHeader,
-  MatExpansionPanelTitle
+  MatExpansionPanelTitle,
 } from '@angular/material/expansion';
-import {MatIcon, MatIconModule} from '@angular/material/icon';
-import {CommonModule} from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
@@ -21,45 +26,37 @@ import { TranslateModule } from '@ngx-translate/core';
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
-  ]
+  ],
 })
-export class GiveComponent implements AfterViewInit, OnInit {
+export class GiveComponent implements OnInit {
   readonly panelOpenState = signal(false);
+  readonly zoomedImage = signal<{ src: string; alt: string } | null>(null);
+  readonly gofundmeUrl = 'https://gofund.me/0824c3bbd';
+
   bankDetailsImage: string | null = null;
   paypalImage: string | null = null;
   buildingProjectImage: string | null = null;
 
   async ngOnInit() {
-
-    this.bankDetailsImage = "./donation_eagles_1.png"
-    this.paypalImage = "./donation_eagles_2.png"
-    this.buildingProjectImage = "./eagles_building_project.jpg"
-
-
+    this.bankDetailsImage = './donation_eagles_1.png';
+    this.paypalImage = './donation_eagles_2.png';
+    this.buildingProjectImage = './eagles_building_project.jpg';
   }
 
-  ngAfterViewInit(): void {
-    const images = document.querySelectorAll('.reveal-image');
-
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target); // animate only once
-        }
-      });
-    }, {threshold: 0.3});
-
-    images.forEach(image => observer.observe(image));
+  /** Open an image in an accessible in-page zoom modal. */
+  openImage(imageUrl: string | null, alt = 'Donation Details') {
+    if (!imageUrl) return;
+    this.zoomedImage.set({ src: imageUrl, alt });
   }
 
-  /** Open an image in a new browser tab. */
-  openImage(imageUrl: string | null) {
-    if (imageUrl) {
-      const newTab = window.open();
-      if (newTab) {
-        newTab.document.write(`<img src="${imageUrl}" style="width:100%">`);
-      }
+  closeZoomedImage() {
+    this.zoomedImage.set(null);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey() {
+    if (this.zoomedImage()) {
+      this.closeZoomedImage();
     }
   }
 }

@@ -1,202 +1,291 @@
-<main>
-  <!-- Hero Section -->
-    <section
-      class="relative h-[50vh] bg-cover flex items-center justify-center text-white"
-      style="background-image: url('/eagles_student_1.jpg'); background-position: center 30%;">
-    <div class="absolute inset-0 bg-black opacity-60"></div>
-    <div class="relative z-10 text-center px-4">
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{{ 'GIVEPAGE.HERO_TITLE' | translate }}</h1>
-    </div>
-  </section>
-
-  <!-- SECTION 1 -->
-  <div class="section-container">
-    <section class="section"> <div class="section-text"> <h2>{{ 'GIVEPAGE.WHY_WE_GIVE' | translate }}</h2> <p> {{ 'GIVEPAGE.WHY_INTRO' | translate }} </p> <h3>{{ 'GIVEPAGE.GIVING_REFLECTS_HEART' | translate }}</h3>
-      <p> {{ 'GIVEPAGE.HEART_PARA' | translate }} </p>
-    </div>
-      <div class="section-image reveal-image">
-        <img src="/eagles_student_2.jpg" alt="Giving Worship" />
-    </div>
-    </section> <!-- SECTION 2 -->
-
-
-  </div>
-
-  <div class="donation-container">
-
-    <h2>
-      {{ 'GIVEPAGE.SUPPORTED_BY' | translate }}
-    </h2>
-
-    <mat-accordion multi>
-
-      <!-- 1 -->
-      <mat-expansion-panel>
-        <mat-expansion-panel-header>
-          <mat-panel-title>
-            {{ 'GIVEPAGE.METHOD_SERVICE_TITLE' | translate }}
-          </mat-panel-title>
-        </mat-expansion-panel-header>
-
-        <p>{{ 'GIVEPAGE.METHOD_SERVICE_TEXT' | translate }}</p>
-
-        <p>
-          <strong>{{ 'GIVEPAGE.TAX_STATEMENT' | translate }}</strong><br>
-          {{ 'GIVEPAGE.ENVELOPE_INSTRUCTION' | translate }}
-        </p>
-      </mat-expansion-panel>
-
-      <!-- 2 -->
-      <mat-expansion-panel>
-        <mat-expansion-panel-header>
-          <mat-panel-title>
-            {{ 'GIVEPAGE.METHOD_PAYPAL_TITLE' | translate }}
-          </mat-panel-title>
-        </mat-expansion-panel-header>
-
-        <div class="relative mx-auto w-fit max-w-full">
-          <img
-            [src]="paypalImage"
-            alt="Bank Details"
-            class="block max-w-full h-auto cursor-pointer"
-            (click)="openImage(paypalImage)"
-          />
-
-          <img
-            [src]="buildingProjectImage"
-            alt="Eagles Building Project"
-            class="absolute cursor-pointer"
-            style="top: 39.5%; left: 80%; transform: translateX(-50%); height: 47%; width: auto;"
-            (click)="openImage(buildingProjectImage)"
-          />
-        </div>
-      </mat-expansion-panel>
-
-      <!-- 3 -->
-      <mat-expansion-panel>
-        <mat-expansion-panel-header>
-          <mat-panel-title>
-            {{ 'GIVEPAGE.METHOD_BANK_TITLE' | translate }}
-          </mat-panel-title>
-        </mat-expansion-panel-header>
-
-        <p>{{ 'GIVEPAGE.BANK_DETAILS_INTRO' | translate }}</p>
-
-        <img
-          [src]="bankDetailsImage"
-          alt="Bank Details"
-          style="display: block; margin-left: auto; margin-right: auto; cursor: pointer;"
-          (click)="openImage(bankDetailsImage)"
-        />
-      </mat-expansion-panel>
-
-    </mat-accordion>
-
-
-
-  </div>
-
-
-  <section class="w-full bg-black text-white py-20">
-    <div class="max-w-6xl mx-auto px-6">
-      <h2 class="text-4xl font-bold mb-4">{{ 'GIVEPAGE.WAYS_TO_GIVE' | translate }}</h2>
-      <p class="text-gray-300 mb-12">
-        {{ 'GIVEPAGE.WAYS_INTRO' | translate }}
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-
-        <!-- GIVE BY ENVELOPE -->
-        <div class="flex flex-col items-start">
-          <div class="w-12 h-12 bg-white rounded-md mb-4 flex items-center justify-center">
-            <!-- Mail Icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-semibold mb-2">{{ 'GIVEPAGE.GIVE_ENVELOPE' | translate }}</h3>
-          <p class="text-gray-300">
-            {{ 'GIVEPAGE.GIVE_ENVELOPE_TEXT' | translate }}
-          </p>
-
-        </div>
-
-        <!-- GIVE ONLINE -->
-        <div class="flex flex-col items-start">
-          <div class="w-12 h-12 bg-white rounded-md mb-4 flex items-center justify-center">
-            <!-- Globe / Online Icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 0c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9m0-18c-2.5 2.5-4 5.5-4 9s1.5 6.5 4 9" />
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-semibold mb-2">{{ 'GIVEPAGE.GIVE_ONLINE' | translate }}</h3>
-          <p class="text-gray-300">
-            {{ 'GIVEPAGE.GIVE_ONLINE_TEXT' | translate }}
-          </p>
-        </div>
-
-
-
-        <!-- GIVE VIA APP -->
-        <div class="flex flex-col items-start">
-          <div class="w-12 h-12 bg-white rounded-md mb-4 flex items-center justify-center">
-            <!-- PayPal Icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-7 h-7">
-              <path fill="#000000" d="M7 19l1.2-7.5c.1-.6.6-1 1.2-1h3.1c1.9 0 3.3-1.3 3.6-3.1.1-.7 0-1.4-.4-1.9-.5-.7-1.4-1-2.5-1H8.4c-.6 0-1.1.4-1.2 1L5 19h2z"/>
-              <path fill="#000000" d="M18.5 8.4c-.3 2.3-2 3.6-4.3 3.6h-1.4c-.4 0-.8.3-.9.7L10.8 19H8.6l1.4-8.8c.1-.6.6-1 1.2-1h4.1c1.1 0 2.1-.3 3.2-.8z"/>
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-semibold mb-2">{{ 'GIVEPAGE.GIVE_PAYPAL' | translate }}</h3>
-          <p class="text-gray-300">
-            {{ 'GIVEPAGE.GIVE_PAYPAL_TEXT' | translate }}
-          </p>
-        </div>
-
-
+<main class="give-page">
+  <!-- Split Hero Section -->
+  <section class="give-split-hero">
+    <div class="give-hero-left">
+      <div class="give-hero-copy">
+        <h1 class="give-hero-heading">{{ 'GIVEPAGE.HERO_SHORT_TITLE' | translate }}</h1>
+        <div class="give-gold-rule" aria-hidden="true"></div>
+        <p class="give-hero-subtitle">{{ 'GIVEPAGE.HERO_SUBTITLE' | translate }}</p>
+        <p class="give-hero-worship">{{ 'GIVEPAGE.HERO_TITLE' | translate }}</p>
       </div>
     </div>
+
+    <div class="give-hero-right">
+      <img
+        src="/give_hero.jpg"
+        alt="Eagles Church International Dortmund"
+        class="give-hero-photo"
+      />
+    </div>
   </section>
 
+  <!-- Scripture Banner -->
+  <section class="scripture-banner">
+    <div class="scripture-inner">
+      <p class="scripture-quote">{{ 'GIVEPAGE.SCRIPTURE_QUOTE' | translate }}</p>
+      <div class="scripture-rule" aria-hidden="true"></div>
+      <span class="scripture-ref">{{ 'GIVEPAGE.SCRIPTURE_REF' | translate }}</span>
+    </div>
+  </section>
 
+  <!-- Ways to Give: Four Separate Horizontal Rows Stacked Vertically -->
+  <section class="ways-rows-section" id="ways-to-give">
+    <div class="ways-container">
+      <!-- Centered Section Header -->
+      <div class="ways-header">
+        <span class="give-eyebrow">{{ 'GIVEPAGE.DONATION_EYEBROW' | translate }}</span>
+        <h2 class="ways-heading">{{ 'GIVEPAGE.WAYS_TO_GIVE' | translate }}</h2>
+        <div class="give-gold-rule give-gold-rule--center" aria-hidden="true"></div>
+        <p class="ways-lead">{{ 'GIVEPAGE.DONATION_TITLE' | translate }}</p>
+        <p class="ways-body">{{ 'GIVEPAGE.DONATION_INTRO' | translate }}</p>
+        <p class="ways-supported">{{ 'GIVEPAGE.SUPPORTED_BY' | translate }}</p>
+      </div>
+
+      <!-- Vertically Stacked Full-Width Horizontal Row Cards -->
+      <div class="ways-rows-stack">
+        <!-- Row 1: Option 1 – Bank Transfer (Preserves existing bankDetailsImage untouched) -->
+        <article class="way-row-card">
+          <div class="way-row-info">
+            <div class="way-row-badges">
+              <span class="option-badge">{{ 'GIVEPAGE.BANK_BADGE' | translate }}</span>
+              <div class="payment-icon-box" aria-hidden="true">
+                <i class="bi bi-bank"></i>
+              </div>
+            </div>
+
+            <h3 class="way-row-title">{{ 'GIVEPAGE.BANK_TITLE' | translate }}</h3>
+            <div class="card-gold-rule" aria-hidden="true"></div>
+            <p class="way-row-desc">{{ 'GIVEPAGE.BANK_SUBTITLE' | translate }}</p>
+
+            <div class="way-row-actions">
+              <button
+                type="button"
+                class="way-btn way-btn--outline"
+                (click)="openImage(bankDetailsImage, 'Eagles Church International Dortmund Bank Details')"
+              >
+                <i class="bi bi-zoom-in" aria-hidden="true"></i>
+                <span>{{ 'GIVEPAGE.BANK_CLICK_HINT' | translate }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="way-row-media">
+            <button
+              type="button"
+              class="media-preview-btn"
+              (click)="openImage(bankDetailsImage, 'Eagles Church International Dortmund Bank Details')"
+              [attr.aria-label]="'GIVEPAGE.BANK_CLICK_HINT' | translate"
+            >
+              <img
+                [src]="bankDetailsImage"
+                alt="Eagles Church International Dortmund Bank Details"
+                class="payment-media-img"
+              />
+            </button>
+          </div>
+        </article>
+
+        <!-- Row 2: Option 2 – PayPal (QR Code) -->
+        <article class="way-row-card">
+          <div class="way-row-info">
+            <div class="way-row-badges">
+              <span class="option-badge">{{ 'GIVEPAGE.PAYPAL_BADGE' | translate }}</span>
+              <div class="payment-icon-box payment-icon-box--paypal" aria-hidden="true">
+                <i class="bi bi-paypal"></i>
+              </div>
+            </div>
+
+            <h3 class="way-row-title">{{ 'GIVEPAGE.PAYPAL_TITLE' | translate }}</h3>
+            <div class="card-gold-rule" aria-hidden="true"></div>
+            <p class="way-row-desc">{{ 'GIVEPAGE.PAYPAL_SUBTITLE' | translate }}</p>
+
+            <div class="way-row-actions">
+              <button
+                type="button"
+                class="way-btn way-btn--outline"
+                (click)="openImage(buildingProjectImage, 'PayPal QR Code')"
+              >
+                <i class="bi bi-qr-code-scan" aria-hidden="true"></i>
+                <span>{{ 'GIVEPAGE.PAYPAL_CLICK_HINT' | translate }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="way-row-media">
+            <div class="paypal-banner-frame">
+              <img
+                [src]="paypalImage"
+                alt="PayPal Scan to Support"
+                class="payment-media-img cursor-pointer"
+                (click)="openImage(paypalImage, 'PayPal Scan to Support')"
+              />
+
+              <img
+                [src]="buildingProjectImage"
+                alt="PayPal QR Code - Eagles Building Project"
+                class="paypal-qr-overlay"
+                (click)="openImage(buildingProjectImage, 'PayPal QR Code')"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3: Option 3 – GoFundMe Building & Mission Fund -->
+        <article class="way-row-card way-row-card--featured">
+          <div class="way-row-info">
+            <div class="way-row-badges">
+              <span class="option-badge option-badge--gold">{{ 'GIVEPAGE.GOFUNDME_BADGE' | translate }}</span>
+              <div class="payment-icon-box payment-icon-box--heart" aria-hidden="true">
+                <i class="bi bi-heart-fill"></i>
+              </div>
+            </div>
+
+            <h3 class="way-row-title">{{ 'GIVEPAGE.GOFUNDME_TITLE' | translate }}</h3>
+            <div class="card-gold-rule" aria-hidden="true"></div>
+            <p class="way-row-desc">{{ 'GIVEPAGE.GOFUNDME_SUBTITLE' | translate }}</p>
+
+            <div class="way-row-actions">
+              <a
+                [href]="gofundmeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="way-btn way-btn--primary"
+              >
+                <span>{{ 'GIVEPAGE.GOFUNDME_CTA' | translate }}</span>
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="way-row-media">
+            <div class="way-highlight-panel">
+              <span class="gofundme-url-tag">gofund.me/0824c3bbd</span>
+              <ul class="gofundme-points">
+                <li>
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span>{{ 'GIVEPAGE.GOFUNDME_POINT_1' | translate }}</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span>{{ 'GIVEPAGE.GOFUNDME_POINT_2' | translate }}</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span>{{ 'GIVEPAGE.GOFUNDME_POINT_3' | translate }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 4: Option 4 – During the Worship Service -->
+        <article class="way-row-card">
+          <div class="way-row-info">
+            <div class="way-row-badges">
+              <span class="option-badge">{{ 'GIVEPAGE.IN_PERSON_OPTION' | translate }}</span>
+              <div class="payment-icon-box" aria-hidden="true">
+                <i class="bi bi-envelope-heart"></i>
+              </div>
+            </div>
+
+            <h3 class="way-row-title">{{ 'GIVEPAGE.METHOD_SERVICE_TITLE' | translate }}</h3>
+            <div class="card-gold-rule" aria-hidden="true"></div>
+            <p class="way-row-desc">{{ 'GIVEPAGE.METHOD_SERVICE_TEXT' | translate }}</p>
+
+            <div class="way-row-actions">
+              <span class="way-btn way-btn--muted">
+                <i class="bi bi-building" aria-hidden="true"></i>
+                <span>{{ 'GIVEPAGE.IN_PERSON_FOOTER' | translate }}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="way-row-media">
+            <div class="way-highlight-panel">
+              <span class="in-person-pill">{{ 'GIVEPAGE.IN_PERSON_BADGE' | translate }}</span>
+              <p class="in-person-tax-note">
+                <strong>{{ 'GIVEPAGE.TAX_STATEMENT' | translate }}</strong><br />
+                {{ 'GIVEPAGE.ENVELOPE_INSTRUCTION' | translate }}
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Trust Footer Note -->
+      <p class="trust-inline-note">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>{{ 'GIVEPAGE.TRUST_NOTE' | translate }}</span>
+      </p>
+    </div>
+  </section>
 
   <!-- FAQ SECTION -->
-  <div class="faq-container">
-    <h1 class="faq-title">{{ 'GIVEPAGE.FAQ_TITLE' | translate }}</h1>
-    <mat-accordion multi="true" class="faq-accordion">
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title> {{ 'GIVEPAGE.FAQ_Q1' | translate }} </mat-panel-title> </mat-expansion-panel-header>
-      <p> {{ 'GIVEPAGE.FAQ_A1' | translate }}
-        <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S1' | translate }}</span> </p>
-    </mat-expansion-panel>
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title> {{ 'GIVEPAGE.FAQ_Q2' | translate }} </mat-panel-title>
-      </mat-expansion-panel-header> <p> {{ 'GIVEPAGE.FAQ_A2' | translate }}
-      <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S2' | translate }}</span> </p>
-    </mat-expansion-panel>
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title> {{ 'GIVEPAGE.FAQ_Q3' | translate }}
-        </mat-panel-title>
-      </mat-expansion-panel-header>
-      <p> {{ 'GIVEPAGE.FAQ_A3' | translate }}
-        <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S3' | translate }}</span> </p>
-    </mat-expansion-panel>
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title> {{ 'GIVEPAGE.FAQ_Q4' | translate }} </mat-panel-title>
-      </mat-expansion-panel-header> <p> {{ 'GIVEPAGE.FAQ_A4' | translate }} </p>
-    </mat-expansion-panel>
-  </mat-accordion> </div>
+  <section class="faq-section">
+    <div class="faq-container">
+      <h2 class="faq-title">{{ 'GIVEPAGE.FAQ_TITLE' | translate }}</h2>
+      <div class="give-gold-rule give-gold-rule--center" aria-hidden="true"></div>
+      <mat-accordion multi="true" class="faq-accordion">
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ 'GIVEPAGE.FAQ_Q1' | translate }}</mat-panel-title>
+          </mat-expansion-panel-header>
+          <p>
+            {{ 'GIVEPAGE.FAQ_A1' | translate }}
+            <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S1' | translate }}</span>
+          </p>
+        </mat-expansion-panel>
 
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ 'GIVEPAGE.FAQ_Q2' | translate }}</mat-panel-title>
+          </mat-expansion-panel-header>
+          <p>
+            {{ 'GIVEPAGE.FAQ_A2' | translate }}
+            <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S2' | translate }}</span>
+          </p>
+        </mat-expansion-panel>
 
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ 'GIVEPAGE.FAQ_Q3' | translate }}</mat-panel-title>
+          </mat-expansion-panel-header>
+          <p>
+            {{ 'GIVEPAGE.FAQ_A3' | translate }}
+            <span class="faq-scripture">{{ 'GIVEPAGE.FAQ_S3' | translate }}</span>
+          </p>
+        </mat-expansion-panel>
 
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ 'GIVEPAGE.FAQ_Q4' | translate }}</mat-panel-title>
+          </mat-expansion-panel-header>
+          <p>{{ 'GIVEPAGE.FAQ_A4' | translate }}</p>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </section>
 
-
+  <!-- Image Enlarge Modal -->
+  @if (zoomedImage(); as modalImg) {
+    <div
+      class="give-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="modalImg.alt"
+      (click)="closeZoomedImage()"
+    >
+      <div class="give-modal-content" (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="give-modal-close"
+          (click)="closeZoomedImage()"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <img [src]="modalImg.src" [alt]="modalImg.alt" class="give-modal-img" />
+      </div>
+    </div>
+  }
 </main>
